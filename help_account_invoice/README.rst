@@ -1,5 +1,5 @@
 =================================================
-|icon| Help for invoices/Aiuto fatture 18.0.1.0.6
+|icon| Help for invoices/Aiuto fatture 18.0.1.0.9
 =================================================
 
 **Context help pages for customer invoices and vendor bills**
@@ -21,13 +21,22 @@ The model depends on the Odoo version: before 13.0 the pages follow
 ``account.invoice``, from 13.0 ``account.move``, where an invoice is a journal
 entry with an invoice type.
 
+Customer invoices and vendor bills have separate help pages (customer invoices:
+move types out_invoice, out_refund, out_receipt; vendor bills: in_invoice,
+in_refund, in_receipt), each one with its own text, menus and FAQ. The vendor
+bill pages include **Invoice from supplier order**, shown only when the
+Purchase app is installed, and **How to create invoice from xml** (Odoo 18.0 with
+l10n_it_edi): creating a vendor bill by loading an e-invoice.
+
 Every page follows the standard layout of web_context_help:
 
 * **Contents**: the sections of the page, built by the help window
 * **Description**: what invoices are, their statuses and the main fields
 * **How to insert a new record** (form): step-by-step guide to create, validate
   and send an invoice or a vendor bill
-* **Invoicing from sale order** (form, only when the Sales app is installed):
+* **How to duplicate a record** (form, list and kanban): where the Duplicate
+  command is, what the copy keeps and what it clears or renames
+* **Invoicing from sale order** (customer invoice form, only when the Sales app is installed):
   invoicing policy, invoice status, regular invoices and down payments,
   several orders at once
 * **Suggestions for search** (list): menus, search, filters and groupings
@@ -58,13 +67,22 @@ Il modello dipende dalla versione di Odoo: prima della 13.0 le pagine seguono
 ``account.invoice``, dalla 13.0 ``account.move``, dove una fattura è una
 registrazione contabile di tipo fattura.
 
+Le fatture clienti e le fatture fornitore hanno pagine di aiuto separate
+(fatture clienti: tipi out_invoice, out_refund, out_receipt; fatture
+fornitore: in_invoice, in_refund, in_receipt), ognuna con il proprio testo,
+menu e domande frequenti. Le pagine delle fatture fornitore comprendono
+**Fattura da ordine fornitore**, mostrata solo con l'app Acquisti installata, e **Come creare una fattura da XML** (Odoo 18.0 con
+l10n_it_edi): creare una fattura fornitore caricando una fattura elettronica.
+
 Ogni pagina segue la struttura standard di web_context_help:
 
 * **Indice**: le sezioni della pagina, costruito dalla finestra di aiuto
 * **Descrizione**: cosa sono le fatture, i loro stati e i campi principali
 * **Come inserire un nuovo record** (maschera): guida passo passo per creare,
   validare e inviare una fattura o una fattura fornitore
-* **Fatturazione da ordine di vendita** (maschera, solo con l'app Vendite
+* **Come duplicare un record** (maschera, lista e kanban): dove si trova il
+  comando Duplica, cosa la copia conserva e cosa azzera o rinomina
+* **Fatturazione da ordine di vendita** (maschera fattura cliente, solo con l'app Vendite
   installata): politica di fatturazione, stato fattura, fatture normali e
   anticipi, più ordini insieme
 * **Suggerimenti per la ricerca** (lista): menu, ricerca, filtri e
@@ -187,6 +205,48 @@ An Enhancement Proposal may be submitted if your idea gains ground.
 ChangeLog History | Cronologia modifiche
 ----------------------------------------
 
+18.0.1.0.9 (2026-11-26)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Customer invoice form: status flow drawing in the Statusbar section
+* [IMP] Manifest website set to https://www.zeroincombenze.it/il-software-migliora-azienda
+* [IMP] New standard section *How to duplicate a record*, in form, list and kanban pages, checked on Odoo 10-19
+* [IMP] Customer invoice form page rebuilt on the new chapter template: purpose, new *Statusbar* section, *Main fields and buttons* (with *Other fields*) before the steps, *Common mistakes* and *See also* (links to the help of the related objects); tab names written as tabs
+* [IMP] Vendor bill form page rebuilt on the same template: *Statusbar*, *Main fields and buttons* before the steps, *Common mistakes* and *See also* with links to the related help pages
+* [IMP] Vendor bill list page rebuilt on the same template: purpose, *Main fields and buttons* (columns and actions) before the steps, purpose and steps in every chapter and *See also*
+* [IMP] Customer invoice list page rebuilt on the same template (see the vendor bill list page)
+* [IMP] Important notices before starting in the customer invoice and vendor bill form and list pages
+* [IMP] Button descriptions of the invoice pages start with the button image followed by the title
+* [IMP] How to create a debit note moved to the new section *Other actions* of the invoice pages
+* [IMP] Sections of the invoice pages reordered to the standard layout: Other actions, See also and Example before the FAQ, How to set up after it
+* [IMP] Common mistakes of the invoice form pages: date before the last invoice and date in the future
+* [IMP] New chapter Down payment invoice from sale order in the customer invoice form page
+* [IMP] Send the invoice to the SdI in Other actions of the customer invoice form page
+* [IMP] Send the self-invoice (reverse charge) to the SdI in Other actions of the vendor bill form page
+* [IMP] Important notices and How to duplicate removed from the invoice list pages
+* [IMP] Buttons removed from the invoice list pages; the section is now Main fields
+* [IMP] Invoice list pages reordered to the new layout: search and the new section with the actions on the selected invoices or bills before the new record
+* [IMP] Ready and FAQ paragraph moved before the Description title in the invoice pages
+* [IMP] Customer invoice list: actions on the selected invoices now include credit note (Reverse), send and download or print
+* [IMP] Other actions section removed from the invoice list pages; the debit note is now in the actions on the selected invoices or bills
+* [IMP] Customer invoice common mistakes: empty date, missing payment terms, missing fiscal position
+* [IMP] Vendor bill common mistakes: empty date, missing payment terms, missing fiscal position
+* [IMP] Invoice list pages: the entries of the Actions menu on the selected records are shown as actions
+
+18.0.1.0.8 (2026-11-22)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Module category changed from Hidden/Tools to Tutorial, as the apps of odoo.com
+
+18.0.1.0.7 (2026-11-20)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Help pages split in customer invoices (account_invoice_out_*, move types out_invoice / out_refund / out_receipt) and vendor bills (account_invoice_in_*, move types in_invoice / in_refund / in_receipt; before 13.0 the views invoice_form / invoice_supplier_form): list and form, new record, update, cancel, set up, report, examples, FAQ and e-invoice FAQ rewritten for each side
+* [IMP] Vendor bills: new chapter Invoice from supplier order (only with purchase): control policy of the product, Confirm Order, Receive Products, Create Bill, Auto-Complete, partial billing, billing status of the order
+* [IMP] Vendor bills: vendor reference, bill date, payment to the vendor, credit note requested to the vendor (Ask Refund / Ask for a Credit Note up to 12.0), import of e-invoices of the vendors (only with l10n_it_edi_extension)
+* [IMP] Vendor bills: new chapter How to create invoice from xml (Odoo 18.0, with l10n_it_edi): Upload from the bills list or the purchase journal card, what is imported (vendor, lines, taxes, due date, bank, attachments), duplicate check, checks before Confirm, import detail level and validation message with l10n_it_edi_extension
+* [FIX] Credit note button of the invoice: Add Credit Note up to 16.0, Credit Note from 17.0; customer credit notes menu of 11.0
+
 18.0.1.0.6 (2026-11-13)
 ~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -244,7 +304,8 @@ Odoo is a trademark of `Odoo S.A. <https://www.odoo.com/>`__ (formerly OpenERP)
 Authors | Autori
 ----------------
 
-* `Zeroincombenze srls <https://www.zeroincombenze.it>`__
+* Zeroincombenze srls <False>
+* `SHS-AV s.r.l. <https://www.zeroincombenze.it>`__
 
 
 
@@ -279,7 +340,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of web_help project.
 
-Last Update / Ultimo aggiornamento: 2026-11-15
+Last Update / Ultimo aggiornamento: 2026-12-07
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Alfa-black.png
     :target: https://odoo-community.org/page/development-status

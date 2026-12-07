@@ -5,12 +5,12 @@
    Invoice from supplier order
    ---------------------------
 
-   With the Purchase app the vendor bills are usually created from the
-   confirmed purchase orders: Odoo copies the vendor, the payment terms, the
+   **Purpose**: with the Purchase app the vendor bills are usually created from
+   the confirmed purchase orders: Odoo copies the vendor, the payment terms, the
    fiscal position and the lines, and keeps track of what is already billed.
 
    What can be billed depends on the :version:`10|*Control Purchase
-   Bills*;*|*Control Policy*` of each product, set on the product\ :version:`>=11|, in the **Purchase**
+   Bills*;*|*Control Policy*` of each product, set on the product\ :version:`>=11|, in the [\`\`Purchase\`\`]
    tab`:
 
    * *On ordered quantities*: the whole ordered quantity, as soon as the
@@ -21,6 +21,8 @@
    The :field:`Billing Status <invoice_status>` of an order shows what is left:
    *Nothing to Bill*, *Waiting Bills* and
    :version:`10|*Bills Received*;11-12|*No Bill to Receive*;*|*Fully Billed*`.
+
+   **Steps**
 
    #. Open :version:`<13|**Purchase ‣ Purchase ‣ Purchase Orders**;*|**Purchase ‣
       Orders ‣ Purchase Orders**` and open the order (a request for quotation becomes an
@@ -41,8 +43,7 @@
    #. Press :version:`<13|[\`Validate\`];13|[\`Post\`];*|[\`Confirm\`]`: the bill
       is confirmed and the *Billing Status* of the order is updated.
 
-   *Alternative*: create the bill by hand, as described in *How to insert a
-   new record*, choose the vendor and then the order in the
+   *Alternative*: create the bill by hand, as described in *How to insert a new bill*, choose the vendor and then the order in the
    :version:`<12|*Add Purchase Order*;*|*Auto-Complete*` field of the bill
    (it is shown on a draft bill, to the users of the Purchase app): the lines
    of the order are loaded in the bill. :version:`>=13|The same field can also

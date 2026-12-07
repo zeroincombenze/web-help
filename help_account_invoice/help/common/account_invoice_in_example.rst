@@ -8,7 +8,7 @@ Example
 .. help-version:: <13
 
    If the vendor has not been paid yet and the journal allows cancelling
-   entries, cancel the bill (see *How to cancel or delete record*), press
+   entries, cancel the bill (see *How to cancel or delete a bill*), press
    [`Set to Draft`], correct the price and press [`Validate`]: the bill keeps
    its number. Otherwise press :version:`10|[\`Ask Refund\`];*|[\`Ask for a
    Credit Note\`]`, choose the *Modify* method and correct the new draft bill.

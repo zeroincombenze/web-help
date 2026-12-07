@@ -190,7 +190,7 @@ The package *Italy* loads these taxes without VAT:
    *Import/Export*.
 #. When the nature is not in the list above (N3.1, N3.3 to N3.6, N4, N5...)
    create the tax by duplicating the nearest one, e.g. *0%*, as in *How to
-   insert a new record by duplicate*.
+   duplicate a record*.
 #. Write the :field:`tax name <name>`, e.g. *0% N4*, leave :field:`Amount
    <amount>` 0, then choose :field:`Exoneration <l10n_it_exempt_reason>`,
    e.g. *[N4] Esenti*, and write the :field:`Law Reference

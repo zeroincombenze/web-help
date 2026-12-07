@@ -31,6 +31,27 @@ How to insert a new record
 Press :version:`<16|[\`Create\`];*|[\`New\`]` at the top left: an empty form
 opens, see its help for the fields to fill in.
 
+.. _duplicate:
+
+How to duplicate a record
+-------------------------
+
+.. help-version:: 10
+
+   Click on a line to open its form, then follow the help of the form to
+   duplicate it.
+
+.. help-version:: 11-16
+
+   A company cannot be duplicated: create a new one as in *How to insert a
+   new record*.
+
+.. help-version:: >=17
+
+   A company cannot be duplicated (**Actions ‣ Duplicate** on the selected
+   lines ends with an error): create a new one as in *How to insert a new
+   record*.
+
 .. _search:
 
 Suggestions for search

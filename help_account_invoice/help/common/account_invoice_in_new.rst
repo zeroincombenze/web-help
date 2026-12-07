@@ -1,7 +1,12 @@
 .. _new_record:
 
-How to insert a new record
---------------------------
+How to insert a new bill
+------------------------
+
+**Purpose**: create a vendor bill, typed or from a purchase order or an
+e-invoice, and get it confirmed ready for payment.
+
+**Steps**
 
 .. help-version:: <13
 
@@ -14,13 +19,13 @@ How to insert a new record
       vendor on its bill, and the :field:`bill date <date_invoice>`, or leave
       it empty to use the validation date. Without payment terms, write the
       :field:`due date <date_due>`.
-   #. In the **Invoice Lines** tab press :version:`<12|[\`Add an item\`];*|[\`Add
+   #. In the [``Invoice Lines``] tab press :version:`<12|[\`Add an item\`];*|[\`Add
       a line\`]`, pick the product and set the quantity: description, account,
       price and purchase taxes are proposed and can be changed. A line without
       product needs a description and an account.
    #. Check the totals under the lines against the paper bill and write the
       :field:`additional information <comment>`, if any.
-   #. Complete the **Other Info** tab: :field:`journal <journal_id>` and
+   #. Complete the [``Other Info``] tab: :field:`journal <journal_id>` and
       :field:`source document <origin>`.
    #. Press [`Save`].
    #. Press [`Validate`]: Odoo assigns the :field:`number <number>`, writes the
@@ -28,7 +33,7 @@ How to insert a new record
       not stop a bill with a total below zero, but do not validate it: create a
       refund instead.;*|Odoo refuses to validate a bill with a total below
       zero: create a credit note instead.`
-   #. To pay it, see *Other actions*.
+   #. To pay it, see *Main fields and buttons*.
 
 .. help-version:: >=13
 
@@ -62,19 +67,19 @@ How to insert a new record
          to write on the payment; the :field:`recipient bank <partner_bank_id>`
          is the vendor account where you pay.
 
-   #. In the **Invoice Lines** tab press [`Add a line`], pick the product and
+   #. In the [``Invoice Lines``] tab press [`Add a line`], pick the product and
       set the quantity: description, account, price and purchase taxes are
       proposed and can be changed. [`Add a section`] and [`Add a note`]
       organise the lines.
       :version:`>=18|**Catalog** adds several products at once.`
    #. Check the totals under the lines against the paper bill and write the
       :field:`terms and conditions <narration>`, if any.
-   #. Complete the **Other Info** tab: :field:`fiscal position
+   #. Complete the [``Other Info``] tab: :field:`fiscal position
       <fiscal_position_id>` and, if needed, the other fields of the tab.
-   #. :version:`<17|Press [\`Save\`].;*|The record is saved automatically when
+   #. :version:`<17|Press [\`Save\`].;*|The bill is saved automatically when
       you leave it, or at once with the cloud icon next to the breadcrumb.`
    #. Press :version:`13|[\`Post\`];*|[\`Confirm\`]`: Odoo assigns the
       :field:`number <name>` from the sequence of the journal and the status
       becomes *Posted*. Odoo refuses to confirm a bill with a total below zero:
       create a credit note instead.
-   #. To pay it, see *Other actions*.
+   #. To pay it, see *Main fields and buttons*.

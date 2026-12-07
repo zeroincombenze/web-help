@@ -1,5 +1,5 @@
 ==============================================
-|icon| Help for taxes/Aiuto imposte 18.0.1.0.0
+|icon| Help for taxes/Aiuto imposte 18.0.1.0.1
 ==============================================
 
 **Context help pages for taxes, with Italian VAT codes setup**
@@ -32,9 +32,12 @@ The pages explain how to set up the tax codes. With the Italian localization
 Every page follows the standard layout of web_context_help:
 
 * **Contents**: the sections of the page, built by the help window
-* **Description**: what taxes are and how they are computed
+* **Description**: what taxes are and how they are computed, and the advised
+  structure of the tax codes printed on orders and invoices
 * **How to insert a new record**: step-by-step guide to create a tax, with a
   guided tour
+* **How to duplicate a record** (form, list and kanban): where the Duplicate
+  command is, what the copy keeps and what it clears or renames
 * **Suggestions for search** (list): menu, search, filters and groupings
 * **How to update a record**
 * **How to archive or delete record** (form and list)
@@ -65,9 +68,12 @@ italiana (``l10n_it``) spiegano, passo per passo, come caricare:
 Ogni pagina segue la struttura standard di web_context_help:
 
 * **Indice**: le sezioni della pagina, costruito dalla finestra di aiuto
-* **Descrizione**: cosa sono le imposte e come sono calcolate
+* **Descrizione**: cosa sono le imposte e come sono calcolate, e la codifica
+  consigliata dei codici IVA stampati su ordini e fatture
 * **Come inserire un nuovo record**: guida passo passo per creare
   un'imposta, con un percorso guidato
+* **Come duplicare un record** (maschera, lista e kanban): dove si trova il
+  comando Duplica, cosa la copia conserva e cosa azzera o rinomina
 * **Suggerimenti per la ricerca** (lista): menu, ricerca, filtri e
   raggruppamenti
 * **Come modificare un record**
@@ -178,6 +184,13 @@ An Enhancement Proposal may be submitted if your idea gains ground.
 ChangeLog History | Cronologia modifiche
 ----------------------------------------
 
+18.0.1.0.1 (2026-11-26)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Manifest website set to https://www.zeroincombenze.it/il-software-migliora-azienda
+* [IMP] Tax form: advised structure of the tax codes (written in *Label on Invoices*), with examples
+* [IMP] Standard section *How to duplicate a record* (was *How to insert a new record by duplicate*)
+
 18.0.1.0.0 (2026-11-22)
 ~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -197,7 +210,8 @@ Odoo is a trademark of `Odoo S.A. <https://www.odoo.com/>`__ (formerly OpenERP)
 Authors | Autori
 ----------------
 
-* `Zeroincombenze srls <https://www.zeroincombenze.it>`__
+* Zeroincombenze srls <False>
+* `SHS-AV s.r.l. <https://www.zeroincombenze.it>`__
 
 
 
@@ -232,7 +246,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of web_help project.
 
-Last Update / Ultimo aggiornamento: 2026-11-22
+Last Update / Ultimo aggiornamento: 2026-12-07
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Alfa-black.png
     :target: https://odoo-community.org/page/development-status

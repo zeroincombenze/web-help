@@ -34,6 +34,13 @@ The model depends on the Odoo version: before 13.0 the pages follow
 <code>account.invoice</code>, from 13.0 <code>account.move</code>, where an invoice is a journal
 entry with an invoice type.
 </p><p align="justify">
+Customer invoices and vendor bills have separate help pages (customer invoices:
+move types out_invoice, out_refund, out_receipt; vendor bills: in_invoice,
+in_refund, in_receipt), each one with its own text, menus and FAQ. The vendor
+bill pages include <b>Invoice from supplier order</b>, shown only when the
+Purchase app is installed, and <b>How to create invoice from xml</b> (Odoo 18.0 with
+l10n_it_edi): creating a vendor bill by loading an e-invoice.
+</p><p align="justify">
 Every page follows the standard layout of web_context_help:
 </p><p align="justify">
 <ul>
@@ -41,7 +48,9 @@ Every page follows the standard layout of web_context_help:
 <li><b>Description</b>: what invoices are, their statuses and the main fields</li>
 <li><b>How to insert a new record</b> (form): step-by-step guide to create, validate
   and send an invoice or a vendor bill</li>
-<li><b>Invoicing from sale order</b> (form, only when the Sales app is installed):
+<li><b>How to duplicate a record</b> (form, list and kanban): where the Duplicate
+  command is, what the copy keeps and what it clears or renames</li>
+<li><b>Invoicing from sale order</b> (customer invoice form, only when the Sales app is installed):
   invoicing policy, invoice status, regular invoices and down payments,
   several orders at once</li>
 <li><b>Suggestions for search</b> (list): menus, search, filters and groupings</li>
@@ -77,6 +86,13 @@ Il modello dipende dalla versione di Odoo: prima della 13.0 le pagine seguono
 <code>account.invoice</code>, dalla 13.0 <code>account.move</code>, dove una fattura &#232; una
 registrazione contabile di tipo fattura.
 </p><p align="justify">
+Le fatture clienti e le fatture fornitore hanno pagine di aiuto separate
+(fatture clienti: tipi out_invoice, out_refund, out_receipt; fatture
+fornitore: in_invoice, in_refund, in_receipt), ognuna con il proprio testo,
+menu e domande frequenti. Le pagine delle fatture fornitore comprendono
+<b>Fattura da ordine fornitore</b>, mostrata solo con l'app Acquisti installata, e <b>Come creare una fattura da XML</b> (Odoo 18.0 con
+l10n_it_edi): creare una fattura fornitore caricando una fattura elettronica.
+</p><p align="justify">
 Ogni pagina segue la struttura standard di web_context_help:
 </p><p align="justify">
 <ul>
@@ -84,7 +100,9 @@ Ogni pagina segue la struttura standard di web_context_help:
 <li><b>Descrizione</b>: cosa sono le fatture, i loro stati e i campi principali</li>
 <li><b>Come inserire un nuovo record</b> (maschera): guida passo passo per creare,
   validare e inviare una fattura o una fattura fornitore</li>
-<li><b>Fatturazione da ordine di vendita</b> (maschera, solo con l'app Vendite
+<li><b>Come duplicare un record</b> (maschera, lista e kanban): dove si trova il
+  comando Duplica, cosa la copia conserva e cosa azzera o rinomina</li>
+<li><b>Fatturazione da ordine di vendita</b> (maschera fattura cliente, solo con l'app Vendite
   installata): politica di fatturazione, stato fattura, fatture normali e
   anticipi, pi&#249; ordini insieme</li>
 <li><b>Suggerimenti per la ricerca</b> (lista): menu, ricerca, filtri e
@@ -118,8 +136,53 @@ della versione di Odoo in uso.
     <div class="oe_row oe_spaced">
         <h3 align="center" style="color:#162832;font-size: 26px;font-weight: 300;">ChangeLog History | Cronologia modifiche</h3>
         <div class="oe_span12">
-<h4>18.0.1.0.6 (2026-11-13)</h4>
+<h4>18.0.1.0.9 (2026-11-26)</h4>
 <p align="justify">
+<ul>
+<li>[IMP] Customer invoice form: status flow drawing in the Statusbar section</li>
+<li>[IMP] Manifest website set to https://www.zeroincombenze.it/il-software-migliora-azienda</li>
+<li>[IMP] New standard section <i>How to duplicate a record</i>, in form, list and kanban pages, checked on Odoo 10-19</li>
+<li>[IMP] Customer invoice form page rebuilt on the new chapter template: purpose, new <i>Statusbar</i> section, <i>Main fields and buttons</i> (with <i>Other fields</i>) before the steps, <i>Common mistakes</i> and <i>See also</i> (links to the help of the related objects); tab names written as tabs</li>
+<li>[IMP] Vendor bill form page rebuilt on the same template: <i>Statusbar</i>, <i>Main fields and buttons</i> before the steps, <i>Common mistakes</i> and <i>See also</i> with links to the related help pages</li>
+<li>[IMP] Vendor bill list page rebuilt on the same template: purpose, <i>Main fields and buttons</i> (columns and actions) before the steps, purpose and steps in every chapter and <i>See also</i></li>
+<li>[IMP] Customer invoice list page rebuilt on the same template (see the vendor bill list page)</li>
+<li>[IMP] Important notices before starting in the customer invoice and vendor bill form and list pages</li>
+<li>[IMP] Button descriptions of the invoice pages start with the button image followed by the title</li>
+<li>[IMP] How to create a debit note moved to the new section <i>Other actions</i> of the invoice pages</li>
+<li>[IMP] Sections of the invoice pages reordered to the standard layout: Other actions, See also and Example before the FAQ, How to set up after it</li>
+<li>[IMP] Common mistakes of the invoice form pages: date before the last invoice and date in the future</li>
+<li>[IMP] New chapter Down payment invoice from sale order in the customer invoice form page</li>
+<li>[IMP] Send the invoice to the SdI in Other actions of the customer invoice form page</li>
+<li>[IMP] Send the self-invoice (reverse charge) to the SdI in Other actions of the vendor bill form page</li>
+<li>[IMP] Important notices and How to duplicate removed from the invoice list pages</li>
+<li>[IMP] Buttons removed from the invoice list pages; the section is now Main fields</li>
+<li>[IMP] Invoice list pages reordered to the new layout: search and the new section with the actions on the selected invoices or bills before the new record</li>
+<li>[IMP] Ready and FAQ paragraph moved before the Description title in the invoice pages</li>
+<li>[IMP] Customer invoice list: actions on the selected invoices now include credit note (Reverse), send and download or print</li>
+<li>[IMP] Other actions section removed from the invoice list pages; the debit note is now in the actions on the selected invoices or bills</li>
+<li>[IMP] Customer invoice common mistakes: empty date, missing payment terms, missing fiscal position</li>
+<li>[IMP] Vendor bill common mistakes: empty date, missing payment terms, missing fiscal position</li>
+<li>[IMP] Invoice list pages: the entries of the Actions menu on the selected records are shown as actions</li>
+</ul>
+</p><p align="justify">
+<h4>18.0.1.0.8 (2026-11-22)</h4>
+</p><p align="justify">
+<ul>
+<li>[IMP] Module category changed from Hidden/Tools to Tutorial, as the apps of odoo.com</li>
+</ul>
+</p><p align="justify">
+<h4>18.0.1.0.7 (2026-11-20)</h4>
+</p><p align="justify">
+<ul>
+<li>[IMP] Help pages split in customer invoices (account_invoice_out_<i>, move types out_invoice / out_refund / out_receipt) and vendor bills (account_invoice_in_</i>, move types in_invoice / in_refund / in_receipt; before 13.0 the views invoice_form / invoice_supplier_form): list and form, new record, update, cancel, set up, report, examples, FAQ and e-invoice FAQ rewritten for each side</li>
+<li>[IMP] Vendor bills: new chapter Invoice from supplier order (only with purchase): control policy of the product, Confirm Order, Receive Products, Create Bill, Auto-Complete, partial billing, billing status of the order</li>
+<li>[IMP] Vendor bills: vendor reference, bill date, payment to the vendor, credit note requested to the vendor (Ask Refund / Ask for a Credit Note up to 12.0), import of e-invoices of the vendors (only with l10n_it_edi_extension)</li>
+<li>[IMP] Vendor bills: new chapter How to create invoice from xml (Odoo 18.0, with l10n_it_edi): Upload from the bills list or the purchase journal card, what is imported (vendor, lines, taxes, due date, bank, attachments), duplicate check, checks before Confirm, import detail level and validation message with l10n_it_edi_extension</li>
+<li>[FIX] Credit note button of the invoice: Add Credit Note up to 16.0, Credit Note from 17.0; customer credit notes menu of 11.0</li>
+</ul>
+</p><p align="justify">
+<h4>18.0.1.0.6 (2026-11-13)</h4>
+</p><p align="justify">
 <ul>
 <li>[IMP] Invoice form and list: new section How to cancel or delete record (Cancel Journal Entries up to 12.0, Reset to Draft then Cancel from 13.0, sequence and audit trail limits on deletion); journal dashboard: new section How to archive or delete record</li>
 <li>[IMP] Invoice list: new sections How to insert a new record (button Create / New) and How to update a record (click on a line); journal dashboard: the same sections (cards are not created here, &#8942; &#8227; Configuration)</li>
@@ -178,7 +241,8 @@ della versione di Odoo in uso.
         <div class="oe_span6" align="left">
             <p class="oe_mt16"><b>Authors | Autori:</b></p>
             <p class="oe_mt16"><ul>
-<li><a href="https://www.zeroincombenze.it">Zeroincombenze srls</a></li>
+<li>Zeroincombenze srls &lt;False&gt;</li>
+<li><a href="https://www.zeroincombenze.it">SHS-AV s.r.l.</a></li>
 </ul></p>
         </div>
         <div class="oe_span6" align="left">
@@ -195,6 +259,6 @@ della versione di Odoo in uso.
     </div>
     <div class="oe_row oe_spaced">
         <p>This module is part of <a href="https://github.com/zeroincombenze/web_help">web_help</a> project.</p>
-        <p>Published information on | Informazioni pubblicate: 2026-11-15</p>
+        <p>Published information on | Informazioni pubblicate: 2026-12-07</p>
     </div>
 </section>

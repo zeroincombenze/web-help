@@ -19,6 +19,8 @@ Ogni pagina segue la struttura standard di web_context_help:
 * **Descrizione**: cosa sono le fatture, i loro stati e i campi principali
 * **Come inserire un nuovo record** (maschera): guida passo passo per creare,
   validare e inviare una fattura o una fattura fornitore
+* **Come duplicare un record** (maschera, lista e kanban): dove si trova il
+  comando Duplica, cosa la copia conserva e cosa azzera o rinomina
 * **Fatturazione da ordine di vendita** (maschera fattura cliente, solo con l'app Vendite
   installata): politica di fatturazione, stato fattura, fatture normali e
   anticipi, più ordini insieme

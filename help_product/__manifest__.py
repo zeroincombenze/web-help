@@ -6,11 +6,11 @@
 #
 {
     "name": "Help for product",
-    "version": "18.0.1.0.5",
+    "version": "18.0.1.0.6",
     "category": "Tutorial",
     "summary": "Context help pages for products and product variants",
     "author": "Zeroincombenze srls",
-    "website": "https://github.com/zeroincombenze/web_help",
+    "website": "https://www.zeroincombenze.it/il-software-migliora-azienda",
     "development_status": "Alpha",
     "license": "LGPL-3",
     "depends": ["product", "web_context_help"],

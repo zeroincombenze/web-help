@@ -35,3 +35,35 @@
     line-height: 1.4;
     white-space: nowrap;
 }
+
+.o_wch_html a.wch-button,
+.o_wch_html a.wch-action {
+    color: inherit;
+    text-decoration: underline;
+}
+// [:Reverse:] of the help sources: an action, with the upper and lower border
+.o_wch_html .wch-action {
+    display: inline-block;
+    padding: 0 0.45rem;
+    border: 0 solid $gray-600;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+    font-size: 0.9em;
+    font-weight: normal;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+// [``Notes``] of the help sources: a tab label, framed left, top and right
+.o_wch_html .wch-tab {
+    display: inline-block;
+    padding: 0 0.45rem;
+    border: 2px solid $gray-600;
+    border-bottom: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 0.9em;
+    font-weight: normal;
+    line-height: 1.4;
+    white-space: nowrap;
+}

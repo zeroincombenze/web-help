@@ -34,6 +34,19 @@ Premere [`Nuovo`] in alto a sinistra: in cima all'elenco si apre una riga
 vuota, dove scrivere il codice, il nome e la tipologia del conto. Vedere
 l'aiuto della maschera per il significato dei campi e per gli altri.
 
+.. _duplicate:
+
+Come duplicare un record
+------------------------
+
+Fare clic su una riga per aprire la sua maschera, quindi seguire l'aiuto della
+maschera per duplicare il record.
+
+.. help-version:: >=17
+
+   Per copiare più record insieme, selezionarne le righe e usare **Azioni ‣
+   Duplica**.
+
 .. help-include:: account_account_list_search.rst
 
 .. _update_record:

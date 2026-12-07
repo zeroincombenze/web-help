@@ -1,7 +1,9 @@
 .. _fields:
 
-Campi principali
-~~~~~~~~~~~~~~~~
+Campi principali e pulsanti
+---------------------------
+
+**Campi principali**
 
 .. help-version:: <13
 
@@ -26,9 +28,9 @@ Campi principali
 
    .. help-version:: >=11
 
-      Il :field:`metodo di arrotondamento di cassa <cash_rounding_id>`
-      (impostazione *Arrotondamento di cassa*) arrotonda il totale, ad es. a
-      0,05.
+      * Il :field:`metodo di arrotondamento di cassa <cash_rounding_id>`
+        (impostazione *Arrotondamento di cassa*) arrotonda il totale, ad es. a
+        0,05.
 
 .. help-version:: >=13
 
@@ -55,13 +57,17 @@ Campi principali
 
    .. help-version:: 13
 
-      Il :field:`riferimento di pagamento <invoice_payment_ref>` è il
-      riferimento da scrivere sul pagamento al fornitore; il :field:`conto
-      bancario <invoice_partner_bank_id>` è il conto del fornitore su cui si
-      paga.
+      * Il :field:`riferimento di pagamento <invoice_payment_ref>` è il
+        riferimento da scrivere sul pagamento al fornitore.
+      * Il :field:`conto bancario <invoice_partner_bank_id>` è il conto del
+        fornitore su cui si paga.
 
    .. help-version:: >=14
 
-      Il :field:`riferimento di pagamento <payment_reference>` è il
-      riferimento da scrivere sul pagamento al fornitore; la :field:`banca del
-      destinatario <partner_bank_id>` è il conto del fornitore su cui si paga.
+      * Il :field:`riferimento di pagamento <payment_reference>` è il
+        riferimento da scrivere sul pagamento al fornitore.
+      * La :field:`banca del destinatario <partner_bank_id>` è il conto del
+        fornitore su cui si paga.
+
+* **Altri campi**: fare clic sul pulsante [`Campi`] per l'aiuto di tutti gli
+  altri campi della vista.

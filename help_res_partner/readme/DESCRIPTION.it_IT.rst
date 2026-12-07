@@ -4,6 +4,8 @@ Ogni pagina segue la regola di aiuto di web_context_help:
 
 * **Descrizione**: cosa sono aziende, persone e indirizzi, con i campi principali
 * **Nuovo record** (maschera): guida passo passo per creare un'azienda con i suoi contatti e indirizzi
+* **Duplica record** (maschera, lista e kanban): dove si trova il comando
+  Duplica, cosa la copia conserva e cosa azzera o rinomina
 * **Modifica record** (maschera): modifica e unione dei contatti
 * **Come archiviare o eliminare un record** (maschera, lista e kanban):
   archiviazione, ripristino ed eliminazione dei contatti

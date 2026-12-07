@@ -1,7 +1,12 @@
 .. _cancel:
 
-How to cancel or delete record
-------------------------------
+How to cancel or delete an invoice
+----------------------------------
+
+**Purpose**: cancel an invoice that must no longer count, bring it back to
+draft, or delete it when it is allowed.
+
+**Steps**
 
 .. help-version:: <13
 
@@ -42,8 +47,7 @@ How to cancel or delete record
       (its payments are unreconciled and stay open), then
       :version:`<15|[\`Cancel Entry\`];*|[\`Cancel\`]`. [`Reset to Draft`] is refused
       in a locked period and is missing on journals whose entries are hashed
-      (inalterability): issue a credit note instead, see *How to update a
-      record*.
+      (inalterability): issue a credit note instead, see *How to update an invoice*.
 
       .. help-version:: >=17
 

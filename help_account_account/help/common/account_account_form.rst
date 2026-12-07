@@ -36,6 +36,8 @@ reports (balance sheet, profit and loss, tax report) add up the accounts.
 
 .. help-include:: account_account_new.rst
 
+.. help-include:: account_account_duplicate.rst
+
 .. help-include:: account_account_update.rst
 
 .. help-include:: account_account_cancel.rst

@@ -48,6 +48,14 @@ Come inserire un nuovo record
 Qui non si aggiungono schede: un nuovo registro si crea nella
 configurazione, vedere *Come configurare*.
 
+.. _duplicate:
+
+Come duplicare un record
+------------------------
+
+Qui non si duplicano schede: un registro si duplica dalla sua maschera nella
+configurazione, vedere *Come configurare*.
+
 .. help-include:: account_journal_dashboard_search.rst
 
 .. _update_record:

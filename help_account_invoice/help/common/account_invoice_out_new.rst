@@ -1,7 +1,12 @@
 .. _new_record:
 
-How to insert a new record
---------------------------
+How to insert a new invoice
+---------------------------
+
+**Purpose**: create a customer invoice, from scratch or from a sale order, and
+send it to the customer.
+
+**Steps**
 
 .. help-version:: <13
 
@@ -14,13 +19,13 @@ How to insert a new record
    #. Write the :field:`invoice date <date_invoice>`, or leave it empty to use
       the validation date. Without payment terms, write the :field:`due date
       <date_due>`.
-   #. In the **Invoice Lines** tab press :version:`<12|[\`Add an item\`];*|[\`Add
+   #. In the [``Invoice Lines``] tab press :version:`<12|[\`Add an item\`];*|[\`Add
       a line\`]`, pick the product and set the quantity: description, account,
       price and taxes are proposed and can be changed. A line without product
       needs a description and an account.
    #. Check the totals under the lines and write the :field:`additional
       information <comment>` printed on the invoice, if any.
-   #. Complete the **Other Info** tab: :field:`salesperson <user_id>`,
+   #. Complete the [``Other Info``] tab: :field:`salesperson <user_id>`,
       :field:`journal <journal_id>`, :field:`source document <origin>`.
    #. Press [`Save`].
       :version:`10|**PRO-FORMA** (*Allow pro-forma invoices* setting) marks the
@@ -33,7 +38,7 @@ How to insert a new record
    #. Press :version:`<12|[\`Send by Email\`];*|[\`Send & Print\`]` to send the
       invoice with its PDF to the customer.
 
-.. help-version:: >=13
+.. help-version:: 13-17
 
    #. Open **Invoicing ‣ Customers ‣ Invoices** and press
       :version:`<17|[\`Create\`];*|[\`New\`]`. Invoices are also created from
@@ -45,17 +50,17 @@ How to insert a new record
    #. Write the :field:`invoice date <invoice_date>`, or leave it empty to use
       the confirmation date. Without payment terms, write the :field:`due date
       <invoice_date_due>`.
-   #. In the **Invoice Lines** tab press [`Add a line`], pick the product and
+   #. In the [``Invoice Lines``] tab press [`Add a line`], pick the product and
       set the quantity: description, account, price and taxes are proposed and
       can be changed. [`Add a section`] and [`Add a note`] organise the
       lines.
       :version:`>=18|**Catalog** adds several products at once.`
    #. Check the totals under the lines and write the :field:`terms and
       conditions <narration>`, if any.
-   #. Complete the **Other Info** tab: :field:`customer reference <ref>`,
+   #. Complete the [``Other Info``] tab: :field:`customer reference <ref>`,
       :field:`salesperson <invoice_user_id>`, :field:`fiscal position
       <fiscal_position_id>`, :field:`Incoterm <invoice_incoterm_id>`.
-   #. :version:`<17|Press [\`Save\`].;*|The record is saved automatically when
+   #. :version:`<17|Press [\`Save\`].;*|The invoice is saved automatically when
       you leave it, or at once with the cloud icon next to the breadcrumb.`
    #. Press :version:`13|[\`Post\`];*|[\`Confirm\`]`: Odoo assigns the
       :field:`number <name>` from the sequence of the journal and the status
@@ -63,3 +68,27 @@ How to insert a new record
       zero: create a credit note instead.
    #. Press :version:`<18|[\`Send & Print\`];*|[\`Send\`]` to send the invoice with
       its PDF to the customer.
+
+.. help-version:: 18
+
+   #. Open **Accounting ‣ Customers ‣ Invoices** and press [`New`].
+   #. In the :field:`customer <partner_id>` field write the name or the VAT
+      number and choose it from the list. Odoo takes the address, the
+      :field:`payment terms <invoice_payment_term_id>` and the :field:`fiscal
+      position <fiscal_position_id>` of the customer.
+   #. Check the :field:`invoice date <invoice_date>`: Odoo proposes today.
+   #. Check the :field:`journal <journal_id>`.
+   #. In the [``Invoice Lines``] tab press [`Add a line`] and choose the
+      product. Odoo proposes the account, quantity 1, unit of measure, product
+      price and tax, e.g. "Iva 22% VENDITE".
+   #. Correct quantity and price if needed, and enter the discount, if any.
+   #. Add the other lines in the same way. [`Add a section`] and [`Add a note`]
+      organise the lines; **Catalog** adds several products at once.
+   #. If the customer asks for it, in the [``Other Info``] tab fill in the
+      :field:`customer reference <ref>`.
+   #. Check the totals at the bottom (untaxed amount, VAT, total).
+   #. Press [`Confirm`]: Odoo assigns the :field:`number <name>` from the
+      sequence of the journal and the status becomes *Posted*. Odoo refuses to
+      confirm an invoice with a total below zero: create a credit note
+      instead.
+   #. Press [`Send`] to send the invoice with its PDF to the customer.

@@ -9,6 +9,7 @@ import os
 import re
 import shutil
 import tempfile
+from unittest import mock
 
 from odoo.exceptions import AccessError, ValidationError
 from odoo.modules.module import get_module_path
@@ -908,6 +909,45 @@ class TestContextHelpHttp(common.HttpCase):
             standard.write({"html": "<p>no</p>"})
         self.assertEqual(standard.wch_page_to_edit().priority, 32)
 
+    def test_static_videos(self):
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        for fn in (
+            "static/description/demo.mp4",
+            "static/src/clip one.webm",
+            "static/description/demo.png",
+            "static/lib/skip.mp4",
+            "static/.hidden/skip.mp4",
+            "other/skip.mp4",
+        ):
+            os.makedirs(os.path.dirname(os.path.join(tmp, fn)), exist_ok=True)
+            with open(os.path.join(tmp, fn), "wb") as fd:
+                fd.write(b"video")
+        Page = self.env["context.help.page"]
+        with mock.patch(
+            "odoo.addons.web_context_help.models.context_help_page.get_module_path",
+            side_effect=lambda name, **kw: tmp if name == "web_context_help" else "",
+        ):
+            videos = Page._wch_static_videos()
+            listed = Page.video_list()
+        self.assertEqual(
+            [(v["name"], v["url"], v["module"]) for v in videos],
+            [
+                (
+                    "web_context_help/static/description/demo.mp4",
+                    "/web_context_help/static/description/demo.mp4",
+                    "web_context_help",
+                ),
+                (
+                    "web_context_help/static/src/clip one.webm",
+                    "/web_context_help/static/src/clip%20one.webm",
+                    "web_context_help",
+                ),
+            ],
+        )
+        self.assertEqual(videos[0]["size"], 5)
+        self.assertEqual(listed["videos"][:2], videos)
+
     def test_videos(self):
         tmp = tempfile.mkdtemp()
         self.addCleanup(shutil.rmtree, tmp)
@@ -926,9 +966,9 @@ class TestContextHelpHttp(common.HttpCase):
         Page = self.env["context.help.page"]
         listed = Page.video_list()
         self.assertTrue(listed["exists"])
-        self.assertEqual(
-            [v["name"] for v in listed["videos"]], ["intro.mp4", "sale/order.webm"]
-        )
+        legacy = [v for v in listed["videos"] if not v["module"]]
+        self.assertEqual([v["name"] for v in legacy], ["intro.mp4", "sale/order.webm"])
+        self.assertEqual(legacy[0]["url"], "/web_context_help/video/intro.mp4")
         self.assertFalse(Page.video_file("../secret.mp4"))
         self.assertFalse(Page.video_file("notes.txt"))
         self.authenticate("admin", "admin")
@@ -943,7 +983,7 @@ class TestContextHelpHttp(common.HttpCase):
         res = self.url_open("/web_context_help/video/..%2Fsecret.mp4")
         self.assertEqual(res.status_code, 404)
         res = self.make_jsonrpc_request("/web_context_help/videos")
-        self.assertEqual(len(res["videos"]), 2)
+        self.assertEqual(len([v for v in res["videos"] if not v["module"]]), 2)
         # only the administrator lists the videos
         self.env["res.users"].create(
             {

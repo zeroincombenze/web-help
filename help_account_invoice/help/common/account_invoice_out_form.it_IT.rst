@@ -30,85 +30,58 @@
 Fattura cliente
 ===============
 
+Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
+clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
+
 .. _description:
 
 Descrizione
 -----------
 
-Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
-clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
-
 .. help-version:: <13
 
    Una fattura chiede al :field:`cliente <partner_id>` il pagamento di beni o
    servizi. Le sue rettifiche sono le **note di credito**. Prodotti, quantità,
-   prezzi e imposte sono elencati nella scheda **Righe fattura**.
-
-   La barra dello :field:`stato <state>` in alto mostra a che punto è la
-   fattura:
-
-   * *Bozza*: la fattura si modifica liberamente; non ha numero e non ha
-     effetto sui conti.
-   * *Aperta*: validata. Odoo ha assegnato il :field:`numero <number>` e ha
-     scritto la registrazione contabile; la fattura attende il pagamento.
-   * *Pagata*: i pagamenti coprono l'intero importo.
-   * *Annullata*: la fattura non conta più.
-
-   .. help-version:: 10
-
-      Con l'impostazione *Consentire fatture pro-forma* una bozza può diventare
-      *Pro-forma*: una bozza inviata al cliente prima della validazione.
-
-   .. help-version:: 12
-
-      Tra *Aperta* e *Pagata* la fattura è *In pagamento*: pagata, in attesa
-      che il pagamento sia abbinato all'estratto conto bancario.
+   prezzi e imposte sono elencati nella scheda [``Righe fattura``].
 
 .. help-version:: >=13
 
    Una fattura chiede al :field:`cliente <partner_id>` il pagamento di beni o
    servizi. Le sue rettifiche sono le **note di credito**. Prodotti, quantità,
-   prezzi e imposte sono elencati nella scheda **Righe fattura**, i dare e
-   avere che ne derivano nella scheda **Movimenti contabili**.
+   prezzi e imposte sono elencati nella scheda [``Righe fattura``], i dare e
+   avere che ne derivano nella scheda [``Movimenti contabili``].
 
    Una fattura è una registrazione contabile di tipo fattura: la stessa
    maschera mostra anche le fatture fornitore e le registrazioni contabili
    semplici, che hanno un loro aiuto.
 
-   La barra dello :field:`stato <state>` in alto mostra lo stato contabile:
+.. help-include:: account_invoice_out_statusbar.rst
 
-   * *Bozza*: la fattura si modifica liberamente e non ha effetto sui conti.
-   * :version:`13|*Confermato*;*|*Confermata*`: Odoo ha assegnato il
-     :field:`numero <name>` e la fattura conta nei conti.
-   * *Annullata*: la fattura non conta più.
-
-   .. help-version:: 13
-
-      Una fascia mostra lo :field:`stato del pagamento
-      <invoice_payment_state>`: *Non pagato*, *In pagamento* o *Pagata*.
-
-   .. help-version:: >=14
-
-      Una fascia mostra lo :field:`stato del pagamento <payment_state>`: *Non
-      pagata*, *Parzialmente pagata*, *In pagamento* (pagata, in attesa
-      dell'estratto conto bancario), *Pagata* o *Stornata* (annullata da una
-      nota di credito).
+.. help-include:: account_invoice_out_notices.rst
 
 .. help-include:: account_invoice_out_fields.rst
+
+.. help-include:: account_invoice_out_form_actions.rst
 
 .. help-include:: account_invoice_out_new.rst
 
 .. help-include:: account_invoice_out_sale.rst
 
+.. help-include:: account_invoice_out_down_payment.rst
+
+.. help-include:: account_invoice_out_duplicate.rst
+
 .. help-include:: account_invoice_out_update.rst
 
 .. help-include:: account_invoice_out_cancel.rst
 
-.. help-include:: account_invoice_out_form_actions.rst
-
-.. help-include:: account_invoice_out_configure.rst
+.. help-include:: account_invoice_out_mistakes.rst
 
 .. help-include:: account_invoice_out_report.rst
+
+.. help-include:: account_invoice_out_form_other_actions.rst
+
+.. help-include:: account_invoice_out_see_also.rst
 
 .. help-include:: account_invoice_out_example.rst
 
@@ -228,6 +201,8 @@ Fare clic sul pulsante [`Argomento`] per tornare alla pagina di aiuto specifica.
 
 .. help-question::
    :auto:
+
+.. help-include:: account_invoice_out_configure.rst
 
 .. _footer:
 

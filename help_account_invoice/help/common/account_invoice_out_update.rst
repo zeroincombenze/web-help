@@ -1,7 +1,12 @@
 .. _update_record:
 
-How to update a record
-----------------------
+How to update an invoice
+------------------------
+
+**Purpose**: change an invoice, correct it after it was confirmed, register its
+payment or refund the customer.
+
+**Steps**
 
 .. help-version:: <13
 
@@ -11,7 +16,7 @@ How to update a record
       [`Cancel Invoice`], then [`Reset to Draft`], change it and press
       [`Validate`] again: it keeps its number. Cancelling needs the
       *Allow Cancelling Entries* option of the journal, see *How to set up*.
-   #. To register a payment, see *Other actions*.
+   #. To register a payment, see *Main fields and buttons*.
    #. To refund the customer, press :version:`10|[\`Refund Invoice\`];*|[\`Add
       Credit Note\`]`, write the reason and the date, choose the method and
       press :version:`10|[\`Create Refund\`];*|[\`Add Credit Note\`]`:
@@ -33,7 +38,7 @@ How to update a record
       it and press :version:`13|[\`Post\`];*|[\`Confirm\`]` again; it keeps its
       number. The button is missing in a locked period and on secured
       journals: issue a credit note instead.
-   #. To register a payment, see *Other actions*.
+   #. To register a payment, see *Main fields and buttons*.
    #. To refund the customer, press :version:`<17|[\`Add Credit Note\`];*|[\`Credit
       Note\`]`, write the reason and check the reversal date and the journal.
 

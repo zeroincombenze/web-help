@@ -6,17 +6,16 @@ Come inserire un nuovo record
 I passi caricano il termine *30 giorni*: l'intero importo scade 30 giorni dopo
 la data fattura (fattura del 15 gennaio, scadenza 14 febbraio).
 
-#. Aprire **Fatturazione ‣ Configurazione ‣**
-   :version:`<12|**Gestione**;12|**Amministrazione**;*|**Fatturazione**`
-   **‣ Termini di pagamento** e premere :version:`<17|[\`Crea\`];*|[\`Nuovo\`]`.
-#. Scrivere il :field:`nome <name>`, ad es. *30 giorni*: è il testo mostrato
-   quando si sceglie il termine su un partner o una fattura.
-#. Scrivere la :field:`descrizione in fattura <note>`, ad es. *Pagamento a 30
-   giorni data fattura*: è stampata sul PDF della fattura.
-
 .. help-version:: <16
 
-   4. La tabella **Condizioni** contiene già una riga *Saldo* a 0 giorni:
+   #. Aprire **Fatturazione ‣ Configurazione ‣**
+      :version:`<12|**Gestione**;12|**Amministrazione**;*|**Fatturazione**`
+      **‣ Termini di pagamento** e premere :version:`<17|[\`Crea\`];*|[\`Nuovo\`]`.
+   #. Scrivere il :field:`nome <name>`, ad es. *30 giorni*: è il testo mostrato
+      quando si sceglie il termine su un partner o una fattura.
+   #. Scrivere la :field:`descrizione in fattura <note>`, ad es. *Pagamento a 30
+      giorni data fattura*: è stampata sul PDF della fattura.
+   #. La tabella **Condizioni** contiene già una riga *Saldo* a 0 giorni:
       cliccarla per aprirne la maschera.
    #. Lasciare :field:`Tipo <value>` su *Saldo*, scrivere 30 in
       :field:`Numero di giorni <days>` e scegliere l'opzione
@@ -32,7 +31,14 @@ la data fattura (fattura del 15 gennaio, scadenza 14 febbraio).
 
 .. help-version:: 16
 
-   4. La tabella **Condizioni** contiene già una riga *Saldo* a 0 giorni:
+   #. Aprire **Fatturazione ‣ Configurazione ‣**
+      :version:`<12|**Gestione**;12|**Amministrazione**;*|**Fatturazione**`
+      **‣ Termini di pagamento** e premere :version:`<17|[\`Crea\`];*|[\`Nuovo\`]`.
+   #. Scrivere il :field:`nome <name>`, ad es. *30 giorni*: è il testo mostrato
+      quando si sceglie il termine su un partner o una fattura.
+   #. Scrivere la :field:`descrizione in fattura <note>`, ad es. *Pagamento a 30
+      giorni data fattura*: è stampata sul PDF della fattura.
+   #. La tabella **Condizioni** contiene già una riga *Saldo* a 0 giorni:
       cliccarla e scrivere 30 in :field:`Giorni <days>`. Lasciare
       :field:`Mesi <months>` a 0 e :field:`Fine del mese <end_month>` spento.
    #. Controllare l'*Esempio* sotto la tabella: con data fattura 15 gennaio,
@@ -41,7 +47,14 @@ la data fattura (fattura del 15 gennaio, scadenza 14 febbraio).
 
 .. help-version:: >=17
 
-   4. La tabella **Termini di scadenza** contiene già una riga *100 %
+   #. Aprire **Fatturazione ‣ Configurazione ‣**
+      :version:`<12|**Gestione**;12|**Amministrazione**;*|**Fatturazione**`
+      **‣ Termini di pagamento** e premere :version:`<17|[\`Crea\`];*|[\`Nuovo\`]`.
+   #. Scrivere il :field:`nome <name>`, ad es. *30 giorni*: è il testo mostrato
+      quando si sceglie il termine su un partner o una fattura.
+   #. Scrivere la :field:`descrizione in fattura <note>`, ad es. *Pagamento a 30
+      giorni data fattura*: è stampata sul PDF della fattura.
+   #. La tabella **Termini di scadenza** contiene già una riga *100 %
       Percentuale Dopo 0 Giorni che seguono la data di fatturazione*:
       cliccare :field:`Dopo <nb_days>` e scrivere 30; lasciare *Giorni che
       seguono la data di fatturazione*.

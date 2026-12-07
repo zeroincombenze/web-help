@@ -37,6 +37,8 @@ stored on its :field:`partner <partner_id>`, a contact like any other.
 
 .. help-include:: res_company_new.rst
 
+.. help-include:: res_company_duplicate.rst
+
 .. help-include:: res_company_update.rst
 
 .. help-include:: res_company_cancel.rst

@@ -52,11 +52,20 @@ Custom directives::
           RST text of the step          actions, breadcrumb, statusbar.
                                         :click: Next clicks the target.
 
+    .. help-video:: /module/static/description/demo.mp4
+       :alt: Title of the video         tooltip and accessible name
+       :width: 100%                     max width; 960px when missing
+
+       Same player the page editor inserts; the file is in the static
+       directory of a module, like the image directive.
+
 Roles: :field:`name` (highlight field in Odoo tab), :tour:`name` (run tour),
 :version:`16|text;17-18|text;*|text` (text of the first matching version).
 
 Buttons: [`Save`] is shown as a button, the label inside a frame
-(<span class="wch-button">); see button_frames().
+(<span class="wch-button">); tabs: [``Notes``] is shown as a tab, the label
+inside a frame without bottom line (<span class="wch-tab">); see
+button_frames().
 
 Version conditions: ``16``, ``16-18``, ``>=17``, ``>17``, ``<=16``, ``<17``,
 ``*`` (any), several joined by comma (``10,16``). The version is the major
@@ -199,6 +208,11 @@ TOUR_ALIASES = (
 TOUR_KINDS = ("field", "button", "tab", "menu", "css")
 TOUR_POSITIONS = ("auto", "top", "bottom", "left", "right")
 RE_TOUR_NAME = re.compile(r"^[A-Za-z0-9_.-]+$")
+VIDEO_EXTS = (".mp4", ".m4v", ".webm", ".ogv", ".ogg", ".mov")
+VIDEO_TEXTS = {
+    "en_US": ("The browser cannot play the video: ", "download it"),
+    "it_IT": ("Il browser non riesce a riprodurre il video: ", "scaricalo"),
+}
 
 
 def parse_installed(spec):
@@ -378,6 +392,9 @@ class HelpPage(Directive):
         return []
 
 
+MAX_INCLUDE_DEPTH = 10
+
+
 class HelpInclude(Directive):
     required_arguments = 1
     has_content = False
@@ -392,10 +409,18 @@ class HelpInclude(Directive):
         )
         if not path:
             raise self.error("help-include: file %s not found" % self.arguments[0])
-        stack = _store(self.state.document, "wch_include_stack", [])
-        if path in stack or len(stack) > 10:
+        # Recursion is checked on the chain of the files that include this
+        # one, not on every file included so far: a page may include many
+        # files, and the same file may be included again in another branch.
+        includer = self.state_machine.get_source_and_line(self.lineno)[0]
+        parents = _store(self.state.document, "wch_include_parents", {})
+        chain = []
+        while includer and includer not in chain and len(chain) <= MAX_INCLUDE_DEPTH:
+            chain.append(includer)
+            includer = parents.get(includer)
+        if path in chain or len(chain) > MAX_INCLUDE_DEPTH:
             raise self.error("help-include: recursive include of %s" % path)
-        stack.append(path)
+        parents[path] = chain[0] if chain else None
         lines = read_text(path).splitlines()
         self.state_machine.insert_input(lines, path)
         return []
@@ -551,6 +576,331 @@ class HelpStep(Directive):
         return [box]
 
 
+class HelpVideo(Directive):
+    """Video of the static directory of a module, as the image directive.
+
+    The player is the one the page editor inserts: started by a click."""
+
+    required_arguments = 1
+    final_argument_whitespace = True
+    option_spec = {"alt": directives.unchanged, "width": directives.unchanged}
+
+    def run(self):
+        settings = self.state.document.settings
+        url = self.arguments[0].strip()
+        path = url.split("?", 1)[0].split("#", 1)[0]
+        if not path.startswith("/") or not path.lower().endswith(VIDEO_EXTS):
+            raise self.error(
+                "help-video: %r is not the URL of a video file (%s) of a module "
+                "static directory" % (url, ", ".join(VIDEO_EXTS))
+            )
+        if ".." in path.split("/"):
+            raise self.error("help-video: %r goes out of the directory" % url)
+        width = (self.options.get("width") or "").strip() or "960px"
+        if not re.match(r"^\d+(\.\d+)?(px|%|em|rem|vw)?$", width):
+            raise self.error("help-video: invalid width %r" % width)
+        if width.isdigit():
+            width += "px"
+        alt = re.sub(r"\s+", " ", self.options.get("alt") or "").strip()
+        text, download = VIDEO_TEXTS.get(settings.wch_lang, VIDEO_TEXTS[DEFAULT_LANG])
+        sep = "&" if "?" in url else "?"
+        html = (
+            '<p><video src="%(url)s" controls="" preload="metadata"'
+            ' style="max-width:100%%; width:%(width)s;" title="%(title)s">'
+            '%(text)s<a href="%(url)s%(sep)sdownload=1">%(download)s</a>.'
+            "</video></p>"
+        ) % {
+            "url": escape(url),
+            "width": escape(width),
+            "title": escape(alt or os.path.basename(path)),
+            "text": escape(text),
+            "download": escape(download),
+            "sep": sep,
+        }
+        return [nodes.raw("", html, format="html")]
+
+
+# [`Text|link`], [:Text|link:]: a button, an action or a box of a flow which
+# is a link too
+RE_LINK_SCHEME = re.compile(r"^([a-zA-Z][a-zA-Z0-9+.-]*):")
+LINK_SCHEMES = ("http", "https", "mailto")
+
+
+def split_link(text):
+    """ "Text|link" -> (text, link); link is "" when missing or when its
+    scheme is not allowed, e.g. javascript:"""
+    label, _sep, link = text.partition("|")
+    # a link wrapped on two lines has no space inside
+    link = re.sub(r"[\x00-\x20]+", "", link)
+    scheme = RE_LINK_SCHEME.match(link)
+    if scheme and scheme.group(1).lower() not in LINK_SCHEMES:
+        link = ""
+    return re.sub(r"\s+", " ", label).strip(), link
+
+
+# help-flow: a status flow drawn as inline SVG, written as in Mermaid
+# a state is a name, as a Python one, or [`any text`] or [`any text|link`]
+FLOW_STATE = r"(\[`[^`]+`\]|[^\W\d]\w*)"
+RE_FLOW_STATE = re.compile("^%s$" % FLOW_STATE, re.UNICODE)
+RE_FLOW_EDGE = re.compile(
+    r"^%s\s*-->\s*%s(?:\s+:\s+(.+))?$" % (FLOW_STATE, FLOW_STATE), re.UNICODE
+)
+RE_FLOW_LABEL = re.compile(r"^\[(`|:)(.+?)\1\]$")
+FLOW_CHAR = 7.4  # estimated width of a character of the 13px text
+FLOW_BOX_H = 40
+FLOW_STYLES = {"`": "button", ":": "action"}
+UNDERLINE = ' text-decoration="underline"'
+
+
+def _flow_label(text):
+    """(text, style, link) of an edge label: [`button`], [:action:], both
+    also as "text|link", or plain"""
+    text = (text or "").strip()
+    match = RE_FLOW_LABEL.match(text)
+    if not match:
+        return text, "text", ""
+    label, link = split_link(match.group(2))
+    return label, FLOW_STYLES[match.group(1)], link
+
+
+def flow_parse(lines):
+    """lines "A --> B : label" or "A" -> (states, edges, links of the states);
+    ValueError on a line that is neither"""
+    states, edges, links = [], [], {}
+    for line in lines:
+        line = line.strip()
+        if not line:
+            continue
+        match = RE_FLOW_EDGE.match(line)
+        if match:
+            sides = (match.group(1), match.group(2))
+        elif RE_FLOW_STATE.match(line):
+            sides = (line,)
+        else:
+            raise ValueError(line)
+        names = []
+        for side in sides:
+            name, link = split_link(side[2:-2]) if side[0] == "[" else (side, "")
+            if not name:
+                raise ValueError(line)
+            if name not in states:
+                states.append(name)
+            # one declaration of the link is enough for the box
+            if link:
+                links.setdefault(name, link)
+            names.append(name)
+        if match:
+            if names[0] == names[1]:
+                raise ValueError(line)
+            edges.append((names[0], names[1], _flow_label(match.group(3))))
+    return states, edges, links
+
+
+def flow_layout(states, edges):
+    """{state: (column, row)}: row 0 is the main line, built from the first
+    state following the first arrow to a state not yet placed; the other
+    states go below the state they come from"""
+    place = {}
+    current, column = states[0], 0
+    while current is not None:
+        place[current] = (column, 0)
+        column += 1
+        current = next(
+            (t for s, t, _l in edges if s == current and t not in place), None
+        )
+    for name in states:
+        if name in place:
+            continue
+        below = next((place[s][0] for s, t, _l in edges if t == name and s in place), 0)
+        row = 1
+        while (below, row) in place.values():
+            below += 1
+            if below >= column:
+                below, row = 0, row + 1
+        place[name] = (below, row)
+    return place
+
+
+def flow_svg(states, edges, title="", links=None):
+    """The <svg> of the flow. The colours follow the page (currentColor and
+    the accent of the help window), so it works in light and dark mode"""
+    links = links or {}
+    place = flow_layout(states, edges)
+
+    def linked(link, svg):
+        return '<a href="%s">%s</a>' % (escape(link), svg) if link else svg
+
+    widths = [len(label[0]) * FLOW_CHAR for _s, _t, label in edges] or [0]
+    box_w = int(max(90, max(len(n) for n in states) * FLOW_CHAR + 28))
+    gap = int(max(80, max(widths) + 36))
+    columns = max(c for c, _r in place.values()) + 1
+    rows = max(r for _c, r in place.values()) + 1
+    # room above the main line for the arrows that skip a state
+    skip = any(
+        place[s][1] == 0 and place[t][1] == 0 and abs(place[s][0] - place[t][0]) > 1
+        for s, t, _l in edges
+    )
+    top = 50 if skip else 10
+    row_h = FLOW_BOX_H + 66
+    width = columns * box_w + (columns - 1) * gap + 20
+    height = top + (rows - 1) * row_h + FLOW_BOX_H + (30 if rows == 1 else 10)
+
+    def corner(name):
+        column, row = place[name]
+        return 10 + column * (box_w + gap), top + row * row_h
+
+    marker = (
+        "wchflow" + hashlib.md5(repr((states, edges)).encode("utf-8")).hexdigest()[:8]
+    )
+    arrows, labels = [], []
+    min_x, max_x = 0, width
+    pairs = set((s, t) for s, t, _l in edges)
+    for source, target, (text, style, link) in edges:
+        x1, y1 = corner(source)
+        x2, y2 = corner(target)
+        (c1, r1), (c2, r2) = place[source], place[target]
+        both = (target, source) in pairs
+        anchor = "middle"
+        if r1 == r2 and abs(c1 - c2) == 1:
+            forward = c2 > c1
+            y = y1 + (12 if forward else FLOW_BOX_H - 12)
+            start = x1 + box_w if forward else x1
+            end = x2 if forward else x2 + box_w
+            path = "M%d %d L%d %d" % (start, y, end, y)
+            lx, ly = (start + end) / 2.0, y - 7 if forward else y + 18
+        elif r1 == r2:
+            forward = c2 > c1
+            sx, ex = x1 + box_w / 2.0, x2 + box_w / 2.0
+            edge_y = y1 if forward else y1 + FLOW_BOX_H
+            bend = edge_y - 40 if forward else edge_y + 40
+            path = "M%d %d C%d %d %d %d %d %d" % (
+                sx,
+                edge_y,
+                sx,
+                bend,
+                ex,
+                bend,
+                ex,
+                edge_y,
+            )
+            lx, ly = (sx + ex) / 2.0, bend + (6 if forward else 4)
+        else:
+            down = r2 > r1
+            shift = (-14 if down else 14) if both else 0
+            sx = x1 + box_w / 2.0 + shift
+            ex = x2 + box_w / 2.0 + shift
+            sy = y1 + FLOW_BOX_H if down else y1
+            ey = y2 if down else y2 + FLOW_BOX_H
+            path = "M%d %d L%d %d" % (sx, sy, ex, ey)
+            # the labels of a couple of arrows go on the two sides
+            anchor = "end" if both and down else "start"
+            # a slanted arrow has its label near the start, off the other labels
+            at = 0.5 if c1 == c2 else 0.3
+            lx = sx + (ex - sx) * at + (-8 if anchor == "end" else 8)
+            ly = sy + (ey - sy) * at + 4
+        arrows.append(
+            '<path d="%s" fill="none" stroke="currentColor" stroke-width="1.5" '
+            'marker-end="url(#%s)"/>' % (path, marker)
+        )
+        if not text:
+            continue
+        size = len(text) * FLOW_CHAR
+        left = {"start": lx, "middle": lx - size / 2.0, "end": lx - size}[anchor]
+        # a label may go out of the boxes: the drawing gets wider
+        min_x = min(min_x, int(left) - 8)
+        max_x = max(max_x, int(left + size) + 8)
+        frame = []
+        if style == "button":
+            frame.append(
+                '<rect x="%d" y="%d" width="%d" height="18" rx="4" fill="none" '
+                'pointer-events="all" stroke="currentColor" stroke-opacity="0.5"/>'
+                % (left - 4, ly - 13, size + 8)
+            )
+        elif style == "action":
+            for line_y in (ly - 13, ly + 5):
+                frame.append(
+                    '<path d="M%d %d H%d" stroke="currentColor" '
+                    'stroke-opacity="0.6" stroke-width="1.5"/>'
+                    % (left - 4, line_y, left + size + 4)
+                )
+        frame.append(
+            '<text x="%d" y="%d" text-anchor="%s" fill="currentColor"%s>%s</text>'
+            % (lx, ly, anchor, UNDERLINE if link else "", escape(text))
+        )
+        labels.append(linked(link, "".join(frame)))
+    boxes = []
+    for name in states:
+        x, y = corner(name)
+        link = links.get(name)
+        box = (
+            '<rect x="%d" y="%d" width="%d" height="%d" rx="6" fill="none" '
+            'pointer-events="all" stroke-width="2" '
+            'style="stroke:var(--wch-accent, #714b67)"/>'
+            '<text x="%d" y="%d" text-anchor="middle" font-weight="600" '
+            'fill="currentColor"%s>%s</text>'
+            % (
+                x,
+                y,
+                box_w,
+                FLOW_BOX_H,
+                x + box_w / 2.0,
+                y + 25,
+                UNDERLINE if link else "",
+                escape(name),
+            )
+        )
+        boxes.append(linked(link, box))
+    return (
+        '<svg class="wch-flow" xmlns="http://www.w3.org/2000/svg" '
+        'viewBox="%d 0 %d %d" width="%d" role="%s" aria-label="%s" '
+        'style="max-width:100%%; height:auto; font-size:13px">'
+        '<defs><marker id="%s" viewBox="0 0 10 10" refX="9" refY="5" '
+        'markerWidth="7" markerHeight="7" orient="auto">'
+        '<path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>'
+        "%s%s%s</svg>"
+        % (
+            min_x,
+            max_x - min_x,
+            height,
+            max_x - min_x,
+            "group" if links or any(e[2][2] for e in edges) else "img",
+            escape(title or ", ".join(states)),
+            marker,
+            "".join(arrows),
+            "".join(boxes),
+            "".join(labels),
+        )
+    )
+
+
+class HelpFlow(Directive):
+    """Status flow, one arrow a line as in Mermaid:
+
+    .. help-flow::
+       :alt: Life of an invoice
+
+       Draft --> Posted : [`Confirm`]
+       Posted --> [`In Payment|#pay`] : [`Pay|#pay`]
+
+    A state is a name without spaces and symbols, or [`any text`], or
+    [`any text|link`]. A label written [`...`] is shown as a button,
+    [:...:] as an action."""
+
+    has_content = True
+    option_spec = {"alt": directives.unchanged}
+
+    def run(self):
+        try:
+            states, edges, links = flow_parse(self.content)
+        except ValueError as exc:
+            raise self.error("help-flow: invalid line %s" % exc)
+        if not states:
+            raise self.error("help-flow: no state")
+        alt = re.sub(r"\s+", " ", self.options.get("alt") or "").strip()
+        html = "<p>%s</p>" % flow_svg(states, edges, alt, links)
+        return [nodes.raw("", html, format="html")]
+
+
 class HelpTour(Directive):
     """Guided tour run in the Odoo tab: a button followed by its hidden steps.
 
@@ -669,6 +1019,8 @@ directives.register_directive("help-inherit", HelpInherit)
 directives.register_directive("help-question", HelpQuestion)
 directives.register_directive("help-version", HelpVersion)
 directives.register_directive("help-if", HelpIf)
+directives.register_directive("help-video", HelpVideo)
+directives.register_directive("help-flow", HelpFlow)
 directives.register_directive("help-tour", HelpTour)
 directives.register_directive("help-step", HelpStep)
 roles.register_local_role("version", version_role)
@@ -686,31 +1038,108 @@ RE_ASTRAL_SUBST = re.compile(
 )
 
 
-def button_frames(document):
-    """[`Label`] -> <span class="wch-button">Label</span>.
+# the label has no ":", the link may have it, e.g. https:
+RE_ACTION = re.compile(r"\[:([^:\[\]|]+(?:\|[^\[\]]*?)?):\]")
+RE_ACTION_OPEN = re.compile(r"\[:[^:\[\]|]+\|[^\[\]]*$")
 
-    Docutils reads [`Label`] as "[", a title reference (the default role) and
-    "]": the three become one inline node, the label in a frame. Literal
-    blocks hold no title reference, so the syntax can still be shown there."""
-    for ref in _findall(document, nodes.title_reference):
+
+def _join_action_links(document):
+    """Docutils turns a web or mail address into a reference, splitting the
+    text of [:Label|https://...:]: join the pieces again"""
+    for ref in list(_findall(document, nodes.reference)):
         parent = ref.parent
         index = parent.index(ref)
-        if index == 0 or index + 1 >= len(parent.children):
+        if "name" in ref or index == 0 or index + 1 >= len(parent.children):
             continue
         before, after = parent.children[index - 1], parent.children[index + 1]
         if not (
             isinstance(before, nodes.Text)
             and isinstance(after, nodes.Text)
-            and before.astext().endswith("[")
-            and after.astext().startswith("]")
+            and RE_ACTION_OPEN.search(before.astext())
+            and ":]" in after.astext()
         ):
             continue
-        label = re.sub(r"\s+", " ", ref.astext()).strip()
-        button = nodes.inline(ref.rawsource, label, classes=["wch-button"])
-        parent.replace(before, nodes.Text(before.astext()[:-1]))
-        parent.replace(after, nodes.Text(after.astext()[1:]))
-        parent.replace(ref, button)
+        text = nodes.Text(before.astext() + ref.astext() + after.astext())
+        parent.remove(after)
+        parent.remove(ref)
+        parent.replace(before, text)
+
+
+def action_frames(document):
+    """[:Label:] -> <span class="wch-action">Label</span>, an action (e.g. an
+    entry of the Actions menu), shown with the upper and lower border only;
+    [:Label|link:] -> <a class="wch-action" href="link">Label</a>.
+
+    The syntax is plain text for docutils; literal text is left as written."""
+    _join_action_links(document)
+    for node in list(_findall(document, nodes.Text)):
+        parent = node.parent
+        text = node.astext()
+        if isinstance(parent, (nodes.literal, nodes.FixedTextElement)):
+            continue
+        # split() gives text, label, text, label, ..., text
+        parts = RE_ACTION.split(text)
+        if len(parts) == 1:
+            continue
+        new = []
+        for index, part in enumerate(parts):
+            if index % 2:
+                label, link = split_link(part)
+                if link:
+                    new.append(
+                        nodes.reference(
+                            label, label, refuri=link, classes=["wch-action"]
+                        )
+                    )
+                else:
+                    new.append(nodes.inline(label, label, classes=["wch-action"]))
+            elif part:
+                new.append(nodes.Text(part))
+        parent.replace(node, new)
     return document
+
+
+def button_frames(document):
+    """[`Label`] -> <span class="wch-button">Label</span>;
+    [`Label|link`] -> <a class="wch-button" href="link">Label</a>;
+    [``Label``] -> <span class="wch-tab">Label</span>;
+    [:Label:] -> <span class="wch-action">Label</span>, see action_frames().
+
+    Docutils reads [`Label`] as "[", a title reference (the default role) and
+    "]", and [``Label``] as "[", an inline literal and "]": the three become
+    one inline node, the label in a frame (a tab has no bottom line). Literal
+    blocks hold no such node, so the syntax can still be shown there."""
+    for kind, node_class, css in (
+        (nodes.title_reference, nodes.title_reference, "wch-button"),
+        (nodes.literal, nodes.literal, "wch-tab"),
+    ):
+        for ref in _findall(document, kind):
+            parent = ref.parent
+            index = parent.index(ref)
+            if index == 0 or index + 1 >= len(parent.children):
+                continue
+            before, after = parent.children[index - 1], parent.children[index + 1]
+            if not (
+                isinstance(before, nodes.Text)
+                and isinstance(after, nodes.Text)
+                and before.astext().endswith("[")
+                and after.astext().startswith("]")
+            ):
+                continue
+            if css == "wch-button":
+                label, link = split_link(ref.astext())
+            else:
+                label, link = re.sub(r"\s+", " ", ref.astext()).strip(), ""
+            if link:
+                frame = nodes.reference(
+                    ref.rawsource, label, refuri=link, classes=[css]
+                )
+            else:
+                frame = nodes.inline(ref.rawsource, label, classes=[css])
+            parent.replace(before, nodes.Text(before.astext()[:-1]))
+            parent.replace(after, nodes.Text(after.astext()[1:]))
+            parent.replace(ref, frame)
+    return action_frames(document)
 
 
 def _narrow_unicode(text):

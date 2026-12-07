@@ -1,0 +1,7 @@
+0|Select list view and add State column
+16.8|Search for ross: 5 records
+24|Delete filter, search for Rossi: 4 records
+31.2|Add filter Mario: 5 records
+36|Delete filter, search for Ross_ %: 3 records
+43.2|Delete filter, build a custom rule with and: 2 records
+95|Delete filter, search mario%rossi then rossi%mario: 2 records

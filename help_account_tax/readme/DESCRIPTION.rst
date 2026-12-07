@@ -16,9 +16,12 @@ The pages explain how to set up the tax codes. With the Italian localization
 Every page follows the standard layout of web_context_help:
 
 * **Contents**: the sections of the page, built by the help window
-* **Description**: what taxes are and how they are computed
+* **Description**: what taxes are and how they are computed, and the advised
+  structure of the tax codes printed on orders and invoices
 * **How to insert a new record**: step-by-step guide to create a tax, with a
   guided tour
+* **How to duplicate a record** (form, list and kanban): where the Duplicate
+  command is, what the copy keeps and what it clears or renames
 * **Suggestions for search** (list): menu, search, filters and groupings
 * **How to update a record**
 * **How to archive or delete record** (form and list)

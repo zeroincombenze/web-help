@@ -30,56 +30,52 @@
 Customer invoices
 =================
 
+Click on button [`Ready`] for help about how to use this help; click on
+button [`FAQ`] for the most common solved questions.
+
 .. _description:
 
 Description
 -----------
 
-Click on button [`Ready`] for help about how to use this help; click on
-button [`FAQ`] for the most common solved questions.
+**Purpose**: the list of the customer invoices and of their credit notes, depending on
+the menu: what the customers have to pay you. Click a row to open the invoice.
 
-.. help-version:: <13
-
-   The list of the customer invoices and of their credit notes, depending on
-   the menu. Each row shows the :field:`number <number>`, the :field:`customer
-   <partner_id>`, the :field:`invoice date <date_invoice>`, the :field:`due
-   date <date_due>`, the total, the amount still due and the :field:`status
-   <state>`. Click a row to open the invoice.
-
-.. help-version:: >=13
-
-   The list of the customer invoices and credit notes, depending on the menu.
-   Each row shows the :field:`number <name>`, the :field:`customer
-   <partner_id>`, the :field:`invoice date <invoice_date>`,
-   the :field:`due date <invoice_date_due>`, the total, the amount still due
-   and the :field:`status <state>`\ :version:`>=14|, with the payment status`.
-   Click a row to open the invoice.
-
-.. _new_record:
-
-How to insert a new record
---------------------------
-
-Press :version:`<16|[\`Create\`];*|[\`New\`]` at the top left: an empty form
-opens, see its help for the fields to fill in.
+.. help-include:: account_invoice_out_list_fields.rst
 
 .. help-include:: account_invoice_out_list_search.rst
 
+.. help-include:: account_invoice_out_list_actions.rst
+
+.. _new_record:
+
+How to insert a new invoice
+---------------------------
+
+**Purpose**: start a new customer invoice from the list.
+
+**Steps**
+
+#. Press :version:`<16|[\`Create\`];*|[\`New\`]` at the top left: an empty form
+   opens, see its help for the fields to fill in.
+
 .. _update_record:
 
-How to update a record
-----------------------
+How to update an invoice
+------------------------
 
-Click on a line of the list to open its form, then follow the help of the
-form to change it.
+**Purpose**: change a customer invoice that is already in the list.
+
+**Steps**
+
+#. Click on a line of the list to open its form, then follow the help of the
+   form to change it.
 
 .. help-include:: account_invoice_out_cancel.rst
 
-.. help-include:: account_invoice_out_list_actions.rst
-
-.. help-include:: account_invoice_out_configure.rst
-
 .. help-include:: account_invoice_out_report.rst
+
+.. help-include:: account_invoice_out_list_see_also.rst
 
 .. help-include:: account_invoice_out_list_example.rst
 
@@ -127,6 +123,8 @@ Click on button [`Topic`] to return to the specific help page.
 .. help-version:: 18
 
    .. help-include:: account_invoice_out_faq_einvoice.rst
+
+.. help-include:: account_invoice_out_configure.rst
 
 .. _footer:
 

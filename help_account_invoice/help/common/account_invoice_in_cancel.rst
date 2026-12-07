@@ -1,7 +1,12 @@
 .. _cancel:
 
-How to cancel or delete record
+How to cancel or delete a bill
 ------------------------------
+
+**Purpose**: cancel a vendor bill that must no longer count, bring it back to
+draft, or delete it when it is allowed.
+
+**Steps**
 
 .. help-version:: <13
 
@@ -44,8 +49,7 @@ How to cancel or delete record
       payments are unreconciled and stay open), then
       :version:`<15|[\`Cancel Entry\`];*|[\`Cancel\`]`. [`Reset to Draft`] is
       refused in a locked period and is missing on journals whose entries are
-      hashed (inalterability): record a vendor credit note instead, see *How
-      to update a record*.
+      hashed (inalterability): record a vendor credit note instead, see *How to update a bill*.
    #. [`Reset to Draft`] also turns a *Cancelled* bill back into a *Draft*,
       to change it and confirm it again.
    #. Only draft or cancelled bills can be deleted: in the form use

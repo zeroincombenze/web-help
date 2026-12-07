@@ -26,7 +26,7 @@ Stampe ed esportazione
 
    * :version:`<18|**Fatture**;*|**PDF fattura**`: il PDF della fattura.
      Stamparlo dal menu **Stampa**\ :version:`>=17| (sotto l'icona
-     dell'ingranaggio accanto al nome del record)`, :version:`<18|con [\`Invia
+     dell'ingranaggio accanto al nome della fattura)`, :version:`<18|con [\`Invia
      e stampa\`];*|con [\`Stampa\`]`, o dalla lista dopo aver selezionato le
      fatture. Dopo la conferma il PDF è salvato come allegato e ristampato
      identico.

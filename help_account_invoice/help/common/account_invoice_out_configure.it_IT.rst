@@ -31,7 +31,7 @@ Come configurare
      contabili*) abilita [`Annullare fattura`].
    * **Fatturazione ‣ Configurazione ‣ Contabilità ‣**
      :version:`10|**IVA**;*|**Imposte**` e **Posizioni fiscali**.
-   * Sul partner, scheda **Fatturazione** (scheda *Contabilità* per un
+   * Sul partner, scheda [``Fatturazione``] (scheda [``Contabilità``] per un
      contabile): termini di pagamento, posizione fiscale e conto crediti proposti
      sulle fatture.
 
@@ -63,11 +63,11 @@ Come configurare
      reimpostare a bozza.
    * **Fatturazione ‣ Configurazione ‣ Contabilità ‣ Imposte** e **Posizioni
      fiscali**.
-   * Sul partner, scheda **Fatturazione** (scheda *Contabilità* per un
+   * Sul partner, scheda [``Fatturazione``] (scheda [``Contabilità``] per un
      contabile): termini di pagamento, posizione fiscale e conto crediti proposti
      sulle fatture.
 
    .. help-version:: >=18
 
       Il metodo di invio di ogni cliente (email, posta, fattura elettronica) si
-      imposta sul partner, scheda **Fatturazione**, *Invio fattura*.
+      imposta sul partner, scheda [``Fatturazione``], *Invio fattura*.

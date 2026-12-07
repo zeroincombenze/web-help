@@ -1,7 +1,9 @@
 .. _fields:
 
-Main fields
-~~~~~~~~~~~
+Main fields and buttons
+-----------------------
+
+**Main fields**
 
 .. help-version:: <13
 
@@ -25,16 +27,16 @@ Main fields
 
    .. help-version:: >=11
 
-      :field:`Cash rounding method <cash_rounding_id>` (*Cash Rounding*
-      setting) rounds the total, e.g. to 0.05.
+      * :field:`Cash rounding method <cash_rounding_id>` (*Cash Rounding*
+        setting) rounds the total, e.g. to 0.05.
 
    .. help-version:: 12
 
-      :field:`Payment reference <reference>` is the
-      reference the customer writes on the payment;
-      :field:`bank account <partner_bank_id>` is the account where the
-      customer pays; :field:`Incoterm <incoterm_id>` is the international
-      commercial term.
+      * :field:`Payment reference <reference>` is the reference the customer
+        writes on the payment.
+      * :field:`Bank account <partner_bank_id>` is the account where the
+        customer pays.
+      * :field:`Incoterm <incoterm_id>` is the international commercial term.
 
 .. help-version:: >=13
 
@@ -62,22 +64,27 @@ Main fields
 
    .. help-version:: 13
 
-      :field:`Payment reference <invoice_payment_ref>` is the reference the
-      customer writes on the payment; :field:`bank account
-      <invoice_partner_bank_id>` is the account where the customer pays.
+      * :field:`Payment reference <invoice_payment_ref>` is the reference the
+        customer writes on the payment.
+      * :field:`Bank account <invoice_partner_bank_id>` is the account where the
+        customer pays.
 
    .. help-version:: >=14
 
-      :field:`Payment reference <payment_reference>` is the reference the
-      customer writes on the payment; :field:`recipient bank <partner_bank_id>`
-      is the account where the customer pays.
+      * :field:`Payment reference <payment_reference>` is the reference the
+        customer writes on the payment.
+      * :field:`Recipient bank <partner_bank_id>` is the account where the
+        customer pays.
 
    .. help-version:: >=16
 
-      :field:`Delivery address <partner_shipping_id>` (*Customer Addresses*
-      setting) is the address where the goods are delivered.
+      * :field:`Delivery address <partner_shipping_id>` (*Customer Addresses*
+        setting) is the address where the goods are delivered.
 
    .. help-version:: >=17
 
-      :field:`Delivery date <delivery_date>` is the date the goods were
-      delivered, printed on the invoice when the law asks for it.
+      * :field:`Delivery date <delivery_date>` is the date the goods were
+        delivered, printed on the invoice when the law asks for it.
+
+* **Other fields**: click on button [`Fields`] for the help of all the other
+  fields of the view.

@@ -3,6 +3,8 @@
 Suggerimenti per la ricerca
 ---------------------------
 
+**Scopo**: trovare le fatture che servono con la barra di ricerca, i filtri e i raggruppamenti.
+
 * :version:`10|**Fatturazione ‣ Acquisti ‣ Fatture dei Fornitori**;11|**Fatturazione
   ‣ Acquisti ‣ Fatture fornitore**;14-15,17|**Fatturazione ‣ Fornitori ‣
   Fatture fornitore**;*|**Fatturazione ‣ Fornitori ‣ Fatture**` elenca le

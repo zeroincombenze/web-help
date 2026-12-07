@@ -38,6 +38,8 @@ memorizzati sul suo :field:`partner <partner_id>`, un contatto come gli altri.
 
 .. help-include:: res_company_new.rst
 
+.. help-include:: res_company_duplicate.rst
+
 .. help-include:: res_company_update.rst
 
 .. help-include:: res_company_cancel.rst

@@ -22,7 +22,8 @@ identificazione specifica, e influiscono sulle registrazioni contabili
 dell'azienda. Possono avere una data di scadenza ed essere quantificati con
 una o più unità di misura. Possono inoltre avere un prezzo di acquisto e/o un
 prezzo di vendita. Infine, possono essere gestiti come articoli monolitici
-oppure come prodotti con varianti.
+oppure come prodotti con varianti. Tutti questi elementi sono configurabili:
+vedere *Come configurare*.
 
 .. help-version:: <16
 
@@ -57,9 +58,13 @@ oppure come prodotti con varianti.
 
 .. help-include:: product_fields.rst
 
+.. help-include:: product_kinds.rst
+
 .. help-include:: product_variants.rst
 
 .. help-include:: product_new.rst
+
+.. help-include:: product_duplicate.rst
 
 .. help-include:: product_update.rst
 

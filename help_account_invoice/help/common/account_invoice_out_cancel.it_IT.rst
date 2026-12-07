@@ -1,7 +1,12 @@
 .. _cancel:
 
-Come annullare o eliminare un record
-------------------------------------
+Come annullare o eliminare una fattura
+--------------------------------------
+
+**Scopo**: annullare una fattura che non deve più contare, riportarla in bozza o
+eliminarla quando è consentito.
+
+**Passi**
 
 .. help-version:: <13
 
@@ -51,7 +56,7 @@ Come annullare o eliminare un record
       registrazione\`];*|[\`Annulla\`]`. [`Reimposta a bozza`] è rifiutato in un
       periodo bloccato e manca nei sezionali con registrazioni protette da
       hash (inalterabilità): emettere invece una nota di credito, vedere
-      *Come modificare un record*.
+      *Come modificare una fattura*.
 
       .. help-version:: >=17
 

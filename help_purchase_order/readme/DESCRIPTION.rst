@@ -4,6 +4,8 @@ Every page follows the help rule of web_context_help:
 
 * **Description**: what requests for quotation and purchase orders are, with the main fields
 * **New record** (form): step-by-step guide to create a request for quotation and confirm it
+* **Duplicate record** (form, list and kanban): where the Duplicate command is,
+  what the copy keeps and what it clears or renames
 * **Update record** (form): what can be changed in each status, approval,
   receipt, billing, locking
 * **How to cancel or delete record** (form and list): when an order can be

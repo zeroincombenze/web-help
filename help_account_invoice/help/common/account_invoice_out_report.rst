@@ -24,7 +24,7 @@ Report and export file
 
    * :version:`<18|**Invoices**;*|**Invoice PDF**`: the PDF of the invoice.
      Print it from the **Print** menu\ :version:`>=17| (under the gear icon
-     next to the record name)`, :version:`<18|with [\`Send &
+     next to the invoice name)`, :version:`<18|with [\`Send &
      Print\`];*|with [\`Print\`]`, or from the list after selecting the
      invoices. Once the invoice is posted, the PDF is saved as an attachment
      and printed again unchanged.

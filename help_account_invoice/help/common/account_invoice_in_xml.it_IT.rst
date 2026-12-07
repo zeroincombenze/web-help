@@ -7,9 +7,11 @@
       Come creare una fattura da XML
       ------------------------------
 
-      Una fattura elettronica del fornitore (FatturaPA, file *.xml* o
+      **Scopo**: una fattura elettronica del fornitore (FatturaPA, file *.xml* o
       *.xml.p7m*) si carica invece di digitare la fattura: Odoo legge il file e
       crea una fattura fornitore in bozza con i dati del fornitore.
+
+      **Passi**
 
       #. Aprire **Fatturazione ‣ Fornitori ‣ Fatture** e premere [`Carica`] (o
          trascinare il file sulla lista), oppure premere [`Carica`] sulla

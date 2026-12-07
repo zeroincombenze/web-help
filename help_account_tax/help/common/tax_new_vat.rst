@@ -21,6 +21,6 @@ purchases.
    the account *VAT debt* (sales) or *VAT credit* (purchases), with the tax
    grids of the VAT report.
 #. For another rate (the package has the tax groups also for 2%, 12%, 20% and
-   21%) follow *How to insert a new record by duplicate*, duplicating
+   21%) follow *How to duplicate a record*, duplicating
    the tax of the same type, e.g. *22%* for a sale at 21%.
 

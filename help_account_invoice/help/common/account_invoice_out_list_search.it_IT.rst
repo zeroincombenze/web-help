@@ -3,6 +3,8 @@
 Suggerimenti per la ricerca
 ---------------------------
 
+**Scopo**: trovare le fatture che servono con la barra di ricerca, i filtri e i raggruppamenti.
+
 * :version:`10|**Fatturazione ‣ Vendite ‣ Fatture clienti**;11|**Fatturazione
   ‣ Vendite ‣ Fatture cliente**;*|**Fatturazione ‣ Clienti ‣ Fatture**` elenca
   le fatture clienti.

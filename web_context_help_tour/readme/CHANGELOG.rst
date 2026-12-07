@@ -1,3 +1,8 @@
+18.0.1.0.2 (2026-12-07)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Manifest website set to https://www.zeroincombenze.it/il-software-migliora-azienda
+
 18.0.1.0.1 (2026-11-22)
 ~~~~~~~~~~~~~~~~~~~~~~~
 

@@ -4,7 +4,12 @@ Context help pages for products (product.template) and product variants
 Every page follows the help rule of web_context_help:
 
 * **Description**: products, product types and variants, with the main fields
+* **Kinds of products** (form): commercial products, finished products,
+  semi-finished components, raw materials, consumables and services, with the
+  product type, routes and vendors advised for each one
 * **New record** (form): step-by-step guide to create a product and its variants
+* **Duplicate record** (form, list and kanban): where the Duplicate command is,
+  what the copy keeps and what it clears or renames
 * **Update record** (form): changing prices, units and types
 * **How to archive or delete record** (form, list and kanban): archiving,
   restoring and deleting products and variants

@@ -3,6 +3,8 @@
 Stampe ed esportazione
 ----------------------
 
+**Scopo**: analizzare gli importi delle fatture e ottenerle in un file.
+
 .. help-version:: <13
 
    * Analisi fatture: :version:`10|**Fatturazione ‣ Rendiconti ‣ Business

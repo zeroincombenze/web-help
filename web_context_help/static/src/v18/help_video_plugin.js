@@ -16,8 +16,15 @@ import {HelpVideoDialog} from "./help_video_dialog";
 
 export const VIDEO_URL = "/web_context_help/video/";
 
-export function videoUrl(name) {
-    return VIDEO_URL + name.split("/").map(encodeURIComponent).join("/");
+/**
+ * URL of a video of the list: the static file of a module, or a file of the
+ * video directory (older pages).
+ */
+export function videoUrl(video) {
+    return (
+        video.url ||
+        VIDEO_URL + video.name.split("/").map(encodeURIComponent).join("/")
+    );
 }
 
 /**
@@ -106,7 +113,7 @@ export class HelpVideoPlugin extends Plugin {
         while (block && ["UL", "OL", "LI"].includes(block.parentElement?.tagName)) {
             block = block.parentElement;
         }
-        const url = videoUrl(video.name);
+        const url = videoUrl(video);
         const paragraph = this.document.createElement("p");
         const player = this.document.createElement("video");
         player.setAttribute("src", url);

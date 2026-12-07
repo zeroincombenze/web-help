@@ -24,11 +24,27 @@ Finding, filtering and grouping a list
 Every list has a search bar at the top right, to find, filter and group its
 records.
 
-.. help-version:: >=17
+The video below shows, step by step, how to work with a list in the Contacts app:
 
-   .. image:: /web_context_help/static/description/search_bar.png
-      :alt: Search bar
-      :width: 100%
+* switch from the kanban view to the list view and back;
+* group the records by country, expand a group and open a record, then return
+  to the list with the breadcrumb;
+* remove the grouping;
+* create a custom filter on the country, add the *Companies* filter, and edit
+  the custom filter to search on the country state and then on the state alone.
+
+Note the difference between the two state filters used in the video:
+
+* *Country > States > State Name contains Caserta* looks at the list of states
+  of the contact's **country**. Italy has a state named Caserta, so every
+  contact whose country is Italy matches, wherever it lives.
+* *State contains Caserta* looks at the contact's **own state**, the one written
+  in its address. Only the contacts whose state is Caserta match (here, two
+  companies).
+
+.. help-video:: /web_context_help/static/description/filtering_v4.mp4
+   :alt: Example of searching, filtering and grouping the contacts
+   :width: 100%
 
 .. _search_bar:
 
@@ -52,22 +68,71 @@ Searching several words
 
 Sometimes the text to find has two or more words. Suppose you are looking for
 *Mario Rossi*, without knowing whether he was registered as *Mario Rossi* or
-as *Rossi Mario*, and that the contacts are:
+as *Rossi Mario*, and that the address book holds these contacts:
 
-#. Dr. Rossi Mario
-#. Mario De Rossi
-#. Rossi Forniture
-#. Rossi e Bianchi
-#. Mario Bianchi
+.. list-table::
+   :header-rows: 1
 
-Searching ``Rossi`` finds the contacts 1 to 4, *Rossi Forniture* and *Rossi e
-Bianchi* included. Adding a second search ``Mario`` does not narrow the list:
-it shows all five contacts.
+   * - #
+     - Name
+     - ZIP
+     - City
+     - State
+   * - 1
+     - Dr. Rossi Mario
+     - 81055
+     - Santa Maria Capua Vetere
+     - Caserta
+   * - 2
+     - Mario De Rossi
+     - 81055
+     - Santa Maria di C.V.
+     - Caserta
+   * - 3
+     - Rosso Forniture
+     - 81055
+     - S.Maria di Capua Vetere
+     - Caserta
+   * - 4
+     - Rossi e Bianchi
+     - 81028
+     - S\. Maria a Vico
+     - Caserta
+   * - 5
+     - Mario Bianchi
+     - 27047
+     - S.Maria della Versa
+     - Pavia
+   * - 6
+     - Rossini
+     - 28857
+     - S\. Maria Maggiore
+     - Verbano Cusio Ossola
 
-This is how Odoo joins several searches: searches on the same field are
-joined by *or* (the box in the search bar shows *Rossi or Mario*), searches on
-different fields by *and*. ``Rossi`` and ``Mario`` are searched in the same
-field, so Odoo shows the contacts with *Rossi* or with *Mario*.
+The video below shows, step by step, how the number of contacts found changes
+with the search. Each search is written in the search box and confirmed with
+Enter; to start the next one the previous search is removed with its [`×`] or
+with Backspace.
+
+#. In the list view, add the *State* column with the toggle of the optional
+   columns, at the right of the header.
+#. Search ``ross``: five contacts, 1, 2, 3, 4 and 6.
+#. Search ``Rossi``: four contacts, 1, 2, 4 and 6. *Rosso Forniture* is not
+   found, it contains *Rosso*, not *Rossi*.
+#. Add the search ``Mario``: five contacts, 1, 2, 4, 5 and 6. The list does not
+   narrow, it grows.
+#. Search ``Ross_ %``: three contacts, 1, 3 and 4.
+#. Build a custom filter with *and*, *Name contains Mario* and *Name contains
+   Rossi*: two contacts, 1 and 2.
+#. Remove the filter and search ``mario%rossi``: one contact, 2. Then search
+   ``rossi%mario`` **without** removing the previous search: two contacts, 1
+   and 2.
+
+``Rossi`` and ``Mario`` are searched in the same field, and this is how Odoo
+joins several searches: searches on the same field are joined by *or* (the box
+in the search bar shows *Rossi or Mario*), searches on different fields by
+*and*. So the second search adds the contacts with *Mario* instead of keeping
+only those with both words.
 
 There are two ways to narrow the search.
 
@@ -76,30 +141,31 @@ typing:
 
 .. help-version:: >=17
 
-   in **Filters ‣ Add Custom Filter** write a rule *Name contains Rossi* and a
-   second rule *Name contains Mario*, choose *Match all of the following
+   in **Filters ‣ Add Custom Filter** write a rule *Name contains Mario* and a
+   second rule *Name contains Rossi*, choose *Match all of the following
    rules* and press [`Add`].
 
 .. help-version:: <17
 
    the conditions of a single custom filter are joined by *or*, so apply two
    custom filters: **Filters ‣ Add Custom Filter**, condition *Name contains
-   Rossi*, [`Apply`]; then again [`Add Custom Filter`], condition *Name
-   contains Mario*, [`Apply`]. Two custom filters are joined by *and*.
+   Mario*, [`Apply`]; then again [`Add Custom Filter`], condition *Name
+   contains Rossi*, [`Apply`]. Two custom filters are joined by *and*.
 
 The result is the contacts 1 and 2.
 
 **2. The wildcard.** Quicker to type, it takes advantage of the *or* between
-searches on the same field: search ``Rossi%Mario`` and then ``Mario%Rossi``.
-The ``%`` (percent) stands for any text, see *Searching with the wildcard*:
-the first search finds the names with *Rossi* before *Mario* (contact 1), the
-second the names with *Mario* before *Rossi* (contact 2). Note that
-``Mario%Rossi`` finds both *Mario Rossi* (not in the list) and *Mario De
-Rossi*.
+searches on the same field: search ``mario%rossi`` and then ``rossi%mario``.
 
-The ``_`` (underscore) stands for exactly one character: ``Ross_`` finds
-*Rossi*, *Rosso* and *Rossa*. For the same reason a ``%`` or ``_`` typed in a
-search is never taken as a plain character.
+The ``_`` (underscore) stands for exactly one character: ``Ross_ %`` means
+*Ross*, one more letter, a space and any text, so it finds *Dr. Rossi Mario*,
+*Rosso Forniture* and *Rossi e Bianchi* (contacts 1, 3 and 4), but neither
+*Mario De Rossi*, where *Rossi* ends the name, nor *Rossini*. For the same
+reason a ``%`` or ``_`` typed in a search is never taken as a plain character.
+
+.. help-video:: /web_context_help/static/description/search_words_v3.mp4
+   :alt: Example of searching several words in the contacts
+   :width: 100%
 
 .. help-include:: search_wildcard.rst
 
@@ -333,6 +399,348 @@ module is upgraded. A help editor of level **User** edits a copy of the pages
 of priority 64 or more, e.g. this page: [`Edit`] creates the copy, with the
 default priority, and opens it.
 
+Writing help for a module: put RST files in ``help/common/`` or in the
+directory of a group of Odoo versions (``help/v10``, ``help/v11_14``,
+``help/v15``, ``help/v16_20``); a group file overrides the common one with the
+same name. Italian twins are named ``page.it_IT.rst``.
+
+Standard layout: every page has these sections, in this order, with their
+label and title; some apply only to the form or only to the list view (a
+kanban view follows the list rules):
+
+* *Contents*: table of contents, built by the help window, not written in RST;
+  it lists the sections left on the page, footer excepted; the sections of a
+  page with several parts (titles of first level) are grouped by part
+* ``description`` *Description*: summary of the view / model. Right under the
+  title of the page, before this section, every page has the paragraph "Click on
+  button ``[`Ready`]`` for help about how to use this help; click on button
+  ``[`FAQ`]`` for the most common solved questions."
+* ``statusbar`` *Statusbar*: form with a statusbar only, each status in the
+  order of the bar and the button that moves to the next one
+* ``notices`` *Important notices before starting*: optional, the requirements to
+  meet before the action, each with a link in *See also*
+* ``fields`` *Main fields and buttons*: the main fields and the buttons of the
+  view; a list / kanban without buttons has *Main fields* only
+* ``search`` *Suggestions for search*: list / kanban only, how to find, filter
+  and group
+* ``selection_actions`` *Actions on the selected records*: list / kanban only,
+  the buttons and the actions available when one or more records are selected
+* ``new_record`` *How to insert a new record*: in the form, steps to insert a
+  record; in list / kanban, a brief text about the [`New`] button ([`Create`]
+  up to Odoo 15)
+* ``duplicate`` *How to duplicate a record*: form only, where the
+  **Duplicate** command is, what the copy keeps and what it clears or renames,
+  what to check before saving it, or why the model cannot be duplicated
+* ``update_record`` *How to update a record*: in the form, steps to update a
+  record; in list / kanban, a brief text: click on a line (list) or on a card
+  (kanban) to open its form
+* ``cancel`` *How to cancel or delete record* when the model has a
+  ``state`` field, else *How to archive or delete record*: form and list,
+  steps to cancel (or archive) a record, restore it and delete it, with the
+  conditions that forbid each step
+* ``mistakes`` *Common mistakes*: optional, the usual errors, their message and
+  how to fix them
+* ``report`` *Report and export file*: prints, pdf attachment, export
+* ``actions`` *Other actions*: the actions that are not in the sections above,
+  e.g. pay, send, print; form only, a list / kanban page usually has none
+* ``see_also`` *See also*: links to the help pages of the objects related to
+  the page
+* ``example`` *Example*: useful examples, on their own page opened by the
+  [`Example`] button
+* ``faq`` *FAQ*: ``help-question`` blocks, on their own page opened by the
+  [`FAQ`] button; the first paragraph, before the first question, is always
+  "Click on button ``[`Topic`]`` to return to the specific help page."
+* ``configure`` *How to set up*: settings and configuration
+* ``footer`` *Footer*: date and time of page creation and copyright notice,
+  not in the table of contents
+
+A section that does not apply keeps one line saying so.
+
+::
+
+    .. help-page:: partner
+       :title: Partners
+       :model: res.partner
+       :view: base.view_partner_form
+       :view-type: form
+       :when: is_company = True
+       :priority: 96
+
+    .. help-include:: common_part.rst
+
+    .. help-inherit:: other_module.partner
+       :section: usage
+       :position: after
+
+       RST added after the section labelled "usage"
+
+    .. help-question:: How do I add a tag?
+
+       Use the :field:`Tags <category_id>` field.
+
+    .. help-question::
+       :auto:
+
+``:when:`` shows the page only when the open record (its selection, boolean
+and many2one fields) or the menu (its ``default_<field>`` context keys) match:
+conditions ``field = value``, ``field != value``, several values joined by
+comma, several conditions joined by ``and``. When the value is unknown the page
+is not used, e.g. ``move_type != entry`` keeps the invoice help away from the
+journal entries, which share the invoice form. A many2one value is the xmlid
+or the id of the record, e.g. ``type_id = sale_order_type.normal_sale_type``;
+``False`` means empty. Among the pages of the same priority that can be shown,
+the one meeting more conditions wins: a page with ``:when:`` beats the page
+without it.
+
+Rules
+~~~~~
+
+Without writing RST, a help editor chooses which page is shown from
+*Help ‣ Help Editor ‣ Help Rules* or from the **Rules** tab of
+a page: field of the page model (selection, boolean or many2one), *is* or *is not*, and the values (selection), the checkbox (boolean) or the record
+(many2one). A page with rules is shown when one of them is met, and the
+``:when:`` of its source too.
+
+The rules apply to the **Clear cut** pages only: a clear cut page is shown only
+when one of its rules is met. Every page has a **Priority**, 1 being the
+highest. The clear cut pages are checked first, in priority order: the first
+one with a rule met is shown. With no rule met, the general page (not clear
+cut, its rules ignored) with the highest priority is shown. The pages of the
+administrator get 32 by default, the pages built from the modules 96: these are
+the last fallback, always available. The priority of a module page is set by
+the ``:priority:`` option of its ``help-page``, 96 when missing.
+
+A clear cut page, or a page of priority 64 or less, shows the [`Loose help`]
+button in the help window: it opens the general page of priority 64 or more
+with the highest priority, for the same record, usually the page of the
+module.
+
+Example: sale orders with a different help for each OCA *sale_order_type*.
+Create a page per type (*Help Pages ‣ New*: key, title, model ``sale.order``,
+view type ``form``, content), check *Clear cut* and add to it the rule
+*Type is <the type>*.
+Orders of the other types keep the standard sale order help. A page created
+this way, or by **Duplicate** of the standard page (key followed by " (copy)"),
+has no source: it is kept by the rebuild of the pages.
+
+``:position:`` is one of ``before``, ``after``, ``replace``, ``remove``.
+``:auto:`` builds the questions from the fields help of the page model.
+
+A page shows only the text of the running Odoo version: put version specific
+blocks in ``help-version`` and version specific words in the ``:version:``
+role; the version directories remain for whole files that differ.
+
+::
+
+    .. help-version:: >=17
+
+       RST shown on Odoo 17 and later (sections allowed)
+
+    Press :version:`16|**Create and View Invoice**;17|**Create Draft Invoice**;>=18|**Create Draft**`.
+
+Conditions: ``16``, ``16-18``, ``>=17``, ``>17``, ``<=16``, ``<17``, or a star
+(the star: any version), several joined by comma (``10,16``). The role shows the text of
+the first matching condition, inline markup allowed, roles not allowed; write
+``\ `` before the role when it is glued to the previous word.
+Roles ``:field:`` and ``:tour:`` highlight a field or run a tour in the Odoo tab.
+
+A button is written between ``[`` and ``]`` with the label between backquotes,
+and is shown as a [`button`], the label inside a frame. A tab of a form is
+written with double backquotes and is shown as a [``Tab``], the label inside a
+frame without bottom line. Inside ``:version:`` the backquotes are escaped with
+a backslash::
+
+    [`Save`]
+    [``General``]
+    :version:`<16|[\`Create\`];*|[\`New\`]`
+
+An action, e.g. an entry of the **Actions** menu, is written between ``[:`` and
+``:]`` and is shown as [:Reverse:], the label with the upper and lower border.
+It needs no escape inside ``:version:``::
+
+    [:Reverse:]
+
+Roles cannot be nested, and a role, a button or a tab cannot be written inside
+italic or bold text. Italic and bold are written with one or two stars around
+the words (*italic*, **bold**); in a code block the stars stay as written.
+The help pages write every button this way; menu paths (``**Sales ‣
+Orders**``), menu items after ‣ and titles stay in bold.
+
+Text that makes sense only with another module goes in ``help-if``: it is
+shown only when the module is installed, or the model exists. The pages are
+rebuilt when a module or model named by a condition is installed or removed,
+in whatever order the modules are installed.
+
+::
+
+    .. help-if:: module = sale
+
+       Invoicing from sale order
+       -------------------------
+
+       RST shown only when sale is installed (sections allowed)
+
+    .. help-if:: model = sale.order and module != purchase
+
+       RST shown when sale.order exists and purchase is not installed
+
+Conditions: ``module`` or ``model``, ``=`` (any of the names joined by comma
+is installed / exists) or ``!=`` (none of them), several joined by ``and``.
+
+Images and videos
+~~~~~~~~~~~~~~~~~
+
+**Images** are written in the RST source of the page with the ``image``
+directive. The file is in the ``static/`` directory of a module, e.g.
+``static/description/`` of the module, and the path is the URL of the
+file, which starts with the technical name of the module::
+
+    .. image:: /web_context_help/static/description/devel_mode.png
+       :alt: Activate developer mode
+       :width: 100%
+
+Put a description in ``:alt:``, and ``:width: 100%`` to fit the image to the
+help window. The image is part of the source, so every language of the page
+shows it. An image can also be added to the page in the Odoo page editor, as
+in any other HTML field.
+
+**Videos** from the static directory of a module are written in the RST source
+with the ``help-video`` directive, like images; the argument is the URL of the
+file (``.mp4``, ``.m4v``, ``.webm``, ``.ogv``, ``.ogg``, ``.mov``), which starts
+with the technical name of the module::
+
+    .. help-video:: /web_context_help/static/description/demo.mp4
+       :alt: How to create a contact
+       :width: 100%
+
+``:alt:`` is the title of the player, ``:width:`` its maximum width (960px when
+missing). The player is the one of the page editor, started by a click. The
+file travels with the module, so every server has it and every language of the
+page shows it.
+
+A help editor can also insert a video in the HTML page from the Odoo interface.
+In the page editor press the film button of the floating toolbar (or type
+*/Help video*): the list shows the videos found in the ``static/`` directory of
+the installed modules (and, for older pages, those of the directory of the
+``web_help_video_path`` system parameter, see *Configuration*); the chosen one
+is inserted after the current paragraph, with the same URL the ``help-video``
+directive uses. The page keeps the video when the module
+is upgraded, like any other edit of the page.
+
+**Guided tours** are written in the RST source of the page too (see below) but
+need another module: they are shown only when *Context help tours*
+(``web_context_help_tour``) is installed.
+
+Status flows
+~~~~~~~~~~~~
+
+``help-flow`` draws a status flow, one arrow a line as in Mermaid:
+``From --> To : label``. Each state is a name without spaces and symbols
+(``Draft``), or any text written as a button (``[`In Payment`]``), or a text
+with a link (``[`Cancelled|#cancel`]``). A label written as a button or as an
+action is shown framed in the same way. The first state and the arrows that follow it make the
+main line, the other states go below. The colours follow the help window.
+
+::
+
+    .. help-flow::
+       :alt: Statuses of an invoice
+
+       Draft --> Posted : [`Confirm`]
+       Posted --> Draft : [`Reset to Draft`]
+       Draft --> Cancelled : [`Cancel`]
+
+Put the flows that differ by version or module in ``help-version`` or
+``help-if`` blocks, around the whole directive.
+
+A button written ``[`Label|link`]`` or an action written ``[:Label|link:]``
+is a link too, in the text and in the flows. The link is a section of the page (``#cancel``), another help page
+(``/web_context_help/page/<module>.<name>``) or a web address.
+
+Guided tours
+~~~~~~~~~~~~
+
+``help-tour`` writes a guided tour in the page, where it is needed, e.g. in
+*How to insert a new record*. With the *Context help tours* module
+(``web_context_help_tour``) installed, the help window shows a button: pressed,
+it plays the steps in the Odoo tab, one at a time, dimming the screen around
+the element of the step, with the **Previous**, **Next** and **Stop**
+buttons. Without that module the tour is not shown. The steps are written in
+the page, so the Italian twin has its own text and ``help-version`` /
+``help-if`` work inside the tour too.
+
+::
+
+    .. help-tour:: res_partner_new
+       :label: Show me how to create a contact
+
+       .. help-step:: new
+          :click:
+
+          Press **New** to open an empty contact form.
+
+       .. help-step:: field:name
+          :position: right
+
+          Type the name: it is the only required field.
+
+``:label:`` is the text of the button, *Show me how* when missing.
+Targets of ``help-step``: ``field:<field name>`` (the field and its label;
+the column in a list), ``button:<button name>``, ``tab:<notebook page
+name>``, ``menu:<menu xmlid>``, ``css:<selector>``, or ``new``, ``save``,
+``discard``, ``search``, ``filters``, ``actions`` (gear menu),
+``breadcrumb``, ``statusbar``. ``:click:``: **Next** presses the target for
+the user, e.g. **New**; ``:position:`` places the popover (``auto``,
+``top``, ``bottom``, ``left``, ``right``). A step whose target is not on
+screen waits for it: the user opens the screen, or does what the previous
+step asks. The targets are those of the Odoo version: put the tour in a
+``help-version`` block of the versions it was checked on.
+
+.. _help_configuration:
+
+Help configuration
+------------------
+
+No configuration is needed. Pages are rebuilt at server start when a help source
+changes; a help editor can force it with **Rebuild all pages** in *Help > Help
+Editor > Help Pages*.
+
+Help level of the users
+~~~~~~~~~~~~~~~~~~~~~~~
+
+Every internal user reads the help. The help level of a user is set in the user
+form (*Settings > Users*, field **Context Help** in the *Other* section):
+
+* empty: no edit, the help is only read;
+* **No help**: the help is not shown to the user: no |sos| button in the
+  views, no |sos| menu, and the help pages are refused;
+* **User**: edits the help pages of priority lower than 64 and their rules.
+  Editing a page of priority 64 or more, e.g. a page of a module (96), creates a
+  copy of it with the default priority (32), and the copy is edited: being of
+  higher priority, it is shown in place of the original;
+* **System**: edits all the help pages.
+
+The levels **User** and **System** need no administrator rights: they get,
+opening the **Help** app, the *Help Editor* menu in the top bar (pages, rules,
+questions asked) and the [`Edit`] button of the help window.
+
+The field sets the level of the administrators too: they start as **System**
+(when the module is installed, or already had it before this version), and can
+be lowered to **User**, to no edit or to **No help**. A user made administrator
+later gets no help level by default.
+
+Videos
+~~~~~~
+
+The page editor lists the videos found in the ``static/`` directory of the
+installed modules (``lib`` and ``node_modules`` excluded); they are served by
+the static route of Odoo and travel with the module.
+
+The videos of the directory of the system parameter ``web_help_video_path``
+(default ``~/Video``, the home of the user running Odoo, subdirectories
+included) are listed after them, so the pages written with the older version
+keep their videos; change it in *Settings > Technical > System Parameters*.
+
 .. _faq:
 
 Questions
@@ -361,6 +769,22 @@ Click on button [`Topic`] to return to the specific help page.
 
    Nobody has written a page for this view yet: the help shows an automatic
    page with the explanation of its fields.
+
+.. help-question:: Why a user cannot see the help button?
+
+   The help level of the user is **No help**. Open the user form (*Settings >
+   Users*, field **Context Help** in the *Other* section) and choose empty
+   (the help is only read), **User** or **System**: the user sees the |sos|
+   button after reloading the page. See *Help level of the users*.
+
+.. help-question:: How to avoid user updates standard help page?
+
+   Leave the field **Context Help** of the user empty: the user reads the help
+   and cannot edit it. A user of level **User** cannot change a standard page,
+   that is a page of priority 64 or more (the pages of the modules have 96):
+   [`Edit`] creates a copy with its own priority and the original stays as it
+   is. Only the users of level **System** edit every page, so give that level
+   to few people.
 
 .. _footer:
 

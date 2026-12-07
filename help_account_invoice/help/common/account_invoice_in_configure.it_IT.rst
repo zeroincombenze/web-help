@@ -3,6 +3,8 @@
 Come configurare
 ----------------
 
+**Scopo**: le impostazioni da cui dipendono i valori proposti sulle fatture.
+
 .. help-version:: <13
 
    **Fatturazione ‣ Configurazione ‣ Impostazioni**:
@@ -30,7 +32,7 @@ Come configurare
      sulle fatture fornitore validate.
    * **Fatturazione ‣ Configurazione ‣ Contabilità ‣**
      :version:`10|**IVA**;*|**Imposte**` e **Posizioni fiscali**.
-   * Sul fornitore, scheda **Fatturazione** (scheda *Contabilità* per un
+   * Sul fornitore, scheda [``Fatturazione``] (scheda [``Contabilità``] per un
      contabile): i termini di pagamento del fornitore, la posizione fiscale e
      il conto debiti proposti sulle fatture fornitore.
 
@@ -63,6 +65,6 @@ Come configurare
      reimpostare a bozza.
    * **Fatturazione ‣ Configurazione ‣ Contabilità ‣ Imposte** e **Posizioni
      fiscali**.
-   * Sul fornitore, scheda **Fatturazione** (scheda *Contabilità* per un
+   * Sul fornitore, scheda [``Fatturazione``] (scheda [``Contabilità``] per un
      contabile): i termini di pagamento del fornitore, la posizione fiscale e
      il conto debiti proposti sulle fatture fornitore.

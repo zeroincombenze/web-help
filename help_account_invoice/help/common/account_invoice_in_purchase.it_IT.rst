@@ -5,14 +5,14 @@
    Fattura da ordine fornitore
    ---------------------------
 
-   Con l'app Acquisti le fatture fornitore si creano di solito dagli ordini
-   di acquisto confermati: Odoo copia il fornitore, i termini di pagamento, la
+   **Scopo**: con l'app Acquisti le fatture fornitore si creano di solito dagli
+   ordini di acquisto confermati: Odoo copia il fornitore, i termini di pagamento, la
    posizione fiscale e le righe, e tiene traccia di quanto è già fatturato.
 
    Cosa si può fatturare dipende dal campo :version:`10|*Controllo Fatture di
    Acquisto*;11|*Politica Controllo*;*|*Politica di controllo*` di ogni
    prodotto, impostato sul prodotto\ :version:`>=11|, nella scheda
-   **Acquisto**`:
+   [\`\`Acquisto\`\`]`:
 
    * :version:`10|*Quantitativi ordinati*;*|*Su quantità ordinate*`: tutta la
      quantità ordinata, appena l'ordine è confermato;
@@ -25,6 +25,8 @@
    fatture*;*|*In attesa di fatturazione*` e
    :version:`10|*Fatture Ricevute*;11-12|*Nessuna fattura da
    ricevere*;*|*Completamente fatturato*`.
+
+   **Passi**
 
    #. Aprire :version:`<13|**Acquisti ‣ Acquisti ‣ Ordini di
       acquisto**;*|**Acquisti ‣ Ordini ‣ Ordini di acquisto**` e aprire
@@ -52,8 +54,7 @@
    #. Premere :version:`<13|[\`Valida\`];*|[\`Conferma\`]`: la fattura è
       confermata e lo *Stato fatturazione* dell'ordine si aggiorna.
 
-   *Alternativa*: creare la fattura a mano, come descritto in *Come inserire
-   un nuovo record*, scegliere il fornitore e poi l'ordine nel campo
+   *Alternativa*: creare la fattura a mano, come descritto in *Come inserire una nuova fattura fornitore*, scegliere il fornitore e poi l'ordine nel campo
    :version:`10|*Aggiungi ordini d'acquisto*;11|*Aggiungi Ordine
    d'Acquisto*;*|*Autocompletamento*` della fattura (compare su una fattura in
    bozza, per gli utenti dell'app Acquisti): le righe dell'ordine sono caricate

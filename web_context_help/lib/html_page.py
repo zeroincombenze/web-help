@@ -66,6 +66,15 @@ LABELS = {
         "tour_back": "Return to record view",
         "auto": "Fields of this form",
         "changed": "The original source has changed since this page was edited.",
+        "hint_topic": "Back to the help page of the current Odoo view",
+        "hint_home": "How to use this help: the quick start of the help window",
+        "hint_help": "Help of the current Odoo view",
+        "hint_loose": "General help page of the model of the open record",
+        "hint_example": "A worked example of this page",
+        "hint_faq": "The most common solved questions about this page",
+        "hint_fields": "Help of every field of the Odoo form",
+        "hint_summary": "The list of all the help pages available",
+        "hint_edit": "Open the help page source in Odoo to edit it",
     },
     "it_IT": {
         "follow": "Segui Odoo",
@@ -93,6 +102,15 @@ LABELS = {
         "tour_back": "Torna alla vista del record",
         "auto": "Campi di questa maschera",
         "changed": "L'originale è cambiato dopo la modifica di questa pagina.",
+        "hint_topic": "Torna alla pagina di aiuto della vista Odoo corrente",
+        "hint_home": "Come usare questo aiuto: la guida rapida della finestra di aiuto",
+        "hint_help": "Aiuto della vista Odoo corrente",
+        "hint_loose": "Pagina di aiuto generale del modello del record aperto",
+        "hint_example": "Un esempio svolto di questa pagina",
+        "hint_faq": "Le domande più comuni già risolte su questa pagina",
+        "hint_fields": "Aiuto di ogni campo della maschera Odoo",
+        "hint_summary": "L'elenco di tutte le pagine di aiuto disponibili",
+        "hint_edit": "Apre in Odoo il sorgente della pagina di aiuto per modificarlo",
     },
 }
 
@@ -326,6 +344,9 @@ NAV = (
     "summary",
     "edit",
 )
+# Main buttons of the header, coloured: Ready and Topic, also when the Topic label is
+# shown by another button (the Help button on the FAQ, Example and Fields pages)
+MAIN_NAV = ("home", "topic")
 # Opened in a new tab: the Odoo backend, not a help page
 NAV_BLANK = ("edit",)
 
@@ -389,8 +410,10 @@ def render(
         "fontawesome": fontawesome_css(),
         "topic_title": escape(tr["topic_title"]),
         "nav": "".join(
-            '  <a class="wch-nav" id="wch_%s" href="%s"%s>%s%s</a>\n'
+            '  <a class="wch-nav%s" title="%s" id="wch_%s" href="%s"%s>%s%s</a>\n'
             % (
+                " wch-main" if shown.get(name, name) in MAIN_NAV else "",
+                escape(tr.get("hint_" + shown.get(name, name), "")),
                 name,
                 escape(nav[name]),
                 ' target="_blank" rel="noopener"' if name in NAV_BLANK else "",

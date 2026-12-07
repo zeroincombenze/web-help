@@ -40,6 +40,8 @@ clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
 
 .. help-include:: res_partner_new.rst
 
+.. help-include:: res_partner_duplicate.rst
+
 .. help-include:: res_partner_update.rst
 
 .. help-include:: res_partner_cancel.rst

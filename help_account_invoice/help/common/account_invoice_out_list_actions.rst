@@ -1,94 +1,139 @@
-.. _actions:
+.. _selection_actions:
 
-Other actions
--------------
+Actions on the selected invoices
+--------------------------------
 
-Select the invoices with the check boxes of the list to act on all of them at
-once; each action is also available on the single invoice, from its form.
+**Purpose**: act on many invoices at once. Select them with the check boxes of the
+list; each action is also available on the single invoice, from its form.
 
-Confirm invoices
-~~~~~~~~~~~~~~~~
+:version:`<13|[:Confirm Draft Invoices:];<18|[:Post entries:];*|[:Confirm Entries:]` **Confirm invoices**
 
 .. help-version:: <13
 
-   Select the draft invoices, then **Action ‣ Confirm Draft Invoices** and
-   press [`Confirm Invoices`]: each invoice gets its number and its journal
-   entry, and can no longer be changed. Only the draft invoices can be
-   confirmed; on the form the button is [`Validate`].
+   Select the draft invoices, then **Action ‣ Confirm Draft Invoices**: each
+   one gets its number and its journal entry.
 
 .. help-version:: >=13
 
    Select the draft invoices, then :version:`<=16|**Action ‣ Post
-   entries**;17|**Actions ‣ Post entries**;*|**Actions ‣ Confirm Entries**`
-   and press :version:`<18|[\`Post Journal Entries\`];*|[\`Confirm\`]`: each
-   invoice gets its number and its journal entry, and can no longer be
-   changed; set it back to draft to correct it. On the form the button is
-   :version:`13|[\`Post\`];*|[\`Confirm\`]`.
+   entries**;17|**Actions ‣ Post entries**;*|**Actions ‣ Confirm Entries**`:
+   each one gets its number and its journal entry.
 
-Register a payment
-~~~~~~~~~~~~~~~~~~
+:version:`<14|[:Register Payment:];<18|[\`Register Payment\`];*|[\`Pay\`]` **Register a payment**
 
 .. help-version:: <13
 
-   Select the open invoices, then
-   **Action ‣ Register Payment**: choose the payment journal (bank or cash),
-   the payment date and press [`Validate`]. The invoices become *Paid*. On the
-   form the button is [`Register Payment`], and lets you also pay a partial
-   amount.
+   Select the open invoices, then **Action ‣ Register Payment**: choose
+   journal and date, then [`Validate`]; they become *Paid*.
 
 .. help-version:: 13
 
-   Select the posted invoices, then **Action ‣ Register Payment**: choose the
-   payment journal (bank or cash), the payment date and press [`Create
-   Payment`]. The invoices become *Paid*. On the form the button is
-   [`Register Payment`], and lets you also pay a partial amount.
+   Select the posted invoices, then **Action ‣ Register Payment**: choose
+   journal and date, then [`Create Payment`].
 
 .. help-version:: >=14
 
-   Select the posted invoices: the :version:`<18|[\`Register
-   Payment\`];*|[\`Pay\`]` button appears above the list\ :version:`<17| (only
-   for the users with the *Show Full Accounting Features* right)`. Choose the
-   payment journal (bank or cash), the payment date and the amount, then press
-   [`Create Payment`]\ :version:`>=17| ([\`Create Payments\`] when they are more
-   than one)`. With several invoices of the same partner, *Group Payments*
-   makes one payment for all of them. The invoices become *Paid*, or *In
-   Payment* until the payment is matched with the bank statement. On the form
-   the button is :version:`<18|[\`Register Payment\`];*|[\`Pay\`]`.
-
-How to create a debit note
-~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. help-version:: <13
-
-   A debit note asks the customer for an extra amount on an invoice already
-   issued (e.g. a price increase or an omitted charge). This version has no
-   specific function: create a new invoice for the extra amount, and write
-   the number of the original invoice in its reference.
+   Select the posted invoices: the button appears above the list. Choose
+   journal, date and amount, then [`Create Payment`]; they become *Paid*.
 
 .. help-version:: >=13
 
-   A debit note asks the customer for an extra amount on an invoice already
-   issued (e.g. a price increase or an omitted charge).
+   [:Reverse:] **Create a credit note**
+
+   Select the posted invoices, then
+   :version:`<=16|**Action ‣ Reverse**;*|**Actions ‣ Reverse**`: choose the
+   reason, the journal and the date, then confirm; every invoice gets its
+   credit note.
+
+   .. help-version:: 13-16
+
+      Choose the credit method: *Partial Refund* leaves the credit note in
+      draft, *Full Refund* posts and reconciles it, the full refund with a new
+      draft invoice also prepares the corrected invoice (not for invoices
+      already reconciled).
+
+   .. help-version:: >=17
+
+      [`Reverse and Create Invoice`] also prepares a new draft invoice to
+      correct. Only posted invoices of the same company can be reversed.
+
+.. help-version:: >=14
+
+   :version:`<17|[:Send & print:];17|[:Send & Print:];*|[\`Send\`]` **Send the invoices**
+
+   .. help-version:: <17
+
+      Select the posted invoices, then **Action ‣ Send & print**: choose the
+      email and the print options in the window.
+
+   .. help-version:: 17
+
+      Select the posted invoices, then **Actions ‣ Send & Print**: choose the
+      email and the print options in the window.
+
+   .. help-version:: >=18
+
+      Select the posted invoices and press [`Send`] above the list: choose the
+      email and the print options in the window.
+
+   .. help-version:: >=17
+
+      .. help-if:: module = l10n_it_edi
+
+         On an Italian company the window has
+         :version:`17|*Send To Tax Agency*;*|*Send to Tax Agency*` checked:
+         the e-invoice XML goes to the SdI.
+
+.. help-version:: >=14
+
+   :version:`<18|[:Print:];*|[:Download:]` **Download or print the documents**
+
+   .. help-version:: <18
+
+      Select the invoices, then :version:`<=16|**Action**;*|**Actions**` ‣
+      **Print** ‣ **Invoices** (or *Invoices without Payment*): the PDF opens.
+
+   .. help-version:: >=18
+
+      Select the invoices, then **Actions ‣ Download ‣ PDF**: the PDF of the
+      invoices is downloaded.
+
+      .. help-if:: module = account_edi_ubl_cii
+
+         **XML UBL** downloads the electronic invoice of those that have it.
+
+      .. help-if:: module = l10n_it_edi
+
+         **XML FatturaPA** downloads the e-invoice XML of those that have it.
+
+
+.. help-version:: >=13
+
+   [:Create Debit Note:] **How to create a debit note**
+
+.. help-version:: <13
+
+   **How to create a debit note**
+
+.. help-version:: <13
+
+   No specific function: create a new invoice for the extra amount, quoting
+   the original number.
+
+.. help-version:: >=13
 
    .. help-if:: module != account_debit_note
 
-      The function needs the *Debit Notes* module: the administrator installs
-      it from the **Apps** menu.
+      Needs the *Debit Notes* module, installed from the **Apps** menu.
 
    .. help-if:: module = account_debit_note
 
-      Select the posted invoices, then :version:`<=16|**Action ‣ Create Debit
-      Note**;*|**Actions ‣ Create Debit Note**` (on the form,
-      :version:`<17|the [\`Add Debit Note\`] button;*|**Debit Note** in the menu
-      under the gear icon`). Fill in the *Reason*, the *Debit Note Date*, the
-      *Journal* and, to start from a copy of the invoice lines, *Copy Lines*;
-      then press [`Create Debit Note`]. A draft invoice is created, linked to
-      the original one: correct its lines and amounts, then confirm it. The
-      original invoice shows the *Debit Notes* button.
+      Select the posted invoices, then :version:`<=16|**Action ‣ Create
+      Debit Note**;*|**Actions ‣ Create Debit Note**`: a draft debit note
+      is created, to correct and confirm.
 
    .. help-version:: >=18
 
       .. help-if:: module = l10n_it_edi_ndd_account_dn
 
-         The e-invoice of a debit note is sent with the document type
-         *TD05*.
+         The e-invoice is sent with the document type *TD05*.

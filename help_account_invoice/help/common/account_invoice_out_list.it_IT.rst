@@ -30,57 +30,53 @@
 Fatture clienti
 ===============
 
+Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
+clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
+
 .. _description:
 
 Descrizione
 -----------
 
-Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
-clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
+**Scopo**: la lista delle fatture clienti e delle loro note di credito, secondo il
+menu: quanto i clienti devono pagare. Fare clic su una riga per aprire la
+fattura.
 
-.. help-version:: <13
-
-   La lista delle fatture clienti e delle loro note di credito, secondo il
-   menu. Ogni riga mostra il :field:`numero <number>`, il :field:`cliente
-   <partner_id>`, la :field:`data fattura <date_invoice>`, la :field:`data di
-   scadenza <date_due>`, il totale, l'importo ancora dovuto e lo
-   :field:`stato <state>`. Fare clic su una riga per aprire la fattura.
-
-.. help-version:: >=13
-
-   La lista delle fatture clienti e delle note di credito, secondo il menu.
-   Ogni riga mostra il :field:`numero <name>`, il :field:`cliente
-   <partner_id>`, la :field:`data fattura
-   <invoice_date>`, la :field:`data di scadenza <invoice_date_due>`, il
-   totale, l'importo ancora dovuto e lo :field:`stato <state>`\
-   :version:`>=14|, con lo stato del pagamento`. Fare clic su una riga per
-   aprire la fattura.
-
-.. _new_record:
-
-Come inserire un nuovo record
------------------------------
-
-Premere :version:`<16|[\`Crea\`];*|[\`Nuovo\`]` in alto a sinistra: si apre una
-maschera vuota, vedere il suo aiuto per i campi da compilare.
+.. help-include:: account_invoice_out_list_fields.rst
 
 .. help-include:: account_invoice_out_list_search.rst
 
+.. help-include:: account_invoice_out_list_actions.rst
+
+.. _new_record:
+
+Come inserire una nuova fattura
+-------------------------------
+
+**Scopo**: iniziare una nuova fattura cliente dalla lista.
+
+**Passi**
+
+#. Premere :version:`<16|[\`Crea\`];*|[\`Nuovo\`]` in alto a sinistra: si apre
+   una maschera vuota, vedere il suo aiuto per i campi da compilare.
+
 .. _update_record:
 
-Come modificare un record
--------------------------
+Come modificare una fattura
+---------------------------
 
-Fare clic su una riga dell'elenco per aprire la sua maschera, poi seguire
-l'aiuto della maschera per modificarla.
+**Scopo**: modificare una fattura cliente già presente nella lista.
+
+**Passi**
+
+#. Fare clic su una riga dell'elenco per aprire la sua maschera, poi seguire
+   l'aiuto della maschera per modificarla.
 
 .. help-include:: account_invoice_out_cancel.rst
 
-.. help-include:: account_invoice_out_list_actions.rst
-
-.. help-include:: account_invoice_out_configure.rst
-
 .. help-include:: account_invoice_out_report.rst
+
+.. help-include:: account_invoice_out_list_see_also.rst
 
 .. help-include:: account_invoice_out_list_example.rst
 
@@ -131,6 +127,8 @@ Fare clic sul pulsante [`Argomento`] per tornare alla pagina di aiuto specifica.
 .. help-version:: 18
 
    .. help-include:: account_invoice_out_faq_einvoice.rst
+
+.. help-include:: account_invoice_out_configure.rst
 
 .. _footer:
 

@@ -38,6 +38,8 @@ sommano i conti.
 
 .. help-include:: account_account_new.rst
 
+.. help-include:: account_account_duplicate.rst
+
 .. help-include:: account_account_update.rst
 
 .. help-include:: account_account_cancel.rst

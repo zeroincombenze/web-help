@@ -63,6 +63,8 @@ button [`FAQ`] for the most common solved questions.
 
    .. help-include:: product_variant_new.rst
 
+.. help-include:: product_variant_duplicate.rst
+
 .. help-include:: product_variant_update.rst
 
 .. help-include:: product_variant_cancel.rst

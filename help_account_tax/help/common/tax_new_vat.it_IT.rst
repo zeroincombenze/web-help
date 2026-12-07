@@ -21,7 +21,7 @@ dell'azienda sono *22%* sulle vendite e *22% M* sugli acquisti.
    riferimento e una riga *dell'imposta* sul conto *Debito IVA* (vendite) o
    *Credito IVA* (acquisti), con le griglie imposta del report IVA.
 #. Per un'altra aliquota (il pacchetto ha i gruppi imposta anche per 2%, 12%,
-   20% e 21%) seguire *Come inserire un nuovo record per duplicazione*,
+   20% e 21%) seguire *Come duplicare un record*,
    duplicando l'imposta dello stesso tipo, ad es. *22%* per una vendita al
    21%.
 

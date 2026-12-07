@@ -25,6 +25,8 @@ The :field:`status <state>` bar at the top shows where the document stands.
 
 .. help-include:: sale_order_new.rst
 
+.. help-include:: sale_order_duplicate.rst
+
 .. help-include:: sale_order_update.rst
 
 .. help-include:: sale_order_cancel.rst

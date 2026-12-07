@@ -1,5 +1,5 @@
 ==========================================
-|icon| Help for Odoo/Aiuto Odoo 18.0.1.0.1
+|icon| Help for Odoo/Aiuto Odoo 18.0.1.0.3
 ==========================================
 
 **Installs all the context help modules**
@@ -137,6 +137,16 @@ An Enhancement Proposal may be submitted if your idea gains ground.
 ChangeLog History | Cronologia modifiche
 ----------------------------------------
 
+18.0.1.0.3 (2026-12-07)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Manifest website set to https://www.zeroincombenze.it/il-software-migliora-azienda
+
+18.0.1.0.2 (2026-11-22)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Module category changed from Hidden/Tools to Tutorial, as the apps of odoo.com
+
 18.0.1.0.1 (2026-10-30)
 ~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -162,7 +172,8 @@ Odoo is a trademark of `Odoo S.A. <https://www.odoo.com/>`__ (formerly OpenERP)
 Authors | Autori
 ----------------
 
-* `Zeroincombenze srls <https://www.zeroincombenze.it>`__
+* Zeroincombenze srls <False>
+* `SHS-AV s.r.l. <https://www.zeroincombenze.it>`__
 
 
 
@@ -197,7 +208,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of web_help project.
 
-Last Update / Ultimo aggiornamento: 2026-11-15
+Last Update / Ultimo aggiornamento: 2026-12-07
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Alfa-black.png
     :target: https://odoo-community.org/page/development-status

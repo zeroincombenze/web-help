@@ -38,6 +38,19 @@ Come inserire un nuovo record
 Premere :version:`<16|[\`Crea\`];*|[\`Nuovo\`]` in alto a sinistra: si apre una
 maschera vuota, vedere il suo aiuto per i campi da compilare.
 
+.. _duplicate:
+
+Come duplicare un record
+------------------------
+
+Fare clic su una riga per aprire la sua maschera, quindi seguire l'aiuto della
+maschera per duplicare il record.
+
+.. help-version:: >=17
+
+   Per copiare più record insieme, selezionarne le righe e usare **Azioni ‣
+   Duplica**.
+
 .. help-include:: product_list_search.rst
 
 .. _update_record:

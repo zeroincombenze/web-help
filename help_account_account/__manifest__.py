@@ -6,11 +6,11 @@
 #
 {
     "name": "Help for chart of accounts",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Tutorial",
     "summary": "Context help pages for the chart of accounts",
     "author": "Zeroincombenze srls",
-    "website": "https://github.com/zeroincombenze/web_help",
+    "website": "https://www.zeroincombenze.it/il-software-migliora-azienda",
     "development_status": "Alpha",
     "license": "LGPL-3",
     "depends": ["account", "web_context_help"],

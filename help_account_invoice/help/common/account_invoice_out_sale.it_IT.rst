@@ -5,14 +5,14 @@
    Fatturazione da ordine di vendita
    ---------------------------------
 
-   Con l'app Vendite le fatture clienti si creano di solito dagli ordini di
-   vendita confermati: Odoo copia il cliente, i termini di pagamento, la
+   **Scopo**: con l'app Vendite le fatture clienti si creano di solito dagli
+   ordini di vendita confermati: Odoo copia il cliente, i termini di pagamento, la
    posizione fiscale e le righe, e tiene traccia di quanto è già fatturato.
 
    Cosa si può fatturare dipende dal campo :version:`10|*Metodo di
    fatturazione*;*|*Politica di fatturazione*` di ogni prodotto, nella scheda
-   :version:`10|**Fatturazione**;11-15|**Vendite**;*|**Informazioni
-   generali**` del prodotto:
+   :version:`10|[\`\`Fatturazione\`\`];11-15|[\`\`Vendite\`\`];*|[\`\`Informazioni
+   generali\`\`]` del prodotto:
 
    * *Quantità ordinate*: tutta la quantità ordinata, appena l'ordine è
      confermato;
@@ -23,6 +23,8 @@
    *Da fatturare*, *Interamente fatturato* o :version:`<14|*Opportunità di
    up-selling*;*|*Opportunità di incremento vendite*` (è stato consegnato più
    di quanto ordinato).
+
+   **Passi**
 
    #. Aprire l'ordine di vendita confermato e premere [`Crea fattura`]. Gli
       ordini in attesa di fattura sono elencati in
@@ -51,8 +53,7 @@
       fatture\`];12|[\`Crea e mostra fattura\`];13-16|[\`Crea e visualizza
       fattura\`];17|[\`Crea bozza fattura\`];*|[\`Crea bozza\`]`: la nuova fattura
       si apre in bozza, con il numero dell'ordine come *Documento di origine*.
-   #. Controllare la fattura e confermarla, come descritto in *Come inserire
-      un nuovo record*.
+   #. Controllare la fattura e confermarla, come descritto in *Come inserire una nuova fattura*.
 
    Più ordini si fatturano insieme dall'elenco degli ordini: selezionarli e
    scegliere :version:`10|**Invoice Orders**;11|**Ordine di

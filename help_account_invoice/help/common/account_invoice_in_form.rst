@@ -30,66 +30,41 @@
 Vendor bill
 ===========
 
+Click on button [`Ready`] for help about how to use this help; click on
+button [`FAQ`] for the most common solved questions.
+
 .. _description:
 
 Description
 -----------
 
-Click on button [`Ready`] for help about how to use this help; click on
-button [`FAQ`] for the most common solved questions.
+**Purpose**: record what a vendor asks you to pay, then confirm and pay it.
 
 .. help-version:: <13
 
    A vendor bill records what a :field:`vendor <partner_id>` asks you to pay
    for goods or services. Its corrections are the vendor
    :version:`10|**refunds**;*|**credit notes**`. Products, quantities, prices
-   and taxes are listed in the **Invoice Lines** tab.
-
-   The :field:`status <state>` bar at the top shows where the bill stands:
-
-   * *Draft*: the bill can be freely changed; it has no number and no effect on
-     the accounts.
-   * *Open*: validated. Odoo assigned the :field:`number <number>` and wrote
-     the journal entry; the bill waits for its payment.
-   * *Paid*: the payments cover the whole amount.
-   * *Cancelled*: the bill no longer counts.
-
-   .. help-version:: 12
-
-      Between *Open* and *Paid* the bill is *In Payment*: paid, waiting for the
-      payment to be matched with the bank statement.
+   and taxes are listed in the [``Invoice Lines``] tab.
 
 .. help-version:: >=13
 
    A vendor bill records what a :field:`vendor <partner_id>` asks you to pay
    for goods or services. Its corrections are the vendor **credit notes**
    (*refunds*). Products, quantities, prices and taxes are listed in the
-   **Invoice Lines** tab, the resulting debits and credits in the **Journal
-   Items** tab.
+   [``Invoice Lines``] tab, the resulting debits and credits in the
+   [``Journal Items``] tab.
 
    A bill is a journal entry with a bill type: the same form also shows the
    customer invoices and the plain journal entries, which have their own help.
 
-   The :field:`status <state>` bar at the top shows the accounting status:
+.. help-include:: account_invoice_in_statusbar.rst
 
-   * *Draft*: the bill can be freely changed and has no effect on the
-     accounts.
-   * *Posted*: confirmed. Odoo assigned the :field:`number <name>` and the
-     bill counts in the accounts.
-   * *Cancelled*: the bill no longer counts.
-
-   .. help-version:: 13
-
-      A ribbon shows the :field:`payment status <invoice_payment_state>`:
-      *Not Paid*, *In Payment* or *Paid*.
-
-   .. help-version:: >=14
-
-      A ribbon shows the :field:`payment status <payment_state>`: *Not Paid*,
-      *Partially Paid*, *In Payment* (paid, waiting for the bank statement),
-      *Paid* or *Reversed* (cancelled by a credit note).
+.. help-include:: account_invoice_in_notices.rst
 
 .. help-include:: account_invoice_in_fields.rst
+
+.. help-include:: account_invoice_in_form_actions.rst
 
 .. help-include:: account_invoice_in_new.rst
 
@@ -97,15 +72,19 @@ button [`FAQ`] for the most common solved questions.
 
 .. help-include:: account_invoice_in_purchase.rst
 
+.. help-include:: account_invoice_in_duplicate.rst
+
 .. help-include:: account_invoice_in_update.rst
 
 .. help-include:: account_invoice_in_cancel.rst
 
-.. help-include:: account_invoice_in_form_actions.rst
-
-.. help-include:: account_invoice_in_configure.rst
+.. help-include:: account_invoice_in_mistakes.rst
 
 .. help-include:: account_invoice_in_report.rst
+
+.. help-include:: account_invoice_in_form_other_actions.rst
+
+.. help-include:: account_invoice_in_see_also.rst
 
 .. help-include:: account_invoice_in_example.rst
 
@@ -210,6 +189,8 @@ Click on button [`Topic`] to return to the specific help page.
 
 .. help-question::
    :auto:
+
+.. help-include:: account_invoice_in_configure.rst
 
 .. _footer:
 

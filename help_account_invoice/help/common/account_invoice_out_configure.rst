@@ -24,7 +24,7 @@ How to set up
      (module *Cancel Journal Entries*) enables [`Cancel Invoice`].
    * **Invoicing ‣ Configuration ‣ Accounting ‣ Taxes** and **Fiscal
      Positions**.
-   * On the partner, **Invoicing** tab (*Accounting* tab for an accountant):
+   * On the partner, [``Invoicing``] tab ([``Accounting``] tab for an accountant):
      payment terms, fiscal position and receivable account proposed on the
      invoices.
 
@@ -54,11 +54,11 @@ How to set up
      draft.
    * **Invoicing ‣ Configuration ‣ Accounting ‣ Taxes** and **Fiscal
      Positions**.
-   * On the partner, **Invoicing** tab (*Accounting* tab for an accountant):
+   * On the partner, [``Invoicing``] tab ([``Accounting``] tab for an accountant):
      payment terms, fiscal position and receivable account proposed on the
      invoices.
 
    .. help-version:: >=18
 
       The sending method of each customer (email, post, electronic invoice) is
-      set on the partner, **Invoicing** tab, *Invoice sending*.
+      set on the partner, [``Invoicing``] tab, *Invoice sending*.

@@ -1,7 +1,12 @@
 .. _new_record:
 
-Come inserire un nuovo record
------------------------------
+Come inserire una nuova fattura fornitore
+-----------------------------------------
+
+**Scopo**: creare una fattura fornitore, digitata o da un ordine di acquisto o
+da una fattura elettronica, e confermarla pronta per il pagamento.
+
+**Passi**
 
 .. help-version:: <13
 
@@ -16,14 +21,14 @@ Come inserire un nuovo record
       <date_invoice>`, o lasciarla vuota per usare la data di validazione.
       Senza termini di pagamento, scrivere la :field:`data di scadenza
       <date_due>`.
-   #. Nella scheda **Righe fattura** premere :version:`<12|[\`Aggiungi un
+   #. Nella scheda [``Righe fattura``] premere :version:`<12|[\`Aggiungi un
       elemento\`];*|[\`Aggiungi riga\`]`, scegliere il prodotto e indicare la
       quantità: descrizione, conto, prezzo e imposte di acquisto sono proposti
       e si possono cambiare. Una riga senza prodotto richiede una descrizione e
       un conto.
    #. Controllare i totali sotto le righe rispetto alla fattura cartacea e
       scrivere le :field:`informazioni aggiuntive <comment>`, se ce ne sono.
-   #. Completare la scheda **Altre informazioni**: :field:`registro
+   #. Completare la scheda [``Altre informazioni``]: :field:`registro
       <journal_id>` e :field:`documento di origine <origin>`.
    #. Premere [`Salva`].
    #. Premere :version:`10|[\`Validare\`];*|[\`Valida\`]`: Odoo assegna il
@@ -32,7 +37,7 @@ Come inserire un nuovo record
       totale negativo, ma non bisogna validarla: creare invece una nota di
       credito.;*|Odoo rifiuta di validare una fattura con totale negativo:
       creare invece una nota di credito.`
-   #. Per pagarla, vedere *Altre azioni*.
+   #. Per pagarla, vedere *Campi principali e pulsanti*.
 
 .. help-version:: >=13
 
@@ -69,19 +74,19 @@ Come inserire un nuovo record
          destinatario <partner_bank_id>` è il conto del fornitore su cui si
          paga.
 
-   #. Nella scheda **Righe fattura** premere [`Aggiungi riga`], scegliere il
+   #. Nella scheda [``Righe fattura``] premere [`Aggiungi riga`], scegliere il
       prodotto e indicare la quantità: descrizione, conto, prezzo e imposte di
       acquisto sono proposti e si possono cambiare. [`Aggiungi sezione`] e
       [`Aggiungi nota`] organizzano le righe.
       :version:`>=18|**Catalogo** aggiunge più prodotti in una volta.`
    #. Controllare i totali sotto le righe rispetto alla fattura cartacea e
       scrivere i :field:`termini e condizioni <narration>`, se ce ne sono.
-   #. Completare la scheda **Altre informazioni**: :field:`posizione fiscale
+   #. Completare la scheda [``Altre informazioni``]: :field:`posizione fiscale
       <fiscal_position_id>` e, se serve, gli altri campi della scheda.
-   #. :version:`<17|Premere [\`Salva\`].;*|Il record si salva automaticamente
+   #. :version:`<17|Premere [\`Salva\`].;*|La fattura fornitore si salva automaticamente
       quando si esce, o subito con l'icona della nuvola accanto al percorso.`
    #. Premere [`Conferma`]: Odoo assegna il :field:`numero <name>` dalla
       sequenza del registro e lo stato diventa
       :version:`13|*Confermato*;*|*Confermata*`. Odoo rifiuta di confermare una
       fattura con totale negativo: creare invece una nota di credito.
-   #. Per pagarla, vedere *Altre azioni*.
+   #. Per pagarla, vedere *Campi principali e pulsanti*.

@@ -30,58 +30,54 @@
 Vendor bills
 ============
 
+Click on button [`Ready`] for help about how to use this help; click on
+button [`FAQ`] for the most common solved questions.
+
 .. _description:
 
 Description
 -----------
 
-Click on button [`Ready`] for help about how to use this help; click on
-button [`FAQ`] for the most common solved questions.
+**Purpose**: the list of the vendor bills and of their :version:`10|refunds;*|credit
+notes`, depending on the menu: what the vendors ask you to pay. Click a row
+to open the bill.
 
-.. help-version:: <13
-
-   The list of the vendor bills and of their :version:`10|refunds;*|credit
-   notes`, depending on the menu: what the vendors ask you to pay. Each row
-   shows the :field:`vendor <partner_id>`, the :field:`bill date
-   <date_invoice>`, the :field:`number <number>`, the :field:`vendor reference
-   <reference>`, the :field:`due date <date_due>`, the total, the amount still
-   to pay and the :field:`status <state>`. Click a row to open the bill.
-
-.. help-version:: >=13
-
-   The list of the vendor bills and of their refunds, depending on the menu:
-   what the vendors ask you to pay. Each row shows the :field:`number <name>`,
-   the :field:`vendor <partner_id>`, the :field:`bill date <invoice_date>`,
-   the :field:`due date <invoice_date_due>`, the total, the amount still due
-   and the :field:`status <state>`\ :version:`>=14|, with the payment status`.
-   Click a row to open the bill.
-
-.. _new_record:
-
-How to insert a new record
---------------------------
-
-Press :version:`<16|[\`Create\`];*|[\`New\`]` at the top left: an empty form
-opens, see its help for the fields to fill in.
-:version:`>=17|[\`Upload\`] creates a bill from the PDF sent by the vendor.`
+.. help-include:: account_invoice_in_list_fields.rst
 
 .. help-include:: account_invoice_in_list_search.rst
 
+.. help-include:: account_invoice_in_list_actions.rst
+
+.. _new_record:
+
+How to insert a new bill
+------------------------
+
+**Purpose**: start a new vendor bill from the list.
+
+**Steps**
+
+#. Press :version:`<16|[\`Create\`];*|[\`New\`]` at the top left: an empty form
+   opens, see its help for the fields to fill in.
+   :version:`>=17|[\`Upload\`] creates a bill from the PDF sent by the vendor.`
+
 .. _update_record:
 
-How to update a record
-----------------------
+How to update a bill
+--------------------
 
-Click on a line of the list to open its form, then follow the help of the
-form to change it.
+**Purpose**: change a vendor bill that is already in the list.
+
+**Steps**
+
+#. Click on a line of the list to open its form, then follow the help of the
+   form to change it.
 
 .. help-include:: account_invoice_in_cancel.rst
 
-.. help-include:: account_invoice_in_list_actions.rst
-
-.. help-include:: account_invoice_in_configure.rst
-
 .. help-include:: account_invoice_in_report.rst
+
+.. help-include:: account_invoice_in_list_see_also.rst
 
 .. help-include:: account_invoice_in_list_example.rst
 
@@ -135,6 +131,8 @@ Click on button [`Topic`] to return to the specific help page.
 .. help-version:: 18
 
    .. help-include:: account_invoice_in_faq_einvoice.rst
+
+.. help-include:: account_invoice_in_configure.rst
 
 .. _footer:
 

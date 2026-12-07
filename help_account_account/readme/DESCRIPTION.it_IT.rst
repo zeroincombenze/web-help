@@ -17,6 +17,8 @@ Ogni pagina segue la struttura standard di web_context_help:
 * **Indice**: le sezioni della pagina, costruito dalla finestra di aiuto
 * **Descrizione**: cos'è il piano dei conti e cosa significa ogni campo
 * **Come inserire un nuovo record**: guida passo passo per aggiungere un conto
+* **Come duplicare un record** (maschera, lista e kanban): dove si trova il
+  comando Duplica, cosa la copia conserva e cosa azzera o rinomina
 * **Suggerimenti per la ricerca** (lista): menu, ricerca, filtri e
   raggruppamenti
 * **Come modificare un record**: modificare un conto

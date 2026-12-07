@@ -5,8 +5,11 @@
 # License LGPL-3.0-or-later (https://www.gnu.org/licenses/lgpl).
 #
 import os
+import re
 import shutil
 import tempfile
+
+from docutils import nodes
 
 from odoo.tests import common, tagged
 
@@ -125,6 +128,36 @@ class TestRstHelp(common.BaseCase):
             ".. help-include:: none.rst\n", "x", self.help_dir, "v16_20"
         )
         self.assertNotIn("help-include", rst_help.to_html(doc))
+
+    def test_include_many(self):
+        # More includes than the depth limit, none recursive: all are kept
+        for n in range(15):
+            self._write("common/part%d.rst" % n, "Part number %d.\n" % n)
+        text = "".join(".. help-include:: part%d.rst\n\n" % n for n in range(15))
+        doc = rst_help.parse(text, "x", self.help_dir, "v16_20")
+        html = rst_help.to_html(doc)
+        self.assertIn("Part number 14", html)
+        self.assertNotIn("recursive", html)
+
+    def test_include_same_file_twice(self):
+        doc = rst_help.parse(
+            ".. help-include:: intro.rst\n\n.. help-include:: intro.rst\n",
+            "x",
+            self.help_dir,
+            "v16_20",
+        )
+        self.assertEqual(rst_help.to_html(doc).count("Common"), 2)
+
+    def test_include_recursive(self):
+        self._write("common/self.rst", "Self.\n\n.. help-include:: self.rst\n")
+        self._write("common/ping.rst", "Ping.\n\n.. help-include:: pong.rst\n")
+        self._write("common/pong.rst", "Pong.\n\n.. help-include:: ping.rst\n")
+        for name in ("self.rst", "ping.rst"):
+            doc = rst_help.parse(
+                ".. help-include:: %s\n" % name, "x", self.help_dir, "v16_20"
+            )
+            errors = [m.astext() for m in rst_help._findall(doc, nodes.system_message)]
+            self.assertTrue(any("recursive include" in e for e in errors), name)
 
     def test_inherit(self):
         inherit = rst_help.parse(
@@ -328,6 +361,43 @@ Press :version:`16|**View Invoice**;17|*Draft Invoice*;*|Create Draft` now.
             {("model", "a.b"), ("model", "c.d")},
         )
 
+    def test_help_video(self):
+        text = """Demo
+====
+
+.. help-video:: /web_context_help/static/description/demo.mp4
+   :alt: Create <a> contact
+   :width: 80%
+"""
+
+        def render(src, lang="en_US"):
+            return rst_help.to_html(
+                rst_help.parse(src, "<t>", self.help_dir, "v16_20", lang=lang)
+            )
+
+        html = render(text)
+        self.assertIn(
+            '<video src="/web_context_help/static/description/demo.mp4"'
+            ' controls="" preload="metadata"',
+            html,
+        )
+        self.assertIn("width:80%;", html)
+        self.assertIn('title="Create &lt;a&gt; contact"', html)
+        self.assertIn("demo.mp4?download=1", html)
+        self.assertIn("download it", html)
+        self.assertIn("scaricalo", render(text, "it_IT"))
+        self.assertIn("width:960px;", render(text.replace("   :width: 80%\n", "")))
+        for bad in (
+            "/m/static/demo.png",
+            "m/static/demo.mp4",
+            "/m/static/../../demo.mp4",
+        ):
+            # an invalid url is dropped, as for help-include
+            html = render(
+                text.replace("/web_context_help/static/description/demo.mp4", bad)
+            )
+            self.assertNotIn("<video", html)
+
     def test_help_tour(self):
         text = """New
 ===
@@ -463,6 +533,97 @@ Press :version:`16|**View Invoice**;17|*Draft Invoice*;*|Create Draft` now.
             self.assertNotIn("[<span", html)
             # the full-text search reads the label without the brackets
             self.assertIn("Press Save, then Confirm Order;", rst_help._plain(doc))
+
+    def test_action_frames(self):
+        text = (
+            "Use [:Reverse:], **or [:Create Debit\nNote:]**.\n\n"
+            "Write ``[:Label:]``::\n\n    [:Label:]\n"
+        )
+        doc = rst_help.parse(text, "<t>", self.help_dir, "v16_20", version=18)
+        html = rst_help.to_html(doc)
+        self.assertIn('<span class="wch-action">Reverse</span>', html)
+        self.assertIn('<span class="wch-action">Create Debit Note</span>', html)
+        # literal text keeps the syntax as written
+        self.assertEqual(html.count("[:Label:]"), 2)
+
+    def test_help_flow(self):
+        text = (
+            ".. help-flow::\n\n"
+            "   Draft --> Posted : [`Confirm`]\n"
+            "   Posted --> Draft : [`Reset to Draft`]\n"
+            "   Draft --> Cancelled : [:Cancel <all>:]\n"
+        )
+        doc = rst_help.parse(text, "<t>", self.help_dir, "v16_20", version=18)
+        html = rst_help.to_html(doc)
+        self.assertIn('class="wch-flow"', html)
+        self.assertIn(">Reset to Draft</text>", html)
+        self.assertIn(">Cancel &lt;all&gt;</text>", html)
+        states, edges, links = rst_help.flow_parse(["A --> B", "B --> C", "A --> D"])
+        self.assertEqual(
+            rst_help.flow_layout(states, edges),
+            {"A": (0, 0), "B": (1, 0), "C": (2, 0), "D": (0, 1)},
+        )
+        for line in ("A -> B", "In Payment --> Paid", "A-1", "[`|#x`]"):
+            with self.assertRaises(ValueError):
+                rst_help.flow_parse([line])
+
+    def test_links(self):
+        text = (
+            "[`Cancel|#cancel`] [`Bad|javascript:alert(1)`]\n\n"
+            ".. help-flow::\n\n"
+            "   Draft --> [`In Payment|#pay`] : [`Pay|/web_context_help/page/a.b`]\n"
+        )
+        doc = rst_help.parse(text, "<t>", self.help_dir, "v16_20", version=18)
+        html = rst_help.to_html(doc)
+        self.assertRegex(
+            html, r'<a class="[^"]*wch-button[^"]*" href="#cancel">Cancel</a>'
+        )
+        self.assertIn('<span class="wch-button">Bad</span>', html)
+        self.assertNotIn("javascript:", html)
+        self.assertIn('<a href="#pay"><rect', html)
+        self.assertIn(">In Payment</text></a>", html)
+        self.assertIn('<a href="/web_context_help/page/a.b">', html)
+        self.assertIn(">Pay</text></a>", html)
+
+        links = (
+            "#cancel",
+            "/web_context_help/page/help_res_partner.res_partner_form",
+            "https://example.com/a?b=1#c",
+            "https://example.com/dir/",
+            "mailto:info@example.com",
+        )
+        for link in links:
+            text = "Use [:Go|%s:] or [`Go|%s`].\n\n" % (link, link)
+            text += ".. help-flow::\n\n   A --> B : [:Go|%s:]\n" % link
+            doc = rst_help.parse(text, "<t>", self.help_dir, "v16_20", version=18)
+            # docutils writes the "@" of a mail address as an entity
+            html = rst_help.to_html(doc).replace("&#64;", "@")
+            for css in ("wch-action", "wch-button"):
+                self.assertRegex(
+                    html,
+                    '<a class="[^"]*%s[^"]*" href="%s">Go</a>' % (css, re.escape(link)),
+                )
+            self.assertIn('<a href="%s">' % link, html)
+            self.assertNotIn("[:", html)
+        text = ":version:`<16|[:Old|#a:];*|[:New|#b:]`\n"
+        doc = rst_help.parse(text, "<t>", self.help_dir, "v16_20", version=18)
+        self.assertRegex(rst_help.to_html(doc), 'href="#b">New</a>')
+
+    def test_tab_frames(self):
+        text = (
+            "Open the [``Other\nInfo``] tab, then [`Save`]; ``code`` [x] stays.\n\n"
+            "Version: :version:`<16|[\\`\\`Old\\`\\`];*|[\\`\\`New\\`\\`]`.\n\n"
+            "::\n\n    [``Literal``]\n"
+        )
+        for version, label in ((14, "Old"), (18, "New")):
+            doc = rst_help.parse(text, "<t>", self.help_dir, "v16_20", version=version)
+            html = rst_help.to_html(doc)
+            self.assertIn('Open the <span class="wch-tab">Other Info</span> tab', html)
+            self.assertIn('then <span class="wch-button">Save</span>;', html)
+            self.assertIn('<tt class="docutils literal">code</tt> [x] stays', html)
+            self.assertIn('Version: <span class="wch-tab">%s</span>.' % label, html)
+            self.assertIn("[``Literal``]", html)
+            self.assertNotIn("[<span", html)
 
     def test_html_sections(self):
         sections = html_page.extract_sections(

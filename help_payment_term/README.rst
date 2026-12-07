@@ -1,5 +1,5 @@
 ===================================================================
-|icon| Help for payment terms/Aiuto termini di pagamento 18.0.1.0.4
+|icon| Help for payment terms/Aiuto termini di pagamento 18.0.1.0.6
 ===================================================================
 
 **Context help pages for payment terms**
@@ -32,6 +32,8 @@ Every page follows the standard layout of web_context_help:
 * **Description**: what payment terms are and how the lines work
 * **How to insert a new record** (form): step-by-step guide to load the
   *30 days* terms
+* **How to duplicate a record** (form, list and kanban): where the Duplicate
+  command is, what the copy keeps and what it clears or renames
 * **Suggestions for search** (list): menu, search, filters and groupings
 * **How to update a record** (form): changing payment terms
 * **How to archive or delete record** (form and list): archiving, restoring
@@ -65,6 +67,8 @@ Ogni pagina segue la struttura standard di web_context_help:
 * **Descrizione**: cosa sono i termini di pagamento e come funzionano le righe
 * **Come inserire un nuovo record** (maschera): guida passo passo per caricare
   il termine *30 giorni*
+* **Come duplicare un record** (maschera, lista e kanban): dove si trova il
+  comando Duplica, cosa la copia conserva e cosa azzera o rinomina
 * **Suggerimenti per la ricerca** (lista): menu, ricerca, filtri e
   raggruppamenti
 * **Come modificare un record** (maschera): modificare i termini di
@@ -179,6 +183,18 @@ An Enhancement Proposal may be submitted if your idea gains ground.
 ChangeLog History | Cronologia modifiche
 ----------------------------------------
 
+18.0.1.0.6 (2026-11-26)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Manifest website set to https://www.zeroincombenze.it/il-software-migliora-azienda
+* [FIX] *How to insert a new record*: numbered steps no longer restart at 4 inside the version blocks
+* [IMP] New standard section *How to duplicate a record*, in form, list and kanban pages, checked on Odoo 10-19
+
+18.0.1.0.5 (2026-11-22)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Module category changed from Hidden/Tools to Tutorial, as the apps of odoo.com
+
 18.0.1.0.4 (2026-11-13)
 ~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -220,7 +236,8 @@ Odoo is a trademark of `Odoo S.A. <https://www.odoo.com/>`__ (formerly OpenERP)
 Authors | Autori
 ----------------
 
-* `Zeroincombenze srls <https://www.zeroincombenze.it>`__
+* Zeroincombenze srls <False>
+* `SHS-AV s.r.l. <https://www.zeroincombenze.it>`__
 
 
 
@@ -255,7 +272,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of web_help project.
 
-Last Update / Ultimo aggiornamento: 2026-11-15
+Last Update / Ultimo aggiornamento: 2026-12-07
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Alfa-black.png
     :target: https://odoo-community.org/page/development-status

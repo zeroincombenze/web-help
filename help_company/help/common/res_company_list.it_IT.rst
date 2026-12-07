@@ -31,6 +31,27 @@ Come inserire un nuovo record
 Premere :version:`<16|[\`Crea\`];*|[\`Nuovo\`]` in alto a sinistra: si apre una
 maschera vuota, vedere il suo aiuto per i campi da compilare.
 
+.. _duplicate:
+
+Come duplicare un record
+------------------------
+
+.. help-version:: 10
+
+   Fare clic su una riga per aprire la sua maschera, quindi seguire l'aiuto
+   della maschera per duplicare il record.
+
+.. help-version:: 11-16
+
+   Un'azienda non si può duplicare: crearne una nuova come in *Come inserire
+   un nuovo record*.
+
+.. help-version:: >=17
+
+   Un'azienda non si può duplicare (**Azioni ‣ Duplica** sulle righe
+   selezionate termina con un errore): crearne una nuova come in *Come
+   inserire un nuovo record*.
+
 .. _search:
 
 Suggerimenti per la ricerca

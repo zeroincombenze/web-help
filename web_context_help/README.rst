@@ -1,5 +1,5 @@
 =================================================
-|icon| Context help/Aiuto contestuale 18.0.1.0.15
+|icon| Context help/Aiuto contestuale 18.0.1.0.16
 =================================================
 
 **Context help button**
@@ -135,10 +135,14 @@ later gets no help level by default.
 Videos
 ~~~~~~
 
-The videos inserted in the help pages are read from the directory of the system
-parameter ``web_help_video_path`` (default ``~/Video``, the home of the user
-running Odoo), subdirectories included; change it in *Settings > Technical >
-System Parameters*.
+The page editor lists the videos found in the ``static/`` directory of the
+installed modules (``lib`` and ``node_modules`` excluded); they are served by
+the static route of Odoo and travel with the module.
+
+The videos of the directory of the system parameter ``web_help_video_path``
+(default ``~/Video``, the home of the user running Odoo, subdirectories
+included) are listed after them, so the pages written with the older version
+keep their videos; change it in *Settings > Technical > System Parameters*.
 
 
 
@@ -191,14 +195,26 @@ kanban view follows the list rules):
 * *Contents*: table of contents, built by the help window, not written in RST;
   it lists the sections left on the page, footer excepted; the sections of a
   page with several parts (titles of first level) are grouped by part
-* ``description`` *Description*: summary of the view / model; its first
-  paragraph is always "Click on button ``[`Ready`]`` for help about how to use
-  this help; click on button ``[`FAQ`]`` for the most common solved questions."
+* ``description`` *Description*: summary of the view / model. Right under the
+  title of the page, before this section, every page has the paragraph "Click on
+  button ``[`Ready`]`` for help about how to use this help; click on button
+  ``[`FAQ`]`` for the most common solved questions."
+* ``statusbar`` *Statusbar*: form with a statusbar only, each status in the
+  order of the bar and the button that moves to the next one
+* ``notices`` *Important notices before starting*: optional, the requirements to
+  meet before the action, each with a link in *See also*
+* ``fields`` *Main fields and buttons*: the main fields and the buttons of the
+  view; a list / kanban without buttons has *Main fields* only
+* ``search`` *Suggestions for search*: list / kanban only, how to find, filter
+  and group
+* ``selection_actions`` *Actions on the selected records*: list / kanban only,
+  the buttons and the actions available when one or more records are selected
 * ``new_record`` *How to insert a new record*: in the form, steps to insert a
   record; in list / kanban, a brief text about the [`New`] button ([`Create`]
   up to Odoo 15)
-* ``search`` *Suggestions for search*: list / kanban only, how to find, filter
-  and group
+* ``duplicate`` *How to duplicate a record*: form only, where the
+  **Duplicate** command is, what the copy keeps and what it clears or renames,
+  what to check before saving it, or why the model cannot be duplicated
 * ``update_record`` *How to update a record*: in the form, steps to update a
   record; in list / kanban, a brief text: click on a line (list) or on a card
   (kanban) to open its form
@@ -206,13 +222,19 @@ kanban view follows the list rules):
   ``state`` field, else *How to archive or delete record*: form and list,
   steps to cancel (or archive) a record, restore it and delete it, with the
   conditions that forbid each step
-* ``configure`` *How to set up*: settings and configuration
+* ``mistakes`` *Common mistakes*: optional, the usual errors, their message and
+  how to fix them
 * ``report`` *Report and export file*: prints, pdf attachment, export
+* ``actions`` *Other actions*: the actions that are not in the sections above,
+  e.g. pay, send, print; form only, a list / kanban page usually has none
+* ``see_also`` *See also*: links to the help pages of the objects related to
+  the page
 * ``example`` *Example*: useful examples, on their own page opened by the
   [`Example`] button
 * ``faq`` *FAQ*: ``help-question`` blocks, on their own page opened by the
   [`FAQ`] button; the first paragraph, before the first question, is always
   "Click on button ``[`Topic`]`` to return to the specific help page."
+* ``configure`` *How to set up*: settings and configuration
 * ``footer`` *Footer*: date and time of page creation and copyright notice,
   not in the table of contents
 
@@ -306,16 +328,27 @@ the first matching condition, inline markup allowed, roles not allowed; write
 ``\ `` before the role when it is glued to the previous word.
 Roles ``:field:`` and ``:tour:`` highlight a field or run a tour in the Odoo tab.
 
-A button label written between ``[``` and ```]`` with backquotes,
-``[`Save`]``, is shown as a [`button`], the label inside a frame.
-A text written between ``[```` and ````]`` with backquotes,
-``[``''Tab''``]``, is shown as a [``Tab``], the label inside a frame, without bottom line.
-Inside ``:version:`` the backquotes are escaped:
-``:version:`<16|[\`Create\`];>=16|[\`New\`]```. It cannot be nested in
-Italic and bold are written with one or two stars around the words
-(*italic*, **bold**); in a code block the stars stay as written.
+A button is written between ``[`` and ``]`` with the label between backquotes,
+and is shown as a [`button`], the label inside a frame. A tab of a form is
+written with double backquotes and is shown as a [``Tab``], the label inside a
+frame without bottom line. Inside ``:version:`` the backquotes are escaped with
+a backslash::
+
+    [`Save`]
+    [``General``]
+    :version:`<16|[\`Create\`];>=16|[\`New\`]`
+
+An action, e.g. an entry of the **Actions** menu, is written between ``[:`` and
+``:]`` and is shown as [:Reverse:], the label with the upper and lower border.
+It needs no escape inside ``:version:``::
+
+    [:Reverse:]
+
+Roles cannot be nested, and a role, a button or a tab cannot be written inside
+italic or bold text. Italic and bold are written with one or two stars around
+the words (*italic*, **bold**); in a code block the stars stay as written.
 The help pages write every button this way; menu paths (``**Sales ‣
-Orders**``), tabs, menu items after ‣ and titles stay in bold.
+Orders**``), menu items after ‣ and titles stay in bold.
 
 Text that makes sense only with another module goes in ``help-if``: it is
 shown only when the module is installed, or the model exists. The pages are
@@ -355,19 +388,58 @@ help window. The image is part of the source, so every language of the page
 shows it. An image can also be added to the page in the Odoo page editor, as
 in any other HTML field.
 
-**Videos** are not written in RST: a help editor inserts them in the HTML page
-from the Odoo interface. The video files are not in the module but in a
-directory of the server, set by the ``web_help_video_path`` system parameter
-(see *Configuration*), so the same files must be copied to every server where
-the page is shown. In the page editor press the film button of the floating
-toolbar (or type */Help video*): the list shows the videos of the video
-directory, and the chosen one is inserted after the current paragraph. The
-player starts at a click, and the page keeps the video when the module is
-upgraded, like any other edit of the page.
+**Videos** from the static directory of a module are written in the RST source
+with the ``help-video`` directive, like images; the argument is the URL of the
+file (``.mp4``, ``.m4v``, ``.webm``, ``.ogv``, ``.ogg``, ``.mov``), which starts
+with the technical name of the module::
+
+    .. help-video:: /web_context_help/static/description/demo.mp4
+       :alt: How to create a contact
+       :width: 100%
+
+``:alt:`` is the title of the player, ``:width:`` its maximum width (960px when
+missing). The player is the one of the page editor, started by a click. The
+file travels with the module, so every server has it and every language of the
+page shows it.
+
+A help editor can also insert a video in the HTML page from the Odoo interface.
+In the page editor press the film button of the floating toolbar (or type
+*/Help video*): the list shows the videos found in the ``static/`` directory of
+the installed modules (and, for older pages, those of the directory of the
+``web_help_video_path`` system parameter, see *Configuration*); the chosen one
+is inserted after the current paragraph, with the same URL the ``help-video``
+directive uses. The page keeps the video when the module
+is upgraded, like any other edit of the page.
 
 **Guided tours** are written in the RST source of the page too (see below) but
 need another module: they are shown only when *Context help tours*
 (``web_context_help_tour``) is installed.
+
+Status flows
+~~~~~~~~~~~~
+
+``help-flow`` draws a status flow, one arrow a line as in Mermaid:
+``From --> To : label``. Each state is a name without spaces and symbols
+(``Draft``), or any text written as a button (``[`In Payment`]``), or a text
+with a link (``[`Cancelled|#cancel`]``). A label written as a button or as an
+action is shown framed in the same way. The first state and the arrows that follow it make the
+main line, the other states go below. The colours follow the help window.
+
+::
+
+    .. help-flow::
+       :alt: Statuses of an invoice
+
+       Draft --> Posted : [`Confirm`]
+       Posted --> Draft : [`Reset to Draft`]
+       Draft --> Cancelled : [`Cancel`]
+
+Put the flows that differ by version or module in ``help-version`` or
+``help-if`` blocks, around the whole directive.
+
+A button written ``[`Label|link`]`` or an action written ``[:Label|link:]``
+is a link too, in the text and in the flows. The link is a section of the page (``#cancel``), another help page
+(``/web_context_help/page/<module>.<name>``) or a web address.
 
 Guided tours
 ~~~~~~~~~~~~
@@ -504,6 +576,29 @@ An Enhancement Proposal may be submitted if your idea gains ground.
 ChangeLog History | Cronologia modifiche
 ----------------------------------------
 
+18.0.1.0.16 (2026-12-07)
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Manifest website set to https://www.zeroincombenze.it/il-software-migliora-azienda
+* [FIX] help-include: a page with more than 11 includes failed with *recursive include*; recursion is now checked on the chain of including files
+* [QUA] Test coverage 95% (1606: 86+1520) [0 TestPoints] - quality rating 53 (target 100)
+* [NEW] Help page *Help on help*, FAQ: why a user cannot see the help button, how to avoid user updates standard help page
+* [IMP] Help page *Help on help*: the chapter *Changing this page* now holds the USAGE content from *Writing help for a module* and the new chapter *Help configuration* the CONFIGURATION content, English and Italian
+* [IMP] USAGE: standard layout updated (statusbar, fields, search, actions on the selected records, other actions, see also; set up at the end; duplicate for forms only)
+* [NEW] Hover text (tooltip) on every button of the help window header
+* [IMP] The buttons Ready and Topic of the help window header are filled with the accent colour, as the main buttons; the Topic button of the FAQ, Example and Fields pages too
+* [NEW] help-flow directive: status flow written as in Mermaid, drawn as SVG in the page; a state is a name, [`any text`] or [`any text|link`]
+* [NEW] Button written [`Label|link`] and action written [:Label|link:] in the help sources: they are links, in the text and in the flows
+* [NEW] Action label written [:Label:] in the help sources: shown with the upper and lower border
+* [NEW] Tab label written [``Label``] in the help sources: shown in a frame without bottom line, like [`Label`] for the buttons
+* [NEW] help-video directive: video of the static directory of a module written in the RST source, like the image directive (options alt and width)
+* [IMP] Help home page: video (static/description/filtering_v4.mp4) showing how to group and filter a list, with the help-video directive
+* [IMP] Procedures (doc/filtering_video.rst, doc/search_words_video.rst) and generic build script (doc/build_help_video.sh) to record the help-home videos again for each Odoo version
+* [IMP] Help home page, chapter *Searching several words*: rewritten with the table of the example contacts and the video static/description/search_words_v3.mp4
+* [IMP] Chapter *Searching with the wildcard*: example with the eight contacts and the video static/description/search_wildcard_v2.mp4 (doc/search_wildcard_video.rst)
+* [IMP] Page editor, Help video: the list shows the videos of the static directory of the installed modules, then those of the web_help_video_path directory (kept for the older pages)
+* [IMP] Documentation: new standard section *How to duplicate a record* (label ``duplicate``), right after *How to insert a new record*
+
 18.0.1.0.15 (2026-11-22)
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -598,13 +693,6 @@ ChangeLog History | Cronologia modifiche
 * [UPD] Help pages: HTML code view (</>) shown only in developer mode, as in standard Odoo; the custom field widget is removed
 * [FIX] Help pages: the Sections of a page edited by the administrator (editor or HTML code view) are rebuilt from its content, so the added headings and text are listed and found by the search; a reset to source rebuilds them too
 
-18.0.1.0.4 (2026-10-14)
-~~~~~~~~~~~~~~~~~~~~~~~
-
-* [IMP] Help menu at the top of the menu tree: opens the help home page, editable by the administrator; HTML code view (</>) on the content of the help pages, also without developer mode and as wide as the page
-* [IMP] Help window: Summary button, page listing the help pages of every installed help module, each title followed by its view type (list) or (form); Home and Edit buttons
-* [FIX] Help window: a malformed lang in the URL (e.g. ?lang=it_IT?debug=1) no longer falls back to the English page
-
 
 
 Credits | Ringraziamenti
@@ -654,7 +742,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of web_help project.
 
-Last Update / Ultimo aggiornamento: 2026-11-22
+Last Update / Ultimo aggiornamento: 2026-12-07
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Alfa-black.png
     :target: https://odoo-community.org/page/development-status

@@ -3,6 +3,8 @@
 Suggestions for search
 ----------------------
 
+**Purpose**: find the invoices you need with the search bar, the filters and the groups.
+
 * :version:`<12|**Invoicing ‣ Sales ‣ Customer Invoices**;*|**Invoicing ‣
   Customers ‣ Invoices**` lists the customer invoices.
   :version:`>=11|The credit notes have their own menu next to it.`

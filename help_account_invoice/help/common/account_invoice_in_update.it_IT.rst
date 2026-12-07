@@ -1,17 +1,22 @@
 .. _update_record:
 
-Come modificare un record
--------------------------
+Come modificare una fattura fornitore
+-------------------------------------
+
+**Scopo**: modificare una fattura fornitore, correggerla dopo la conferma,
+pagare il fornitore o registrare una nota di credito del fornitore.
+
+**Passi**
 
 .. help-version:: <13
 
    #. Aprire la fattura dalla lista e premere [`Modifica`]. Una fattura in
       *Bozza* si modifica liberamente; premere [`Salva`] alla fine.
    #. Una fattura validata (*Aperta*) non si può modificare. Per correggerla
-      annullarla (vedere *Come annullare o eliminare un record*), premere
+      annullarla (vedere *Come annullare o eliminare una fattura fornitore*), premere
       [`Imposta a bozza`], modificarla e premere di nuovo
       :version:`10|[\`Validare\`];*|[\`Valida\`]`: mantiene il suo numero.
-   #. Per pagarla, vedere *Altre azioni*.
+   #. Per pagarla, vedere *Campi principali e pulsanti*.
    #. Per chiedere una nota di credito al fornitore premere
       :version:`10|[\`Richiesta nota di credito\`];11|[\`Richiesta di nota di
       credito\`];*|[\`Richiedi nota di credito\`]`, scrivere il motivo e la
@@ -40,7 +45,7 @@ Come modificare un record
       nuovo [`Conferma`]; mantiene il suo numero. Il pulsante manca in un
       periodo chiuso e sui registri protetti: registrare invece una nota di
       credito.
-   #. Per pagarla, vedere *Altre azioni*.
+   #. Per pagarla, vedere *Campi principali e pulsanti*.
    #. Per registrare una nota di credito ricevuta dal fornitore premere
       :version:`<17|[\`Aggiungi nota di credito\`];*|[\`Nota di credito\`]`
       sulla fattura confermata, scrivere il motivo e controllare la data di

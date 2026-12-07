@@ -38,6 +38,19 @@ Come inserire un nuovo record
 Premere :version:`<16|[\`Crea\`];*|[\`Nuovo\`]` in alto a sinistra: si apre una
 maschera vuota, vedere il suo aiuto per i campi da compilare.
 
+.. _duplicate:
+
+Come duplicare un record
+------------------------
+
+Fare clic su una scheda per aprire la sua maschera, quindi seguire l'aiuto
+della maschera per duplicare il record.
+
+.. help-version:: >=19
+
+   Per copiare più record insieme, selezionarne le schede e usare **Azioni ‣
+   Duplica**.
+
 .. help-include:: res_partner_list_search.rst
 
 .. _update_record:

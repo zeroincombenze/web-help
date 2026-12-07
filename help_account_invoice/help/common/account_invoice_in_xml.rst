@@ -7,9 +7,11 @@
       How to create invoice from xml
       ------------------------------
 
-      A vendor e-invoice (FatturaPA, file *.xml* or *.xml.p7m*) is loaded
-      instead of typing the bill: Odoo reads the file and creates a draft
+      **Purpose**: a vendor e-invoice (FatturaPA, file *.xml* or *.xml.p7m*) is
+      loaded instead of typing the bill: Odoo reads the file and creates a draft
       vendor bill with the data of the vendor.
+
+      **Steps**
 
       #. Open **Invoicing ‣ Vendors ‣ Bills** and press [`Upload`] (or drop the
          file on the list), or press [`Upload`] on the card of the purchase

@@ -1,7 +1,12 @@
 .. _cancel:
 
-Come annullare o eliminare un record
-------------------------------------
+Come annullare o eliminare una fattura fornitore
+------------------------------------------------
+
+**Scopo**: annullare una fattura fornitore che non deve più contare, riportarla
+in bozza o eliminarla quando è consentito.
+
+**Passi**
 
 .. help-version:: <13
 
@@ -52,7 +57,7 @@ Come annullare o eliminare un record
       registrazione\`];*|[\`Annulla\`]`. [`Reimposta a bozza`] è rifiutato in un
       periodo bloccato e manca nei sezionali con registrazioni protette da
       hash (inalterabilità): registrare invece una nota di credito fornitore,
-      vedere *Come modificare un record*.
+      vedere *Come modificare una fattura fornitore*.
 
    #. [`Reimposta a bozza`] riporta anche una fattura annullata a *Bozza*,
       per modificarla e confermarla di nuovo.

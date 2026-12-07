@@ -22,7 +22,7 @@ identification—and they impact the company's accounting records. They may
 have an expiration date and can be quantified using one or more units of
 measurement. They may also have a purchase price and/or a selling price.
 Furthermore, they can be managed either as monolithic items or as products
-with variants.
+with variants. All these elements can be set up: see *How to set up*.
 
 .. help-version:: <16
 
@@ -56,9 +56,13 @@ with variants.
 
 .. help-include:: product_fields.rst
 
+.. help-include:: product_kinds.rst
+
 .. help-include:: product_variants.rst
 
 .. help-include:: product_new.rst
+
+.. help-include:: product_duplicate.rst
 
 .. help-include:: product_update.rst
 

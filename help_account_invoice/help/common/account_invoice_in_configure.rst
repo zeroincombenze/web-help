@@ -3,6 +3,8 @@
 How to set up
 -------------
 
+**Purpose**: the settings which drive the values proposed on the bills.
+
 .. help-version:: <13
 
    **Invoicing ‣ Configuration ‣ Settings**:
@@ -23,7 +25,7 @@ How to set up
      :version:`<12|[\`Cancel Invoice\`];*|[\`Cancel\`]` on the validated bills.
    * **Invoicing ‣ Configuration ‣ Accounting ‣ Taxes** and **Fiscal
      Positions**.
-   * On the vendor, **Invoicing** tab (*Accounting* tab for an accountant):
+   * On the vendor, [``Invoicing``] tab ([``Accounting``] tab for an accountant):
      the vendor payment terms, the fiscal position and the payable account
      proposed on the bills.
 
@@ -55,6 +57,6 @@ How to set up
      draft.
    * **Invoicing ‣ Configuration ‣ Accounting ‣ Taxes** and **Fiscal
      Positions**.
-   * On the vendor, **Invoicing** tab (*Accounting* tab for an accountant):
+   * On the vendor, [``Invoicing``] tab ([``Accounting``] tab for an accountant):
      the vendor payment terms, the fiscal position and the payable account
      proposed on the bills.

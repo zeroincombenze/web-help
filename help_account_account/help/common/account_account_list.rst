@@ -32,6 +32,19 @@ Press [`New`] at the top left: an empty line opens at the top of the list,
 where you type the code, the name and the type of the account. See the help
 of the form for the meaning of the fields and for the other ones.
 
+.. _duplicate:
+
+How to duplicate a record
+-------------------------
+
+Click on a line to open its form, then follow the help of the form to
+duplicate it.
+
+.. help-version:: >=17
+
+   To copy several records at once, select their lines and use **Actions ‣
+   Duplicate**.
+
 .. help-include:: account_account_list_search.rst
 
 .. _update_record:

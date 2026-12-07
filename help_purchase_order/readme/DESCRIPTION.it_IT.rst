@@ -4,6 +4,8 @@ Ogni pagina segue la regola di aiuto di web_context_help:
 
 * **Descrizione**: cosa sono richieste di preventivo e ordini di acquisto, con i campi principali
 * **Nuovo record** (maschera): guida passo passo per creare una richiesta di preventivo e confermarla
+* **Duplica record** (maschera, lista e kanban): dove si trova il comando
+  Duplica, cosa la copia conserva e cosa azzera o rinomina
 * **Modifica record** (maschera): cosa si può cambiare in ogni stato,
   approvazione, ricezione, fatturazione, blocco
 * **Come annullare o eliminare un record** (maschera e lista): quando un

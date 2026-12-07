@@ -159,10 +159,14 @@ later gets no help level by default.
 </p><p align="justify">
 <h4>Videos</h4>
 </p><p align="justify">
-The videos inserted in the help pages are read from the directory of the system
-parameter <code>web_help_video_path</code> (default <code>~/Video</code>, the home of the user
-running Odoo), subdirectories included; change it in <i>Settings &gt; Technical &gt;
-System Parameters</i>.
+The page editor lists the videos found in the <code>static/</code> directory of the
+installed modules (<code>lib</code> and <code>node_modules</code> excluded); they are served by
+the static route of Odoo and travel with the module.
+</p><p align="justify">
+The videos of the directory of the system parameter <code>web_help_video_path</code>
+(default <code>~/Video</code>, the home of the user running Odoo, subdirectories
+included) are listed after them, so the pages written with the older version
+keep their videos; change it in <i>Settings &gt; Technical &gt; System Parameters</i>.
 </p></p>
         </div>
         <div class="oe_span6">
@@ -204,10 +208,15 @@ Un utente reso amministratore in seguito non ha un livello di aiuto predefinito.
 </p><p align="justify">
 <h4>Video</h4>
 </p><p align="justify">
-I video inseriti nelle pagine di aiuto sono letti dalla cartella del parametro
-di sistema <code>web_help_video_path</code> (predefinito <code>~/Video</code>, la home dell'utente
-che esegue Odoo), sottocartelle comprese; si cambia in <i>Impostazioni &gt; Tecnico &gt;
-Parametri di sistema</i>.
+L'editor di pagina elenca i video trovati nella cartella <code>static/</code> dei moduli
+installati (escluse <code>lib</code> e <code>node_modules</code>); sono serviti dalla route static
+di Odoo e viaggiano con il modulo.
+</p><p align="justify">
+I video della cartella del parametro di sistema <code>web_help_video_path</code>
+(predefinito <code>~/Video</code>, la home dell'utente che esegue Odoo, sottocartelle
+comprese) sono elencati dopo, cos&#236; le pagine scritte con la versione precedente
+mantengono i loro video; si cambia in <i>Impostazioni &gt; Tecnico &gt; Parametri di
+sistema</i>.
 </p></p>
         </div>
     </div>
@@ -268,14 +277,26 @@ kanban view follows the list rules):
 <li><i>Contents</i>: table of contents, built by the help window, not written in RST;
   it lists the sections left on the page, footer excepted; the sections of a
   page with several parts (titles of first level) are grouped by part</li>
-<li><code>description</code> <i>Description</i>: summary of the view / model; its first
-  paragraph is always "Click on button <code>[`Ready`]</code> for help about how to use
-  this help; click on button <code>[`FAQ`]</code> for the most common solved questions."</li>
+<li><code>description</code> <i>Description</i>: summary of the view / model. Right under the
+  title of the page, before this section, every page has the paragraph "Click on
+  button <code>[`Ready`]</code> for help about how to use this help; click on button
+  <code>[`FAQ`]</code> for the most common solved questions."</li>
+<li><code>statusbar</code> <i>Statusbar</i>: form with a statusbar only, each status in the
+  order of the bar and the button that moves to the next one</li>
+<li><code>notices</code> <i>Important notices before starting</i>: optional, the requirements to
+  meet before the action, each with a link in <i>See also</i></li>
+<li><code>fields</code> <i>Main fields and buttons</i>: the main fields and the buttons of the
+  view; a list / kanban without buttons has <i>Main fields</i> only</li>
+<li><code>search</code> <i>Suggestions for search</i>: list / kanban only, how to find, filter
+  and group</li>
+<li><code>selection_actions</code> <i>Actions on the selected records</i>: list / kanban only,
+  the buttons and the actions available when one or more records are selected</li>
 <li><code>new_record</code> <i>How to insert a new record</i>: in the form, steps to insert a
   record; in list / kanban, a brief text about the <span style="border-style:solid;border-width:1px">&#160;New&#160;</span> button (<span style="border-style:solid;border-width:1px">&#160;Create&#160;</span>
   up to Odoo 15)</li>
-<li><code>search</code> <i>Suggestions for search</i>: list / kanban only, how to find, filter
-  and group</li>
+<li><code>duplicate</code> <i>How to duplicate a record</i>: form only, where the
+  <b>Duplicate</b> command is, what the copy keeps and what it clears or renames,
+  what to check before saving it, or why the model cannot be duplicated</li>
 <li><code>update_record</code> <i>How to update a record</i>: in the form, steps to update a
   record; in list / kanban, a brief text: click on a line (list) or on a card
   (kanban) to open its form</li>
@@ -283,13 +304,19 @@ kanban view follows the list rules):
   <code>state</code> field, else <i>How to archive or delete record</i>: form and list,
   steps to cancel (or archive) a record, restore it and delete it, with the
   conditions that forbid each step</li>
-<li><code>configure</code> <i>How to set up</i>: settings and configuration</li>
+<li><code>mistakes</code> <i>Common mistakes</i>: optional, the usual errors, their message and
+  how to fix them</li>
 <li><code>report</code> <i>Report and export file</i>: prints, pdf attachment, export</li>
+<li><code>actions</code> <i>Other actions</i>: the actions that are not in the sections above,
+  e.g. pay, send, print; form only, a list / kanban page usually has none</li>
+<li><code>see_also</code> <i>See also</i>: links to the help pages of the objects related to
+  the page</li>
 <li><code>example</code> <i>Example</i>: useful examples, on their own page opened by the
   <span style="border-style:solid;border-width:1px">&#160;Example&#160;</span> button</li>
 <li><code>faq</code> <i>FAQ</i>: <code>help-question</code> blocks, on their own page opened by the
   <span style="border-style:solid;border-width:1px">&#160;FAQ&#160;</span> button; the first paragraph, before the first question, is always
   "Click on button <code>[`Topic`]</code> to return to the specific help page."</li>
+<li><code>configure</code> <i>How to set up</i>: settings and configuration</li>
 <li><code>footer</code> <i>Footer</i>: date and time of page creation and copyright notice,
   not in the table of contents</li>
 </ul>
@@ -385,16 +412,27 @@ the first matching condition, inline markup allowed, roles not allowed; write
 <code>\ </code> before the role when it is glued to the previous word.
 Roles <code>:field:</code> and <code>:tour:</code> highlight a field or run a tour in the Odoo tab.
 </p><p align="justify">
-A button label written between <code>[`</code> and <code>`]</code> with backquotes,
-<code>[`Save`]</code>, is shown as a <span style="border-style:solid;border-width:1px">&#160;button&#160;</span>, the label inside a frame.
-A text written between <code>[`</code>` and `<code>`]</code> with backquotes,
-<code>[</code>''Tab''<code>]</code>, is shown as a <span style="border-style:solid;border-width:1px 1px 0px 1px">&#160;Tab&#160;</span>, the label inside a frame, without bottom line.
-Inside <code>:version:</code> the backquotes are escaped:
-<code>:version:`&lt;16|[\`Create\`];&gt;=16|[\`New\`]`</code>. It cannot be nested in
-Italic and bold are written with one or two stars around the words
-(<i>italic</i>, <b>bold</b>); in a code block the stars stay as written.
+A button is written between <code>[</code> and <code>]</code> with the label between backquotes,
+and is shown as a <span style="border-style:solid;border-width:1px">&#160;button&#160;</span>, the label inside a frame. A tab of a form is
+written with double backquotes and is shown as a <span style="border-style:solid;border-width:1px 1px 0px 1px">&#160;Tab&#160;</span>, the label inside a
+frame without bottom line. Inside <code>:version:</code> the backquotes are escaped with
+a backslash::
+</p><p align="justify">
+    <span style="border-style:solid;border-width:1px">&#160;Save&#160;</span>
+    <span style="border-style:solid;border-width:1px 1px 0px 1px">&#160;General&#160;</span>
+    :version:`&lt;16|[\`Create\`];&gt;=16|[\`New\`]`
+</p><p align="justify">
+An action, e.g. an entry of the <b>Actions</b> menu, is written between <code>[:</code> and
+<code>:]</code> and is shown as [:Reverse:], the label with the upper and lower border.
+It needs no escape inside <code>:version:</code>::
+</p><p align="justify">
+    [:Reverse:]
+</p><p align="justify">
+Roles cannot be nested, and a role, a button or a tab cannot be written inside
+italic or bold text. Italic and bold are written with one or two stars around
+the words (<i>italic</i>, <b>bold</b>); in a code block the stars stay as written.
 The help pages write every button this way; menu paths (``<b>Sales &#8227;
-Orders</b>``), tabs, menu items after &#8227; and titles stay in bold.
+Orders</b>``), menu items after &#8227; and titles stay in bold.
 </p><p align="justify">
 Text that makes sense only with another module goes in <code>help-if</code>: it is
 shown only when the module is installed, or the model exists. The pages are
@@ -434,19 +472,58 @@ help window. The image is part of the source, so every language of the page
 shows it. An image can also be added to the page in the Odoo page editor, as
 in any other HTML field.
 </p><p align="justify">
-<b>Videos</b> are not written in RST: a help editor inserts them in the HTML page
-from the Odoo interface. The video files are not in the module but in a
-directory of the server, set by the <code>web_help_video_path</code> system parameter
-(see <i>Configuration</i>), so the same files must be copied to every server where
-the page is shown. In the page editor press the film button of the floating
-toolbar (or type <i>/Help video</i>): the list shows the videos of the video
-directory, and the chosen one is inserted after the current paragraph. The
-player starts at a click, and the page keeps the video when the module is
-upgraded, like any other edit of the page.
+<b>Videos</b> from the static directory of a module are written in the RST source
+with the <code>help-video</code> directive, like images; the argument is the URL of the
+file (<code>.mp4</code>, <code>.m4v</code>, <code>.webm</code>, <code>.ogv</code>, <code>.ogg</code>, <code>.mov</code>), which starts
+with the technical name of the module::
+</p><p align="justify">
+    .. help-video:: /web_context_help/static/description/demo.mp4
+       :alt: How to create a contact
+       :width: 100%
+</p><p align="justify">
+<code>:alt:</code> is the title of the player, <code>:width:</code> its maximum width (960px when
+missing). The player is the one of the page editor, started by a click. The
+file travels with the module, so every server has it and every language of the
+page shows it.
+</p><p align="justify">
+A help editor can also insert a video in the HTML page from the Odoo interface.
+In the page editor press the film button of the floating toolbar (or type
+<i>/Help video</i>): the list shows the videos found in the <code>static/</code> directory of
+the installed modules (and, for older pages, those of the directory of the
+<code>web_help_video_path</code> system parameter, see <i>Configuration</i>); the chosen one
+is inserted after the current paragraph, with the same URL the <code>help-video</code>
+directive uses. The page keeps the video when the module
+is upgraded, like any other edit of the page.
 </p><p align="justify">
 <b>Guided tours</b> are written in the RST source of the page too (see below) but
 need another module: they are shown only when <i>Context help tours</i>
 (<code>web_context_help_tour</code>) is installed.
+</p><p align="justify">
+<h4>Status flows</h4>
+</p><p align="justify">
+<code>help-flow</code> draws a status flow, one arrow a line as in Mermaid:
+<code>From --&gt; To : label</code>. Each state is a name without spaces and symbols
+(<code>Draft</code>), or any text written as a button (<code>[`In Payment`]</code>), or a text
+with a link (<code>[`Cancelled|#cancel`]</code>). A label written as a button or as an
+action is shown framed in the same way. The first state and the arrows that follow it make the
+main line, the other states go below. The colours follow the help window.
+</p><p align="justify">
+
+<code>
+    .. help-flow::
+       :alt: Statuses of an invoice
+</code>
+</p><p align="justify">
+       Draft --&gt; Posted : <span style="border-style:solid;border-width:1px">&#160;Confirm&#160;</span>
+       Posted --&gt; Draft : <span style="border-style:solid;border-width:1px">Reset&#160;to&#160;Draft</span>
+       Draft --&gt; Cancelled : <span style="border-style:solid;border-width:1px">&#160;Cancel&#160;</span>
+</p><p align="justify">
+Put the flows that differ by version or module in <code>help-version</code> or
+<code>help-if</code> blocks, around the whole directive.
+</p><p align="justify">
+A button written <code>[`Label|link`]</code> or an action written <code>[:Label|link:]</code>
+is a link too, in the text and in the flows. The link is a section of the page (<code>#cancel</code>), another help page
+(<code>/web_context_help/page/&lt;module&gt;.&lt;name&gt;</code>) or a web address.
 </p><p align="justify">
 <h4>Guided tours</h4>
 </p><p align="justify">
@@ -542,15 +619,27 @@ l'elenco (una vista kanban segue le regole dell'elenco):
 <li><i>Indice</i>: costruito dalla finestra di aiuto, non si scrive in RST; elenca le
   sezioni rimaste nella pagina, tranne il pi&#232; di pagina; le sezioni di una
   pagina con pi&#249; parti (titoli di primo livello) sono raggruppate per parte</li>
-<li><code>description</code> <i>Descrizione</i>: sintesi della vista / modello; il primo
-  paragrafo &#232; sempre "Fare clic sul pulsante <code>[`Pronto`]</code> per sapere come
-  usare questo aiuto; fare clic sul pulsante <code>[`FAQ`]</code> per le domande pi&#249;
-  comuni gi&#224; risolte."</li>
+<li><code>description</code> <i>Descrizione</i>: sintesi della vista / modello. Subito sotto il
+  titolo della pagina, prima di questa sezione, ogni pagina ha il paragrafo
+  "Fare clic sul pulsante <code>[`Pronto`]</code> per sapere come usare questo aiuto;
+  fare clic sul pulsante <code>[`FAQ`]</code> per le domande pi&#249; comuni gi&#224; risolte."</li>
+<li><code>statusbar</code> <i>Barra di stato</i>: solo la maschera con una barra di stato, ogni
+  stato nell'ordine della barra e il pulsante che porta al successivo</li>
+<li><code>notices</code> <i>Avvertenze importanti prima di iniziare</i>: facoltativa, i requisiti
+  da soddisfare prima dell'azione, ognuno con un collegamento in <i>Vedere anche</i></li>
+<li><code>fields</code> <i>Campi principali e pulsanti</i>: i campi principali e i pulsanti
+  della vista; un elenco / kanban senza pulsanti ha solo <i>Campi principali</i></li>
+<li><code>search</code> <i>Suggerimenti per la ricerca</i>: solo elenco / kanban, come trovare,
+  filtrare e raggruppare</li>
+<li><code>selection_actions</code> <i>Azioni sui record selezionati</i>: solo elenco / kanban,
+  i pulsanti e le azioni disponibili quando uno o pi&#249; record sono selezionati</li>
 <li><code>new_record</code> <i>Come inserire un nuovo record</i>: nella maschera, passi per
   inserire un record; in elenco / kanban, un breve testo sul pulsante
   <span style="border-style:solid;border-width:1px">&#160;Nuovo&#160;</span> (<span style="border-style:solid;border-width:1px">&#160;Crea&#160;</span> fino a Odoo 15)</li>
-<li><code>search</code> <i>Suggerimenti per la ricerca</i>: solo elenco / kanban, come trovare,
-  filtrare e raggruppare</li>
+<li><code>duplicate</code> <i>Come duplicare un record</i>: solo maschera, dove si trova il
+  comando <b>Duplica</b>, cosa la copia conserva e cosa azzera o rinomina, cosa
+  controllare prima di salvarla, oppure perch&#233; il modello non pu&#242; essere
+  duplicato</li>
 <li><code>update_record</code> <i>Come modificare un record</i>: nella maschera, passi per
   modificare un record; in elenco / kanban, un breve testo: fare clic su una
   riga (elenco) o su una scheda (kanban) per aprire la sua maschera</li>
@@ -558,14 +647,21 @@ l'elenco (una vista kanban segue le regole dell'elenco):
   campo <code>state</code>, altrimenti <i>Come archiviare o eliminare un record</i>:
   maschera ed elenco, passi per annullare (o archiviare) un record,
   ripristinarlo ed eliminarlo, con le condizioni che impediscono ogni passo</li>
-<li><code>configure</code> <i>Come configurare</i>: impostazioni e configurazione</li>
+<li><code>mistakes</code> <i>Errori comuni</i>: facoltativa, gli errori pi&#249; frequenti, il loro
+  messaggio e come risolverli</li>
 <li><code>report</code> <i>Stampe ed esportazione</i>: stampe, allegato pdf, esportazione</li>
+<li><code>actions</code> <i>Altre azioni</i>: le azioni che non rientrano nelle sezioni
+  precedenti, ad es. pagare, inviare, stampare; solo maschera, una pagina di elenco / kanban
+  di solito non l'ha</li>
+<li><code>see_also</code> <i>Vedere anche</i>: collegamenti alle pagine di aiuto degli oggetti
+  collegati alla pagina</li>
 <li><code>example</code> <i>Esempi</i>: esempi utili, in una pagina a parte aperta dal pulsante
   <span style="border-style:solid;border-width:1px">&#160;Esempio&#160;</span></li>
 <li><code>faq</code> <i>Domande frequenti</i>: blocchi <code>help-question</code>, in una pagina a parte
   aperta dal pulsante <span style="border-style:solid;border-width:1px">&#160;FAQ&#160;</span>; il primo paragrafo, prima della prima domanda, &#232;
   sempre "Fare clic sul pulsante <code>[`Argomento`]</code> per tornare alla pagina di
   aiuto specifica."</li>
+<li><code>configure</code> <i>Come configurare</i>: impostazioni e configurazione</li>
 <li><code>footer</code> <i>Pi&#232; di pagina</i>: data e ora di creazione della pagina e nota di
   copyright, non nell'indice</li>
 </ul>
@@ -666,19 +762,29 @@ senza altri ruoli; scrivere <code>\ </code> prima del ruolo quando &#232; attacc
 parola precedente.
 I ruoli <code>:field:</code> e <code>:tour:</code> evidenziano un campo o avviano un tour nella scheda di Odoo.
 </p><p align="justify">
-L'etichetta di un pulsante scritta tra <code>[`</code> e <code>`]</code> con gli apici
-inversi, <code>[`Salva`]</code>, &#232; mostrata come un <span style="border-style:solid;border-width:1px">&#160;pulsante&#160;</span>, l'etichetta dentro una
-cornice.
-Il testo scritto tra <code>[`</code>` e `<code>`]</code> con gli apici
-inversi, <code>[</code>''Scheda''<code>]</code>, &#232; mostrata come una <span style="border-style:solid;border-width:1px 1px 0px 1px">&#160;Scheda&#160;</span>, l'etichetta dentro una
-cornice, senza la linea bassa.
-Dentro <code>:version:</code> gli apici inversi sono preceduti da <code>\</code>:
-<code>:version:`&lt;16|[\`Crea\`];&gt;=16|[\`Nuovo\`]`</code>. Non si pu&#242; annidare in
-Corsivo e grassetto si scrivono con uno o due asterischi attorno alle
-parole (<i>corsivo</i>, <b>grassetto</b>); in un blocco di codice restano come sono
-scritta. Le pagine di aiuto scrivono cos&#236; tutti i pulsanti; i percorsi di menu
-(<code><b>Vendite &#8227; Ordini</b></code>), le schede, le voci di menu dopo &#8227; e i titoli
-restano in grassetto.
+Un pulsante si scrive tra <code>[</code> e <code>]</code> con l'etichetta tra apici inversi, ed &#232;
+mostrato come un <span style="border-style:solid;border-width:1px">&#160;pulsante&#160;</span>, l'etichetta dentro una cornice. Una scheda di una
+maschera si scrive con apici inversi doppi ed &#232; mostrata come una <span style="border-style:solid;border-width:1px 1px 0px 1px">&#160;Scheda&#160;</span>,
+l'etichetta dentro una cornice senza la linea bassa. Dentro <code>:version:</code> gli
+apici inversi sono preceduti da una barra inversa::
+</p><p align="justify">
+    <span style="border-style:solid;border-width:1px">&#160;Salva&#160;</span>
+    <span style="border-style:solid;border-width:1px 1px 0px 1px">&#160;Generale&#160;</span>
+    :version:`&lt;16|[\`Crea\`];&gt;=16|[\`Nuovo\`]`
+</p><p align="justify">
+Un'azione, ad es. una voce del menu <b>Azioni</b>, si scrive tra <code>[:</code> e <code>:]</code>
+ed &#232; mostrata come [:Storna:], l'etichetta con il bordo superiore e inferiore.
+Non serve alcun escape dentro <code>:version:</code>::
+</p><p align="justify">
+    [:Storna:]
+</p><p align="justify">
+I ruoli non si possono annidare, e un ruolo, un pulsante o una scheda non si
+possono scrivere dentro un testo in corsivo o in grassetto. Corsivo e grassetto
+si scrivono con uno o due asterischi attorno alle parole (<i>corsivo</i>,
+<b>grassetto</b>); in un blocco di codice gli asterischi restano come sono
+scritti. Le pagine di aiuto scrivono cos&#236; tutti i pulsanti; i percorsi di menu
+(<code><b>Vendite &#8227; Ordini</b></code>), le voci di menu dopo &#8227; e i titoli restano in
+grassetto.
 </p><p align="justify">
 Il testo che ha senso solo con un altro modulo va in <code>help-if</code>: &#232; mostrato
 solo quando il modulo &#232; installato, o il modello esiste. Le pagine sono
@@ -719,20 +825,61 @@ l'immagine alla finestra di aiuto. L'immagine fa parte della sorgente, quindi
 ogni lingua della pagina la mostra. Un'immagine si pu&#242; aggiungere alla pagina
 anche con l'editor di Odoo, come in qualsiasi altro campo HTML.
 </p><p align="justify">
-I <b>video</b> non si scrivono in RST: un editor dell'aiuto li inserisce nella
-pagina HTML dall'interfaccia di Odoo. I file dei video non sono nel modulo ma
-in una cartella del server, impostata dal parametro di sistema
-<code>web_help_video_path</code> (vedere <i>Configurazione</i>), quindi gli stessi file
-vanno copiati su ogni server dove la pagina &#232; mostrata. Nell'editor della
-pagina premere il pulsante a forma di pellicola della barra mobile (o scrivere
-<i>/Help video</i>): l'elenco mostra i video della cartella dei video, e quello
-scelto &#232; inserito dopo il paragrafo corrente. Il lettore parte con un clic, e
-la pagina mantiene il video quando il modulo &#232; aggiornato, come qualsiasi
-altra modifica della pagina.
+I <b>video</b> della cartella static di un modulo si scrivono nella sorgente RST
+con la direttiva <code>help-video</code>, come le immagini; l'argomento &#232; l'URL del file
+(<code>.mp4</code>, <code>.m4v</code>, <code>.webm</code>, <code>.ogv</code>, <code>.ogg</code>, <code>.mov</code>), che inizia con il
+nome tecnico del modulo::
+</p><p align="justify">
+    .. help-video:: /web_context_help/static/description/demo.mp4
+       :alt: Come creare un contatto
+       :width: 100%
+</p><p align="justify">
+<code>:alt:</code> &#232; il titolo del lettore, <code>:width:</code> la sua larghezza massima (960px
+se manca). Il lettore &#232; quello dell'editor di pagina, avviato da un clic. Il
+file viaggia con il modulo, quindi ogni server lo ha e ogni lingua della pagina
+lo mostra.
+</p><p align="justify">
+Un editor dell'aiuto pu&#242; anche inserire un video nella pagina HTML
+dall'interfaccia di Odoo. Nell'editor della pagina premere il pulsante a forma
+di pellicola della barra mobile (o scrivere <i>/Help video</i>): l'elenco mostra i
+video trovati nella cartella <code>static/</code> dei moduli installati (e, per le
+pagine pi&#249; vecchie, quelli della cartella del parametro di sistema
+<code>web_help_video_path</code>, vedere <i>Configurazione</i>); quello scelto &#232; inserito
+dopo il paragrafo corrente, con lo stesso URL usato dalla direttiva
+<code>help-video</code>. La pagina mantiene il video quando il modulo &#232; aggiornato, come
+qualsiasi altra modifica della pagina.
 </p><p align="justify">
 I <b>tour guidati</b> sono scritti anche nella sorgente RST della pagina (vedere
 sotto) ma richiedono un altro modulo: sono mostrati solo quando <i>Context help
 tours</i> (<code>web_context_help_tour</code>) &#232; installato.
+</p><p align="justify">
+<h4>Flussi di stato</h4>
+</p><p align="justify">
+<code>help-flow</code> disegna un flusso di stato, una freccia per riga come in Mermaid:
+<code>Da --&gt; A : etichetta</code>. Ogni stato &#232; un nome senza spazi n&#233; simboli
+(<code>Bozza</code>), o un testo qualsiasi scritto come pulsante (<code>[`In pagamento`]</code>),
+o un testo con un collegamento (<code>[`Annullata|#cancel`]</code>). Un'etichetta
+scritta come pulsante o come azione &#232; mostrata incorniciata allo stesso modo. Il primo stato e le frecce che lo
+seguono formano la linea principale, gli altri stati vanno sotto. I colori
+seguono la finestra di aiuto.
+</p><p align="justify">
+
+<code>
+    .. help-flow::
+       :alt: Stati di una fattura
+</code>
+</p><p align="justify">
+       Bozza --&gt; Confermata : <span style="border-style:solid;border-width:1px">&#160;Conferma&#160;</span>
+       Confermata --&gt; Bozza : <span style="border-style:solid;border-width:1px">Reimposta&#160;a&#160;bozza</span>
+       Bozza --&gt; Annullata : <span style="border-style:solid;border-width:1px">&#160;Annulla&#160;</span>
+</p><p align="justify">
+I flussi che cambiano per versione o modulo vanno in blocchi <code>help-version</code> o
+<code>help-if</code>, attorno all'intera direttiva.
+</p><p align="justify">
+Un pulsante scritto <code>[`Etichetta|collegamento`]</code> o un'azione scritta
+<code>[:Etichetta|collegamento:]</code> &#232; anche un collegamento, nel testo e nei flussi. Il collegamento &#232; una sezione della pagina
+(<code>#cancel</code>), un'altra pagina di aiuto
+(<code>/web_context_help/page/&lt;modulo&gt;.&lt;nome&gt;</code>) o un indirizzo web.
 </p><p align="justify">
 <h4>Tour guidati</h4>
 </p><p align="justify">
@@ -782,8 +929,32 @@ blocco <code>help-version</code> delle versioni su cui &#232; stato verificato.
     <div class="oe_row oe_spaced">
         <h3 align="center" style="color:#162832;font-size: 26px;font-weight: 300;">ChangeLog History | Cronologia modifiche</h3>
         <div class="oe_span12">
-<h4>18.0.1.0.15 (2026-11-22)</h4>
+<h4>18.0.1.0.16 (2026-12-07)</h4>
 <p align="justify">
+<ul>
+<li>[IMP] Manifest website set to https://www.zeroincombenze.it/il-software-migliora-azienda</li>
+<li>[FIX] help-include: a page with more than 11 includes failed with <i>recursive include</i>; recursion is now checked on the chain of including files</li>
+<li>[QUA] Test coverage 95% (1606: 86+1520) [0 TestPoints] - quality rating 53 (target 100)</li>
+<li>[NEW] Help page <i>Help on help</i>, FAQ: why a user cannot see the help button, how to avoid user updates standard help page</li>
+<li>[IMP] Help page <i>Help on help</i>: the chapter <i>Changing this page</i> now holds the USAGE content from <i>Writing help for a module</i> and the new chapter <i>Help configuration</i> the CONFIGURATION content, English and Italian</li>
+<li>[IMP] USAGE: standard layout updated (statusbar, fields, search, actions on the selected records, other actions, see also; set up at the end; duplicate for forms only)</li>
+<li>[NEW] Hover text (tooltip) on every button of the help window header</li>
+<li>[IMP] The buttons Ready and Topic of the help window header are filled with the accent colour, as the main buttons; the Topic button of the FAQ, Example and Fields pages too</li>
+<li>[NEW] help-flow directive: status flow written as in Mermaid, drawn as SVG in the page; a state is a name, [`any text`] or [`any text|link`]</li>
+<li>[NEW] Button written [`Label|link`] and action written [:Label|link:] in the help sources: they are links, in the text and in the flows</li>
+<li>[NEW] Action label written [:Label:] in the help sources: shown with the upper and lower border</li>
+<li>[NEW] Tab label written [<code>Label</code>] in the help sources: shown in a frame without bottom line, like [`Label`] for the buttons</li>
+<li>[NEW] help-video directive: video of the static directory of a module written in the RST source, like the image directive (options alt and width)</li>
+<li>[IMP] Help home page: video (static/description/filtering_v4.mp4) showing how to group and filter a list, with the help-video directive</li>
+<li>[IMP] Procedures (doc/filtering_video.rst, doc/search_words_video.rst) and generic build script (doc/build_help_video.sh) to record the help-home videos again for each Odoo version</li>
+<li>[IMP] Help home page, chapter <i>Searching several words</i>: rewritten with the table of the example contacts and the video static/description/search_words_v3.mp4</li>
+<li>[IMP] Chapter <i>Searching with the wildcard</i>: example with the eight contacts and the video static/description/search_wildcard_v2.mp4 (doc/search_wildcard_video.rst)</li>
+<li>[IMP] Page editor, Help video: the list shows the videos of the static directory of the installed modules, then those of the web_help_video_path directory (kept for the older pages)</li>
+<li>[IMP] Documentation: new standard section <i>How to duplicate a record</i> (label <code>duplicate</code>), right after <i>How to insert a new record</i></li>
+</ul>
+</p><p align="justify">
+<h4>18.0.1.0.15 (2026-11-22)</h4>
+</p><p align="justify">
 <ul>
 <li>[IMP] Documentation: how to add images (image directive, file in the static directory of a module) and videos (page editor), and the guided tours that need the web_context_help_tour module</li>
 <li>[IMP] Module category changed from Hidden/Tools to Tutorial, as the apps of odoo.com</li>
@@ -886,14 +1057,6 @@ blocco <code>help-version</code> delle versioni su cui &#232; stato verificato.
 <li>[UPD] Help pages: HTML code view (&lt;/&gt;) shown only in developer mode, as in standard Odoo; the custom field widget is removed</li>
 <li>[FIX] Help pages: the Sections of a page edited by the administrator (editor or HTML code view) are rebuilt from its content, so the added headings and text are listed and found by the search; a reset to source rebuilds them too</li>
 </ul>
-</p><p align="justify">
-<h4>18.0.1.0.4 (2026-10-14)</h4>
-</p><p align="justify">
-<ul>
-<li>[IMP] Help menu at the top of the menu tree: opens the help home page, editable by the administrator; HTML code view (&lt;/&gt;) on the content of the help pages, also without developer mode and as wide as the page</li>
-<li>[IMP] Help window: Summary button, page listing the help pages of every installed help module, each title followed by its view type (list) or (form); Home and Edit buttons</li>
-<li>[FIX] Help window: a malformed lang in the URL (e.g. ?lang=it_IT?debug=1) no longer falls back to the English page</li>
-</ul>
 </p>
         </div>
     </div>
@@ -922,6 +1085,6 @@ blocco <code>help-version</code> delle versioni su cui &#232; stato verificato.
     </div>
     <div class="oe_row oe_spaced">
         <p>This module is part of <a href="https://github.com/zeroincombenze/web_help">web_help</a> project.</p>
-        <p>Published information on | Informazioni pubblicate: 2026-11-22</p>
+        <p>Published information on | Informazioni pubblicate: 2026-12-07</p>
     </div>
 </section>

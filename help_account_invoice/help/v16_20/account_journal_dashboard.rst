@@ -48,6 +48,14 @@ How to insert a new record
 Cards cannot be added here: a new journal is created in the configuration,
 see *How to set up*.
 
+.. _duplicate:
+
+How to duplicate a record
+-------------------------
+
+Cards cannot be duplicated here: a journal is duplicated from its form in the
+configuration, see *How to set up*.
+
 .. help-include:: account_journal_dashboard_search.rst
 
 .. _update_record:

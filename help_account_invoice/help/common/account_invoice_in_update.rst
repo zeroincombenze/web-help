@@ -1,16 +1,21 @@
 .. _update_record:
 
-How to update a record
-----------------------
+How to update a bill
+--------------------
+
+**Purpose**: change a vendor bill, correct it after it was confirmed, pay the
+vendor or record a vendor credit note.
+
+**Steps**
 
 .. help-version:: <13
 
    #. Open the bill from the list and press [`Edit`]. A *Draft* bill can be
       changed freely; press [`Save`] when done.
    #. A validated (*Open*) bill cannot be changed. To correct it, cancel it
-      (see *How to cancel or delete record*), press [`Set to Draft`], change
+      (see *How to cancel or delete a bill*), press [`Set to Draft`], change
       it and press [`Validate`] again: it keeps its number.
-   #. To pay it, see *Other actions*.
+   #. To pay it, see *Main fields and buttons*.
    #. To ask the vendor a credit note, press :version:`10|[\`Ask Refund\`];*|[\`Ask
       for a Credit Note\`]`, write the reason and the date, choose the method
       and press :version:`10|[\`Create Refund\`];*|[\`Add Credit Note\`]`:
@@ -33,7 +38,7 @@ How to update a record
       and press :version:`13|[\`Post\`];*|[\`Confirm\`]` again; it keeps its
       number. The button is missing in a locked period and on secured
       journals: record a credit note instead.
-   #. To pay it, see *Other actions*.
+   #. To pay it, see *Main fields and buttons*.
    #. To record a credit note received from the vendor press
       :version:`<17|[\`Add Credit Note\`];*|[\`Credit Note\`]` on the posted
       bill, write the reason and check the reversal date and the journal.

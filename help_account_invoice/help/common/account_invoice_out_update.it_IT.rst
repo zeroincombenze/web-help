@@ -1,7 +1,12 @@
 .. _update_record:
 
-Come modificare un record
--------------------------
+Come modificare una fattura
+---------------------------
+
+**Scopo**: modificare una fattura, correggerla dopo la conferma, registrarne il
+pagamento o rimborsare il cliente.
+
+**Passi**
 
 .. help-version:: <13
 
@@ -14,7 +19,7 @@ Come modificare un record
       mantiene il suo numero. L'annullamento richiede l'opzione
       :version:`10|*Consenti cancellazione registrazioni*;*|*Consentire
       annullamento registrazioni*` del registro, vedere *Come configurare*.
-   #. Per registrare un pagamento, vedere *Altre azioni*.
+   #. Per registrare un pagamento, vedere *Campi principali e pulsanti*.
    #. Per rimborsare il cliente premere :version:`10|[\`Nota di
       credito\`];*|[\`Aggiungi nota di credito\`]`, scrivere il motivo e la data,
       scegliere il metodo e premere :version:`10|[\`Crea nota di
@@ -41,7 +46,7 @@ Come modificare un record
       nuovo [`Conferma`]; mantiene il suo numero. Il pulsante manca in un
       periodo chiuso e sui registri protetti: emettere invece una nota di
       credito.
-   #. Per registrare un pagamento, vedere *Altre azioni*.
+   #. Per registrare un pagamento, vedere *Campi principali e pulsanti*.
    #. Per rimborsare il cliente premere :version:`<18|[\`Aggiungi nota di
       credito\`];*|[\`Nota di credito\`]`, scrivere il motivo e controllare la
       data di storno e il registro.

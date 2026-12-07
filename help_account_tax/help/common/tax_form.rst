@@ -32,9 +32,11 @@ Taxes*, *Tax Exigibility*). With the Italian localization it shows also
 :field:`Exoneration <l10n_it_exempt_reason>` (the nature code N1...N7) and
 :field:`Law Reference <l10n_it_law_reference>`.
 
+.. help-include:: tax_codes.rst
+
 .. help-include:: tax_new.rst
 
-.. help-include:: tax_new_duplicate.rst
+.. help-include:: tax_duplicate.rst
 
 .. help-if:: module = l10n_it
 

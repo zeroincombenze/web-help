@@ -37,6 +37,8 @@ button [`FAQ`] for the most common solved questions.
 
 .. help-include:: purchase_order_new.rst
 
+.. help-include:: purchase_order_duplicate.rst
+
 .. help-include:: purchase_order_update.rst
 
 .. help-include:: purchase_order_cancel.rst

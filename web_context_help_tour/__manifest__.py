@@ -9,11 +9,11 @@
 #
 {
     "name": "Context help tours",
-    "version": "18.0.1.0.1",
+    "version": "18.0.1.0.2",
     "category": "Tutorial",
     "summary": "Guided tours of the context help pages, played in the Odoo tab",
     "author": "Zeroincombenze srls",
-    "website": "https://github.com/zeroincombenze/web_help",
+    "website": "https://www.zeroincombenze.it/il-software-migliora-azienda",
     "development_status": "Alpha",
     "license": "LGPL-3",
     "depends": ["web_context_help"],

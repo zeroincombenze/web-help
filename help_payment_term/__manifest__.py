@@ -6,11 +6,11 @@
 #
 {
     "name": "Help for payment terms",
-    "version": "18.0.1.0.5",
+    "version": "18.0.1.0.6",
     "category": "Tutorial",
     "summary": "Context help pages for payment terms",
     "author": "Zeroincombenze srls",
-    "website": "https://github.com/zeroincombenze/zerobug-test",
+    "website": "https://www.zeroincombenze.it/il-software-migliora-azienda",
     "development_status": "Alpha",
     "license": "LGPL-3",
     "depends": ["account", "web_context_help"],

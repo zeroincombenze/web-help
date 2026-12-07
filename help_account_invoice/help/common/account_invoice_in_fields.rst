@@ -1,7 +1,9 @@
 .. _fields:
 
-Main fields
-~~~~~~~~~~~
+Main fields and buttons
+-----------------------
+
+**Main fields**
 
 .. help-version:: <13
 
@@ -25,8 +27,8 @@ Main fields
 
    .. help-version:: >=11
 
-      :field:`Cash rounding method <cash_rounding_id>` (*Cash Rounding*
-      setting) rounds the total, e.g. to 0.05.
+      * :field:`Cash rounding method <cash_rounding_id>` (*Cash Rounding*
+        setting) rounds the total, e.g. to 0.05.
 
 .. help-version:: >=13
 
@@ -51,12 +53,17 @@ Main fields
 
    .. help-version:: 13
 
-      :field:`Payment reference <invoice_payment_ref>` is the reference to write
-      on the payment to the vendor; :field:`bank account
-      <invoice_partner_bank_id>` is the vendor account where you pay.
+      * :field:`Payment reference <invoice_payment_ref>` is the reference to
+        write on the payment to the vendor.
+      * :field:`Bank account <invoice_partner_bank_id>` is the vendor account
+        where you pay.
 
    .. help-version:: >=14
 
-      :field:`Payment reference <payment_reference>` is the reference to write
-      on the payment to the vendor; :field:`recipient bank <partner_bank_id>`
-      is the vendor account where you pay.
+      * :field:`Payment reference <payment_reference>` is the reference to write
+        on the payment to the vendor.
+      * :field:`Recipient bank <partner_bank_id>` is the vendor account where
+        you pay.
+
+* **Other fields**: click on button [`Fields`] for the help of all the other
+  fields of the view.

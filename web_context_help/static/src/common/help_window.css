@@ -50,6 +50,9 @@ body.wch-body {
 .wch-topic[hidden] { display: none; }
 .wch-nav .fa, .wch-topic .fa { margin-right: 2px; }
 .wch-nav:hover, .wch-topic:hover { background: var(--wch-accent); color: var(--wch-bg); }
+/* Ready and Topic: the main buttons of the header, filled like the Odoo primary button */
+#wch_home, #wch_topic, .wch-main { background: var(--wch-accent); color: var(--wch-bg); font-weight: 600; }
+#wch_home:hover, #wch_topic:hover, .wch-main:hover { opacity: 0.85; }
 .wch-find-count { font-size: 13px; color: var(--wch-muted); white-space: nowrap; }
 mark.wch-match { background: #fff3a3; color: inherit; border-radius: 2px; }
 mark.wch-match.wch-current { background: #ff9632; }
@@ -75,6 +78,17 @@ a.wch-tour.wch-tour-button.wch-tour-running { background: var(--wch-bg); color: 
 .wch-button { display: inline-block; padding: 0 7px; border: 2px solid var(--wch-muted);
     border-radius: 4px; background: #f0f0f0; color: #212529; font-size: 0.9em;
     font-weight: normal; line-height: 1.4; white-space: nowrap; vertical-align: baseline; }
+a.wch-button, a.wch-action { color: inherit; text-decoration: underline; }
+/* [``Notes``] in the RST: a tab label, framed left, top and right */
+.wch-tab { display: inline-block; padding: 0 7px; border: 2px solid var(--wch-muted);
+    border-bottom: 0; border-radius: 0; background: transparent; color: inherit;
+    font-size: 0.9em; font-weight: normal; line-height: 1.4; white-space: nowrap;
+    vertical-align: baseline; }
+/* [:Reverse:] in the RST: an action, with the upper and lower border */
+.wch-action { display: inline-block; padding: 0 7px; border: 0 solid var(--wch-muted);
+    border-top-width: 2px; border-bottom-width: 2px; background: transparent; color: inherit;
+    font-size: 0.9em; font-weight: normal; line-height: 1.4; white-space: nowrap;
+    vertical-align: baseline; }
 .wch-content .admonition { margin: 12px 0; padding: 8px 12px; background: var(--wch-warn);
     border-left: 4px solid #e0a800; border-radius: 4px; }
 .wch-content .admonition-title { margin: 0 0 4px; font-weight: 600; }

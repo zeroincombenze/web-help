@@ -32,9 +32,11 @@ le opzioni contabili (ad es. *Determinare imponibile imposte successive*,
 :field:`Esenzione <l10n_it_exempt_reason>` (il codice natura N1...N7) e
 :field:`Riferimento legislativo <l10n_it_law_reference>`.
 
+.. help-include:: tax_codes.rst
+
 .. help-include:: tax_new.rst
 
-.. help-include:: tax_new_duplicate.rst
+.. help-include:: tax_duplicate.rst
 
 .. help-if:: module = l10n_it
 

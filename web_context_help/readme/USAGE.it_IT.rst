@@ -47,15 +47,27 @@ l'elenco (una vista kanban segue le regole dell'elenco):
 * *Indice*: costruito dalla finestra di aiuto, non si scrive in RST; elenca le
   sezioni rimaste nella pagina, tranne il piè di pagina; le sezioni di una
   pagina con più parti (titoli di primo livello) sono raggruppate per parte
-* ``description`` *Descrizione*: sintesi della vista / modello; il primo
-  paragrafo è sempre "Fare clic sul pulsante ``[`Pronto`]`` per sapere come
-  usare questo aiuto; fare clic sul pulsante ``[`FAQ`]`` per le domande più
-  comuni già risolte."
+* ``description`` *Descrizione*: sintesi della vista / modello. Subito sotto il
+  titolo della pagina, prima di questa sezione, ogni pagina ha il paragrafo
+  "Fare clic sul pulsante ``[`Pronto`]`` per sapere come usare questo aiuto;
+  fare clic sul pulsante ``[`FAQ`]`` per le domande più comuni già risolte."
+* ``statusbar`` *Barra di stato*: solo la maschera con una barra di stato, ogni
+  stato nell'ordine della barra e il pulsante che porta al successivo
+* ``notices`` *Avvertenze importanti prima di iniziare*: facoltativa, i requisiti
+  da soddisfare prima dell'azione, ognuno con un collegamento in *Vedere anche*
+* ``fields`` *Campi principali e pulsanti*: i campi principali e i pulsanti
+  della vista; un elenco / kanban senza pulsanti ha solo *Campi principali*
+* ``search`` *Suggerimenti per la ricerca*: solo elenco / kanban, come trovare,
+  filtrare e raggruppare
+* ``selection_actions`` *Azioni sui record selezionati*: solo elenco / kanban,
+  i pulsanti e le azioni disponibili quando uno o più record sono selezionati
 * ``new_record`` *Come inserire un nuovo record*: nella maschera, passi per
   inserire un record; in elenco / kanban, un breve testo sul pulsante
   [`Nuovo`] ([`Crea`] fino a Odoo 15)
-* ``search`` *Suggerimenti per la ricerca*: solo elenco / kanban, come trovare,
-  filtrare e raggruppare
+* ``duplicate`` *Come duplicare un record*: solo maschera, dove si trova il
+  comando **Duplica**, cosa la copia conserva e cosa azzera o rinomina, cosa
+  controllare prima di salvarla, oppure perché il modello non può essere
+  duplicato
 * ``update_record`` *Come modificare un record*: nella maschera, passi per
   modificare un record; in elenco / kanban, un breve testo: fare clic su una
   riga (elenco) o su una scheda (kanban) per aprire la sua maschera
@@ -63,14 +75,21 @@ l'elenco (una vista kanban segue le regole dell'elenco):
   campo ``state``, altrimenti *Come archiviare o eliminare un record*:
   maschera ed elenco, passi per annullare (o archiviare) un record,
   ripristinarlo ed eliminarlo, con le condizioni che impediscono ogni passo
-* ``configure`` *Come configurare*: impostazioni e configurazione
+* ``mistakes`` *Errori comuni*: facoltativa, gli errori più frequenti, il loro
+  messaggio e come risolverli
 * ``report`` *Stampe ed esportazione*: stampe, allegato pdf, esportazione
+* ``actions`` *Altre azioni*: le azioni che non rientrano nelle sezioni
+  precedenti, ad es. pagare, inviare, stampare; solo maschera, una pagina di elenco / kanban
+  di solito non l'ha
+* ``see_also`` *Vedere anche*: collegamenti alle pagine di aiuto degli oggetti
+  collegati alla pagina
 * ``example`` *Esempi*: esempi utili, in una pagina a parte aperta dal pulsante
   [`Esempio`]
 * ``faq`` *Domande frequenti*: blocchi ``help-question``, in una pagina a parte
   aperta dal pulsante [`FAQ`]; il primo paragrafo, prima della prima domanda, è
   sempre "Fare clic sul pulsante ``[`Argomento`]`` per tornare alla pagina di
   aiuto specifica."
+* ``configure`` *Come configurare*: impostazioni e configurazione
 * ``footer`` *Piè di pagina*: data e ora di creazione della pagina e nota di
   copyright, non nell'indice
 
@@ -169,19 +188,29 @@ senza altri ruoli; scrivere ``\ `` prima del ruolo quando è attaccato alla
 parola precedente.
 I ruoli ``:field:`` e ``:tour:`` evidenziano un campo o avviano un tour nella scheda di Odoo.
 
-L'etichetta di un pulsante scritta tra ``[``` e ```]`` con gli apici
-inversi, ``[`Salva`]``, è mostrata come un [`pulsante`], l'etichetta dentro una
-cornice.
-Il testo scritto tra ``[```` e ````]`` con gli apici
-inversi, ``[``''Scheda''``]``, è mostrata come una [``Scheda``], l'etichetta dentro una
-cornice, senza la linea bassa.
-Dentro ``:version:`` gli apici inversi sono preceduti da ``\``:
-``:version:`<16|[\`Crea\`];>=16|[\`Nuovo\`]```. Non si può annidare in
-Corsivo e grassetto si scrivono con uno o due asterischi attorno alle
-parole (*corsivo*, **grassetto**); in un blocco di codice restano come sono
-scritta. Le pagine di aiuto scrivono così tutti i pulsanti; i percorsi di menu
-(``**Vendite ‣ Ordini**``), le schede, le voci di menu dopo ‣ e i titoli
-restano in grassetto.
+Un pulsante si scrive tra ``[`` e ``]`` con l'etichetta tra apici inversi, ed è
+mostrato come un [`pulsante`], l'etichetta dentro una cornice. Una scheda di una
+maschera si scrive con apici inversi doppi ed è mostrata come una [``Scheda``],
+l'etichetta dentro una cornice senza la linea bassa. Dentro ``:version:`` gli
+apici inversi sono preceduti da una barra inversa::
+
+    [`Salva`]
+    [``Generale``]
+    :version:`<16|[\`Crea\`];>=16|[\`Nuovo\`]`
+
+Un'azione, ad es. una voce del menu **Azioni**, si scrive tra ``[:`` e ``:]``
+ed è mostrata come [:Storna:], l'etichetta con il bordo superiore e inferiore.
+Non serve alcun escape dentro ``:version:``::
+
+    [:Storna:]
+
+I ruoli non si possono annidare, e un ruolo, un pulsante o una scheda non si
+possono scrivere dentro un testo in corsivo o in grassetto. Corsivo e grassetto
+si scrivono con uno o due asterischi attorno alle parole (*corsivo*,
+**grassetto**); in un blocco di codice gli asterischi restano come sono
+scritti. Le pagine di aiuto scrivono così tutti i pulsanti; i percorsi di menu
+(``**Vendite ‣ Ordini**``), le voci di menu dopo ‣ e i titoli restano in
+grassetto.
 
 Il testo che ha senso solo con un altro modulo va in ``help-if``: è mostrato
 solo quando il modulo è installato, o il modello esiste. Le pagine sono
@@ -222,20 +251,61 @@ l'immagine alla finestra di aiuto. L'immagine fa parte della sorgente, quindi
 ogni lingua della pagina la mostra. Un'immagine si può aggiungere alla pagina
 anche con l'editor di Odoo, come in qualsiasi altro campo HTML.
 
-I **video** non si scrivono in RST: un editor dell'aiuto li inserisce nella
-pagina HTML dall'interfaccia di Odoo. I file dei video non sono nel modulo ma
-in una cartella del server, impostata dal parametro di sistema
-``web_help_video_path`` (vedere *Configurazione*), quindi gli stessi file
-vanno copiati su ogni server dove la pagina è mostrata. Nell'editor della
-pagina premere il pulsante a forma di pellicola della barra mobile (o scrivere
-*/Help video*): l'elenco mostra i video della cartella dei video, e quello
-scelto è inserito dopo il paragrafo corrente. Il lettore parte con un clic, e
-la pagina mantiene il video quando il modulo è aggiornato, come qualsiasi
-altra modifica della pagina.
+I **video** della cartella static di un modulo si scrivono nella sorgente RST
+con la direttiva ``help-video``, come le immagini; l'argomento è l'URL del file
+(``.mp4``, ``.m4v``, ``.webm``, ``.ogv``, ``.ogg``, ``.mov``), che inizia con il
+nome tecnico del modulo::
+
+    .. help-video:: /web_context_help/static/description/demo.mp4
+       :alt: Come creare un contatto
+       :width: 100%
+
+``:alt:`` è il titolo del lettore, ``:width:`` la sua larghezza massima (960px
+se manca). Il lettore è quello dell'editor di pagina, avviato da un clic. Il
+file viaggia con il modulo, quindi ogni server lo ha e ogni lingua della pagina
+lo mostra.
+
+Un editor dell'aiuto può anche inserire un video nella pagina HTML
+dall'interfaccia di Odoo. Nell'editor della pagina premere il pulsante a forma
+di pellicola della barra mobile (o scrivere */Help video*): l'elenco mostra i
+video trovati nella cartella ``static/`` dei moduli installati (e, per le
+pagine più vecchie, quelli della cartella del parametro di sistema
+``web_help_video_path``, vedere *Configurazione*); quello scelto è inserito
+dopo il paragrafo corrente, con lo stesso URL usato dalla direttiva
+``help-video``. La pagina mantiene il video quando il modulo è aggiornato, come
+qualsiasi altra modifica della pagina.
 
 I **tour guidati** sono scritti anche nella sorgente RST della pagina (vedere
 sotto) ma richiedono un altro modulo: sono mostrati solo quando *Context help
 tours* (``web_context_help_tour``) è installato.
+
+Flussi di stato
+~~~~~~~~~~~~~~~
+
+``help-flow`` disegna un flusso di stato, una freccia per riga come in Mermaid:
+``Da --> A : etichetta``. Ogni stato è un nome senza spazi né simboli
+(``Bozza``), o un testo qualsiasi scritto come pulsante (``[`In pagamento`]``),
+o un testo con un collegamento (``[`Annullata|#cancel`]``). Un'etichetta
+scritta come pulsante o come azione è mostrata incorniciata allo stesso modo. Il primo stato e le frecce che lo
+seguono formano la linea principale, gli altri stati vanno sotto. I colori
+seguono la finestra di aiuto.
+
+::
+
+    .. help-flow::
+       :alt: Stati di una fattura
+
+       Bozza --> Confermata : [`Conferma`]
+       Confermata --> Bozza : [`Reimposta a bozza`]
+       Bozza --> Annullata : [`Annulla`]
+
+I flussi che cambiano per versione o modulo vanno in blocchi ``help-version`` o
+``help-if``, attorno all'intera direttiva.
+
+Un pulsante scritto ``[`Etichetta|collegamento`]`` o un'azione scritta
+``[:Etichetta|collegamento:]`` è anche un collegamento, nel testo e nei flussi. Il collegamento è una sezione della pagina
+(``#cancel``), un'altra pagina di aiuto
+(``/web_context_help/page/<modulo>.<nome>``) o un indirizzo web.
 
 Tour guidati
 ~~~~~~~~~~~~

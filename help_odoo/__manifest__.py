@@ -6,15 +6,17 @@
 #
 {
     "name": "Help for Odoo",
-    "version": "18.0.1.0.2",
+    "version": "18.0.1.0.3",
     "category": "Tutorial",
     "summary": "Installs all the context help modules",
     "author": "Zeroincombenze srls",
-    "website": "https://github.com/zeroincombenze/web_help",
+    "website": "https://www.zeroincombenze.it/il-software-migliora-azienda",
     "development_status": "Alpha",
     "license": "LGPL-3",
     "depends": [
         "web_context_help",
+        "help_account_account",
+        "help_account_tax",
         "help_account_invoice",
         "help_company",
         "help_payment_term",

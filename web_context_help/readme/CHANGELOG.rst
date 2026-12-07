@@ -1,3 +1,26 @@
+18.0.1.0.16 (2026-12-07)
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Manifest website set to https://www.zeroincombenze.it/il-software-migliora-azienda
+* [FIX] help-include: a page with more than 11 includes failed with *recursive include*; recursion is now checked on the chain of including files
+* [QUA] Test coverage 95% (1606: 86+1520) [0 TestPoints] - quality rating 53 (target 100)
+* [NEW] Help page *Help on help*, FAQ: why a user cannot see the help button, how to avoid user updates standard help page
+* [IMP] Help page *Help on help*: the chapter *Changing this page* now holds the USAGE content from *Writing help for a module* and the new chapter *Help configuration* the CONFIGURATION content, English and Italian
+* [IMP] USAGE: standard layout updated (statusbar, fields, search, actions on the selected records, other actions, see also; set up at the end; duplicate for forms only)
+* [NEW] Hover text (tooltip) on every button of the help window header
+* [IMP] The buttons Ready and Topic of the help window header are filled with the accent colour, as the main buttons; the Topic button of the FAQ, Example and Fields pages too
+* [NEW] help-flow directive: status flow written as in Mermaid, drawn as SVG in the page; a state is a name, [`any text`] or [`any text|link`]
+* [NEW] Button written [`Label|link`] and action written [:Label|link:] in the help sources: they are links, in the text and in the flows
+* [NEW] Action label written [:Label:] in the help sources: shown with the upper and lower border
+* [NEW] Tab label written [``Label``] in the help sources: shown in a frame without bottom line, like [`Label`] for the buttons
+* [NEW] help-video directive: video of the static directory of a module written in the RST source, like the image directive (options alt and width)
+* [IMP] Help home page: video (static/description/filtering_v4.mp4) showing how to group and filter a list, with the help-video directive
+* [IMP] Procedures (doc/filtering_video.rst, doc/search_words_video.rst) and generic build script (doc/build_help_video.sh) to record the help-home videos again for each Odoo version
+* [IMP] Help home page, chapter *Searching several words*: rewritten with the table of the example contacts and the video static/description/search_words_v3.mp4
+* [IMP] Chapter *Searching with the wildcard*: example with the eight contacts and the video static/description/search_wildcard_v2.mp4 (doc/search_wildcard_video.rst)
+* [IMP] Page editor, Help video: the list shows the videos of the static directory of the installed modules, then those of the web_help_video_path directory (kept for the older pages)
+* [IMP] Documentation: new standard section *How to duplicate a record* (label ``duplicate``), right after *How to insert a new record*
+
 18.0.1.0.15 (2026-11-22)
 ~~~~~~~~~~~~~~~~~~~~~~~~
 

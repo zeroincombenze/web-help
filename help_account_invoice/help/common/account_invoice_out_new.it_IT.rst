@@ -1,7 +1,12 @@
 .. _new_record:
 
-Come inserire un nuovo record
------------------------------
+Come inserire una nuova fattura
+-------------------------------
+
+**Scopo**: creare una fattura cliente, da zero o da un ordine di vendita, e
+inviarla al cliente.
+
+**Passi**
 
 .. help-version:: <13
 
@@ -15,13 +20,13 @@ Come inserire un nuovo record
    #. Scrivere la :field:`data fattura <date_invoice>`, o lasciarla vuota per
       usare la data di validazione. Senza termini di pagamento, scrivere la
       :field:`data di scadenza <date_due>`.
-   #. Nella scheda **Righe fattura** premere :version:`<12|[\`Aggiungi un
+   #. Nella scheda [``Righe fattura``] premere :version:`<12|[\`Aggiungi un
       elemento\`];*|[\`Aggiungi riga\`]`, scegliere il prodotto e indicare la
       quantità: descrizione, conto, prezzo e imposte sono proposti e si possono
       cambiare. Una riga senza prodotto richiede una descrizione e un conto.
    #. Controllare i totali sotto le righe e scrivere le :field:`informazioni
       aggiuntive <comment>` da stampare sulla fattura, se ce ne sono.
-   #. Completare la scheda **Altre informazioni**: :field:`addetto vendite
+   #. Completare la scheda [``Altre informazioni``]: :field:`addetto vendite
       <user_id>`, :field:`registro <journal_id>`, :field:`documento di origine
       <origin>`.
    #. Premere [`Salva`].
@@ -36,7 +41,7 @@ Come inserire un nuovo record
    #. Premere :version:`10|[\`Invia per Email\`];11|[\`Inviare per e-mail\`];*|[\`Invia
       e stampa\`]` per inviare al cliente la fattura con il suo PDF.
 
-.. help-version:: >=13
+.. help-version:: 13-17
 
    #. Aprire **Fatturazione ‣ Clienti ‣ Fatture** e premere
       :version:`<17|[\`Crea\`];*|[\`Nuovo\`]`. Le fatture si creano anche dagli
@@ -48,17 +53,17 @@ Come inserire un nuovo record
    #. Scrivere la :field:`data fattura <invoice_date>`, o lasciarla vuota per
       usare la data di conferma. Senza termini di pagamento, scrivere la
       :field:`data di scadenza <invoice_date_due>`.
-   #. Nella scheda **Righe fattura** premere [`Aggiungi riga`], scegliere il
+   #. Nella scheda [``Righe fattura``] premere [`Aggiungi riga`], scegliere il
       prodotto e indicare la quantità: descrizione, conto, prezzo e imposte
       sono proposti e si possono cambiare. [`Aggiungi sezione`] e [`Aggiungi
       nota`] organizzano le righe.
       :version:`>=18|**Catalogo** aggiunge più prodotti in una volta.`
    #. Controllare i totali sotto le righe e scrivere i :field:`termini e
       condizioni <narration>`, se ce ne sono.
-   #. Completare la scheda **Altre informazioni**: :field:`riferimento cliente
+   #. Completare la scheda [``Altre informazioni``]: :field:`riferimento cliente
       <ref>`, :field:`addetto vendite <invoice_user_id>`, :field:`posizione
       fiscale <fiscal_position_id>`, :field:`Incoterm <invoice_incoterm_id>`.
-   #. :version:`<17|Premere [\`Salva\`].;*|Il record si salva automaticamente
+   #. :version:`<17|Premere [\`Salva\`].;*|La fattura si salva automaticamente
       quando si esce, o subito con l'icona della nuvola accanto al percorso.`
    #. Premere [`Conferma`]: Odoo assegna il :field:`numero <name>` dalla
       sequenza del registro e lo stato diventa
@@ -66,3 +71,29 @@ Come inserire un nuovo record
       fattura con totale negativo: creare invece una nota di credito.
    #. Premere :version:`<18|[\`Invia e stampa\`];*|[\`Invia\`]` per inviare al
       cliente la fattura con il suo PDF.
+
+.. help-version:: 18
+
+   #. Aprire **Contabilità ‣ Clienti ‣ Fatture** e premere [`Nuovo`].
+   #. Nel campo :field:`cliente <partner_id>` scrivere il nome o la partita IVA
+      e sceglierlo dall'elenco. Odoo riprende l'indirizzo, i :field:`termini di
+      pagamento <invoice_payment_term_id>` e la :field:`posizione fiscale
+      <fiscal_position_id>` del cliente.
+   #. Controllare la :field:`data fattura <invoice_date>`: Odoo propone la data
+      di oggi.
+   #. Controllare il :field:`registro <journal_id>`.
+   #. Nella scheda [``Righe fattura``] premere [`Aggiungi riga`] e scegliere il
+      prodotto. Odoo propone conto, quantità 1, unità di misura, prezzo del
+      prodotto e imposta, ad esempio "Iva 22% VENDITE".
+   #. Correggere quantità e prezzo, se serve, e inserire l'eventuale sconto.
+   #. Aggiungere le altre righe nello stesso modo. [`Aggiungi sezione`] e
+      [`Aggiungi nota`] organizzano le righe; **Catalogo** aggiunge più prodotti
+      in una volta.
+   #. Se il cliente lo chiede, nella scheda [``Altre informazioni``] compilare
+      il :field:`riferimento cliente <ref>`.
+   #. Controllare i totali in fondo (imponibile, IVA, totale).
+   #. Premere [`Conferma`]: Odoo assegna il :field:`numero <name>` dalla
+      sequenza del registro e lo stato diventa *Confermata*. Odoo rifiuta di
+      confermare una fattura con totale negativo: creare invece una nota di
+      credito.
+   #. Premere [`Invia`] per inviare al cliente la fattura con il suo PDF.

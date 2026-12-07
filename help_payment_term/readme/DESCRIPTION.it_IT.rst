@@ -16,6 +16,8 @@ Ogni pagina segue la struttura standard di web_context_help:
 * **Descrizione**: cosa sono i termini di pagamento e come funzionano le righe
 * **Come inserire un nuovo record** (maschera): guida passo passo per caricare
   il termine *30 giorni*
+* **Come duplicare un record** (maschera, lista e kanban): dove si trova il
+  comando Duplica, cosa la copia conserva e cosa azzera o rinomina
 * **Suggerimenti per la ricerca** (lista): menu, ricerca, filtri e
   raggruppamenti
 * **Come modificare un record** (maschera): modificare i termini di

@@ -16,6 +16,8 @@ Every page follows the standard layout of web_context_help:
 * **Contents**: the sections of the page, built by the help window
 * **Description**: what the chart of accounts is and what each field means
 * **How to insert a new record**: step-by-step guide to add an account
+* **How to duplicate a record** (form, list and kanban): where the Duplicate
+  command is, what the copy keeps and what it clears or renames
 * **Suggestions for search** (list): menu, search, filters and groupings
 * **How to update a record**: changing an account
 * **How to archive or delete record**: deprecating, restoring and deleting

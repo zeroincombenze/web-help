@@ -6,17 +6,16 @@ How to insert a new record
 The steps load the terms *30 Days*: the whole amount is due 30 days after the
 invoice date (invoice of 15 January, due on 14 February).
 
-#. Open **Invoicing ‣ Configuration ‣**
-   :version:`<13|**Management**;*|**Invoicing**` **‣ Payment Terms** and
-   press :version:`<17|[\`Create\`];*|[\`New\`]`.
-#. Write the :field:`name <name>`, e.g. *30 Days*: it is the text shown when
-   the terms are chosen on a partner or an invoice.
-#. Write the :field:`description on the invoice <note>`, e.g. *Payment terms:
-   30 days from the invoice date*: it is printed on the invoice PDF.
-
 .. help-version:: <16
 
-   4. The table **Terms** already holds one line *Balance* with 0 days: click
+   #. Open **Invoicing ‣ Configuration ‣**
+      :version:`<13|**Management**;*|**Invoicing**` **‣ Payment Terms** and
+      press :version:`<17|[\`Create\`];*|[\`New\`]`.
+   #. Write the :field:`name <name>`, e.g. *30 Days*: it is the text shown when
+      the terms are chosen on a partner or an invoice.
+   #. Write the :field:`description on the invoice <note>`, e.g. *Payment terms:
+      30 days from the invoice date*: it is printed on the invoice PDF.
+   #. The table **Terms** already holds one line *Balance* with 0 days: click
       it to open its form.
    #. Leave :field:`Type <value>` on *Balance*, write 30 in
       :field:`Number of days <days>` and choose the option
@@ -32,7 +31,14 @@ invoice date (invoice of 15 January, due on 14 February).
 
 .. help-version:: 16
 
-   4. The table **Terms** already holds one line *Balance* with 0 days: click
+   #. Open **Invoicing ‣ Configuration ‣**
+      :version:`<13|**Management**;*|**Invoicing**` **‣ Payment Terms** and
+      press :version:`<17|[\`Create\`];*|[\`New\`]`.
+   #. Write the :field:`name <name>`, e.g. *30 Days*: it is the text shown when
+      the terms are chosen on a partner or an invoice.
+   #. Write the :field:`description on the invoice <note>`, e.g. *Payment terms:
+      30 days from the invoice date*: it is printed on the invoice PDF.
+   #. The table **Terms** already holds one line *Balance* with 0 days: click
       it and write 30 in :field:`Days <days>`. Leave :field:`Months <months>`
       on 0 and :field:`End of month <end_month>` off.
    #. Check the *Example* under the table: with an invoice date of 15
@@ -41,7 +47,14 @@ invoice date (invoice of 15 January, due on 14 February).
 
 .. help-version:: >=17
 
-   4. The table **Due Terms** already holds one line *100 % Percent After 0
+   #. Open **Invoicing ‣ Configuration ‣**
+      :version:`<13|**Management**;*|**Invoicing**` **‣ Payment Terms** and
+      press :version:`<17|[\`Create\`];*|[\`New\`]`.
+   #. Write the :field:`name <name>`, e.g. *30 Days*: it is the text shown when
+      the terms are chosen on a partner or an invoice.
+   #. Write the :field:`description on the invoice <note>`, e.g. *Payment terms:
+      30 days from the invoice date*: it is printed on the invoice PDF.
+   #. The table **Due Terms** already holds one line *100 % Percent After 0
       Days after invoice date*: click :field:`After <nb_days>` and write 30;
       leave *Days after invoice date*.
    #. Check the [`Preview`]: with an invoice date of 15 January, the amount is

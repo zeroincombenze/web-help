@@ -1,3 +1,32 @@
+18.0.1.0.9 (2026-11-26)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Vendor bill help (form and list): status flow drawing, all the buttons of the form, purpose of the chapters, link to the product help, English and Italian
+* [IMP] Customer invoice form: status flow drawing in the Statusbar section
+* [IMP] Manifest website set to https://www.zeroincombenze.it/il-software-migliora-azienda
+* [IMP] New standard section *How to duplicate a record*, in form, list and kanban pages, checked on Odoo 10-19
+* [IMP] Customer invoice form page rebuilt on the new chapter template: purpose, new *Statusbar* section, *Main fields and buttons* (with *Other fields*) before the steps, *Common mistakes* and *See also* (links to the help of the related objects); tab names written as tabs
+* [IMP] Vendor bill form page rebuilt on the same template: *Statusbar*, *Main fields and buttons* before the steps, *Common mistakes* and *See also* with links to the related help pages
+* [IMP] Vendor bill list page rebuilt on the same template: purpose, *Main fields and buttons* (columns and actions) before the steps, purpose and steps in every chapter and *See also*
+* [IMP] Customer invoice list page rebuilt on the same template (see the vendor bill list page)
+* [IMP] Important notices before starting in the customer invoice and vendor bill form and list pages
+* [IMP] Button descriptions of the invoice pages start with the button image followed by the title
+* [IMP] How to create a debit note moved to the new section *Other actions* of the invoice pages
+* [IMP] Sections of the invoice pages reordered to the standard layout: Other actions, See also and Example before the FAQ, How to set up after it
+* [IMP] Common mistakes of the invoice form pages: date before the last invoice and date in the future
+* [IMP] New chapter Down payment invoice from sale order in the customer invoice form page
+* [IMP] Send the invoice to the SdI in Other actions of the customer invoice form page
+* [IMP] Send the self-invoice (reverse charge) to the SdI in Other actions of the vendor bill form page
+* [IMP] Important notices and How to duplicate removed from the invoice list pages
+* [IMP] Buttons removed from the invoice list pages; the section is now Main fields
+* [IMP] Invoice list pages reordered to the new layout: search and the new section with the actions on the selected invoices or bills before the new record
+* [IMP] Ready and FAQ paragraph moved before the Description title in the invoice pages
+* [IMP] Customer invoice list: actions on the selected invoices now include credit note (Reverse), send and download or print
+* [IMP] Other actions section removed from the invoice list pages; the debit note is now in the actions on the selected invoices or bills
+* [IMP] Customer invoice common mistakes: empty date, missing payment terms, missing fiscal position
+* [IMP] Vendor bill common mistakes: empty date, missing payment terms, missing fiscal position
+* [IMP] Invoice list pages: the entries of the Actions menu on the selected records are shown as actions
+
 18.0.1.0.8 (2026-11-22)
 ~~~~~~~~~~~~~~~~~~~~~~~
 

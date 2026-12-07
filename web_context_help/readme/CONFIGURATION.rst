@@ -29,7 +29,11 @@ later gets no help level by default.
 Videos
 ~~~~~~
 
-The videos inserted in the help pages are read from the directory of the system
-parameter ``web_help_video_path`` (default ``~/Video``, the home of the user
-running Odoo), subdirectories included; change it in *Settings > Technical >
-System Parameters*.
+The page editor lists the videos found in the ``static/`` directory of the
+installed modules (``lib`` and ``node_modules`` excluded); they are served by
+the static route of Odoo and travel with the module.
+
+The videos of the directory of the system parameter ``web_help_video_path``
+(default ``~/Video``, the home of the user running Odoo, subdirectories
+included) are listed after them, so the pages written with the older version
+keep their videos; change it in *Settings > Technical > System Parameters*.

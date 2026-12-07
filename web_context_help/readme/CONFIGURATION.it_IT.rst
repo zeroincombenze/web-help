@@ -33,7 +33,12 @@ Un utente reso amministratore in seguito non ha un livello di aiuto predefinito.
 Video
 ~~~~~
 
-I video inseriti nelle pagine di aiuto sono letti dalla cartella del parametro
-di sistema ``web_help_video_path`` (predefinito ``~/Video``, la home dell'utente
-che esegue Odoo), sottocartelle comprese; si cambia in *Impostazioni > Tecnico >
-Parametri di sistema*.
+L'editor di pagina elenca i video trovati nella cartella ``static/`` dei moduli
+installati (escluse ``lib`` e ``node_modules``); sono serviti dalla route static
+di Odoo e viaggiano con il modulo.
+
+I video della cartella del parametro di sistema ``web_help_video_path``
+(predefinito ``~/Video``, la home dell'utente che esegue Odoo, sottocartelle
+comprese) sono elencati dopo, così le pagine scritte con la versione precedente
+mantengono i loro video; si cambia in *Impostazioni > Tecnico > Parametri di
+sistema*.

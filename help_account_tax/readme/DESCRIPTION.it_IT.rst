@@ -17,9 +17,12 @@ italiana (``l10n_it``) spiegano, passo per passo, come caricare:
 Ogni pagina segue la struttura standard di web_context_help:
 
 * **Indice**: le sezioni della pagina, costruito dalla finestra di aiuto
-* **Descrizione**: cosa sono le imposte e come sono calcolate
+* **Descrizione**: cosa sono le imposte e come sono calcolate, e la codifica
+  consigliata dei codici IVA stampati su ordini e fatture
 * **Come inserire un nuovo record**: guida passo passo per creare
   un'imposta, con un percorso guidato
+* **Come duplicare un record** (maschera, lista e kanban): dove si trova il
+  comando Duplica, cosa la copia conserva e cosa azzera o rinomina
 * **Suggerimenti per la ricerca** (lista): menu, ricerca, filtri e
   raggruppamenti
 * **Come modificare un record**

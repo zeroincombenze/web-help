@@ -589,21 +589,63 @@ class ContextHelpPage(models.Model):
         return os.path.realpath(os.path.expanduser(path.strip()))
 
     @api.model
-    def video_list(self):
-        """{path, videos: [{name, size}]}: the videos of the video directory
-        and its subdirectories, name relative to the directory"""
-        root = self._wch_video_dir()
+    def _wch_static_videos(self):
+        """[{name, url, size, module}]: the videos in the static directory of
+        the installed modules (not in lib or node_modules), as the files served
+        by the static route of Odoo"""
+        mods = self.env["ir.module.module"].search(
+            [("state", "in", ("installed", "to upgrade"))], order="name"
+        )
         videos = []
+        for module in mods.mapped("name"):
+            path = get_module_path(module, display_warning=False)
+            root = os.path.join(path, "static") if path else ""
+            if not os.path.isdir(root):
+                continue
+            for dirpath, dirnames, filenames in os.walk(root):
+                dirnames[:] = sorted(
+                    d
+                    for d in dirnames
+                    if not d.startswith(".") and d not in ("lib", "node_modules")
+                )
+                for fn in sorted(filenames):
+                    if fn.startswith(".") or not fn.lower().endswith(VIDEO_EXTS):
+                        continue
+                    full = os.path.join(dirpath, fn)
+                    rel = os.path.relpath(full, root).replace(os.sep, "/")
+                    videos.append(
+                        {
+                            "name": "%s/static/%s" % (module, rel),
+                            "url": "/%s/static/%s"
+                            % (module, "/".join(quote(x) for x in rel.split("/"))),
+                            "size": os.path.getsize(full),
+                            "module": module,
+                        }
+                    )
+        return videos
+
+    @api.model
+    def video_list(self):
+        """{path, exists, videos: [{name, url, size, module}]}: the videos of
+        the static directory of the installed modules, then those of the video
+        directory (system parameter) and its subdirectories, named relative to
+        the directory (module is empty); path and exists are of that directory"""
+        videos = self._wch_static_videos()
+        root = self._wch_video_dir()
         for dirpath, dirnames, filenames in os.walk(root, followlinks=True):
             dirnames[:] = sorted(d for d in dirnames if not d.startswith("."))
             for fn in sorted(filenames):
                 if fn.startswith(".") or not fn.lower().endswith(VIDEO_EXTS):
                     continue
                 full = os.path.join(dirpath, fn)
+                name = os.path.relpath(full, root).replace(os.sep, "/")
                 videos.append(
                     {
-                        "name": os.path.relpath(full, root).replace(os.sep, "/"),
+                        "name": name,
+                        "url": "/web_context_help/video/%s"
+                        % "/".join(quote(x) for x in name.split("/")),
                         "size": os.path.getsize(full),
+                        "module": "",
                     }
                 )
         return {"path": root, "exists": os.path.isdir(root), "videos": videos}

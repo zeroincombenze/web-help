@@ -33,6 +33,8 @@ or to a fixed day of the month.
 
 .. help-include:: payment_term_new.rst
 
+.. help-include:: payment_term_duplicate.rst
+
 .. help-include:: payment_term_update.rst
 
 .. help-include:: payment_term_cancel.rst

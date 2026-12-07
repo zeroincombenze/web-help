@@ -38,6 +38,8 @@ button [`FAQ`] for the most common solved questions.
 
 .. help-include:: res_partner_new.rst
 
+.. help-include:: res_partner_duplicate.rst
+
 .. help-include:: res_partner_update.rst
 
 .. help-include:: res_partner_cancel.rst

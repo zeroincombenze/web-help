@@ -1,4 +1,4 @@
-.. _wildcard:
+ .. _wildcard:
 
 Searching with the wildcard
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -42,14 +42,74 @@ A more complex example is the search for towns named after saints, e.g.
 Moreover many towns are named Santa Maria, e.g. *Santa Maria a Vico*, *Santa
 Maria della Versa* and *Santa Maria Maggiore*, just to name a few. The trick
 of a good search is to look for the parts that are surely in the name you are
-looking for. In the example the parts are:
+looking for.
 
-#. initial ``S``, for *S.* or *Santa*
-#. ``Maria``, in full, without abbreviations
-#. ``C``, for *Capua* or its abbreviation
-#. ``V``, for *Vetere* or its abbreviation
+Imagine there are the following contacts:
 
-The filter value becomes ``S%Maria%C%V``, which reads: contains, in this
-order, "S", "Maria", "C" and "V". *Santa Maria Maggiore* is not included
-because "C" and "V" are missing; *Santa Maria della Versa* is not included
-because, although it contains "V", "C" is missing.
+.. list-table::
+   :header-rows: 1
+
+   * - #
+     - Name
+     - ZIP
+     - City
+     - State
+   * - 1
+     - Dr. Rossi Mario
+     - 81055
+     - Santa Maria Capua Vetere
+     - Caserta
+   * - 2
+     - Mario De Rossi
+     - 81055
+     - Santa Maria di C.V.
+     - Caserta
+   * - 3
+     - Rosso Forniture
+     - 81055
+     - S.Maria di Capua Vetere
+     - Caserta
+   * - 4
+     - Rossi e Bianchi
+     - 81028
+     - S\. Maria a Vico
+     - Caserta
+   * - 5
+     - Mario Bianchi
+     - 27047
+     - S.Maria della Versa
+     - Pavia
+   * - 6
+     - Rossini
+     - 28857
+     - S\. Maria Maggiore
+     - Verbano Cusio Ossola
+   * - 7
+     - Good Water S.p.A.
+     - 81055
+     - S\. Maria di Capua Vetere
+     - Caserta
+   * - 8
+     - Alpha
+     - 090010
+     - Domus De Maria
+     - Cagliari
+
+The video below searches the *City* field of these contacts with a custom filter
+(**Filters ‣ Add Custom Filter**, field *City*, operator *contains*). The filter is
+not removed between searches: it is modified, by clicking on it in the search bar,
+and confirmed with [`Confirm`].
+
+#. ``maria``: all the eight contacts, because every city contains *Maria*; it is a
+   search too wide to find the right town.
+#. ``S%Maria``: still the eight contacts. Before *Maria* every city has an *S*
+   (*S.*, *Santa* or the *s* of *Domus*), so nothing is excluded yet.
+#. ``S%Maria%C%V``: four contacts, 1, 2, 3 and 7. The value reads: contains, in
+   this order, "S", "Maria", "C" and "V". *S. Maria a Vico* (4) and *S. Maria
+   Maggiore* (6) are not found because "C" and "V" are missing; *S.Maria della
+   Versa* (5) is not found because, although it contains "V", "C" is missing;
+   *Domus De Maria* (8) is not found because nothing follows *Maria*.
+
+.. help-video:: /web_context_help/static/description/search_wildcard_v2.mp4
+   :alt: Example of search with the wildcard in the contacts
+   :width: 100%

@@ -1,7 +1,9 @@
 .. _fields:
 
-Campi principali
-~~~~~~~~~~~~~~~~
+Campi principali e pulsanti
+---------------------------
+
+**Campi principali**
 
 .. help-version:: <13
 
@@ -26,16 +28,17 @@ Campi principali
 
    .. help-version:: >=11
 
-      Il :field:`metodo di arrotondamento di cassa <cash_rounding_id>`
-      (impostazione *Arrotondamento di cassa*) arrotonda il totale, ad es. a
-      0,05.
+      * Il :field:`metodo di arrotondamento di cassa <cash_rounding_id>`
+        (impostazione *Arrotondamento di cassa*) arrotonda il totale, ad es. a
+        0,05.
 
    .. help-version:: 12
 
-      Il :field:`riferimento di pagamento <reference>` è il
-      riferimento che il cliente scrive sul pagamento; il :field:`conto
-      bancario <partner_bank_id>` è il conto su cui il cliente paga;
-      l':field:`Incoterm <incoterm_id>` è il termine di resa internazionale.
+      * Il :field:`riferimento di pagamento <reference>` è il riferimento che il
+        cliente scrive sul pagamento.
+      * Il :field:`conto bancario <partner_bank_id>` è il conto su cui il
+        cliente paga.
+      * L'\ :field:`Incoterm <incoterm_id>` è il termine di resa internazionale.
 
 .. help-version:: >=13
 
@@ -66,22 +69,28 @@ Campi principali
 
    .. help-version:: 13
 
-      Il :field:`riferimento di pagamento <invoice_payment_ref>` è il
-      riferimento che il cliente scrive sul pagamento; il :field:`conto
-      bancario <invoice_partner_bank_id>` è il conto su cui il cliente paga.
+      * Il :field:`riferimento di pagamento <invoice_payment_ref>` è il
+        riferimento che il cliente scrive sul pagamento.
+      * Il :field:`conto bancario <invoice_partner_bank_id>` è il conto su cui
+        il cliente paga.
 
    .. help-version:: >=14
 
-      Il :field:`riferimento di pagamento <payment_reference>` è il
-      riferimento che il cliente scrive sul pagamento; la :field:`banca del
-      destinatario <partner_bank_id>` è il conto su cui il cliente paga.
+      * Il :field:`riferimento di pagamento <payment_reference>` è il
+        riferimento che il cliente scrive sul pagamento.
+      * La :field:`banca del destinatario <partner_bank_id>` è il conto su cui
+        il cliente paga.
 
    .. help-version:: >=16
 
-      L':field:`indirizzo di consegna <partner_shipping_id>` (impostazione
-      *Indirizzi cliente*) è l'indirizzo dove sono consegnati i beni.
+      * L'\ :field:`indirizzo di consegna <partner_shipping_id>` (impostazione
+        *Indirizzi cliente*) è l'indirizzo dove sono consegnati i beni.
 
    .. help-version:: >=17
 
-      La :field:`data di consegna <delivery_date>` è la data in cui i beni sono
-      stati consegnati, stampata sulla fattura quando la legge lo richiede.
+      * La :field:`data di consegna <delivery_date>` è la data in cui i beni
+        sono stati consegnati, stampata sulla fattura quando la legge lo
+        richiede.
+
+* **Altri campi**: fare clic sul pulsante [`Campi`] per l'aiuto di tutti gli
+  altri campi della vista.

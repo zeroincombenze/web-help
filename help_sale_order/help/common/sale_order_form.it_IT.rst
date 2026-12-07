@@ -26,6 +26,8 @@ documento.
 
 .. help-include:: sale_order_new.rst
 
+.. help-include:: sale_order_duplicate.rst
+
 .. help-include:: sale_order_update.rst
 
 .. help-include:: sale_order_cancel.rst

@@ -16,6 +16,8 @@ Every page follows the standard layout of web_context_help:
 * **Description**: what payment terms are and how the lines work
 * **How to insert a new record** (form): step-by-step guide to load the
   *30 days* terms
+* **How to duplicate a record** (form, list and kanban): where the Duplicate
+  command is, what the copy keeps and what it clears or renames
 * **Suggestions for search** (list): menu, search, filters and groupings
 * **How to update a record** (form): changing payment terms
 * **How to archive or delete record** (form and list): archiving, restoring

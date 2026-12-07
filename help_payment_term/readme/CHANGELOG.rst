@@ -1,3 +1,10 @@
+18.0.1.0.6 (2026-11-26)
+~~~~~~~~~~~~~~~~~~~~~~~
+
+* [IMP] Manifest website set to https://www.zeroincombenze.it/il-software-migliora-azienda
+* [FIX] *How to insert a new record*: numbered steps no longer restart at 4 inside the version blocks
+* [IMP] New standard section *How to duplicate a record*, in form, list and kanban pages, checked on Odoo 10-19
+
 18.0.1.0.5 (2026-11-22)
 ~~~~~~~~~~~~~~~~~~~~~~~
 

@@ -3,6 +3,8 @@
 Suggestions for search
 ----------------------
 
+**Purpose**: find the bills you need with the search bar, the filters and the groups.
+
 * :version:`<12|**Invoicing ‣ Purchases ‣ Vendor Bills**;*|**Invoicing ‣
   Vendors ‣ Bills**` lists the vendor bills.
   :version:`>=11|The vendor credit notes have their own menu next to it.`

@@ -186,7 +186,7 @@ Il pacchetto *Italia* carica queste imposte senza IVA:
    posizione *Importazione/Esportazione*.
 #. Quando la natura non è nell'elenco sopra (N3.1, da N3.3 a N3.6, N4, N5...)
    creare l'imposta duplicando la più vicina, ad es. *0%*, come in *Come
-   inserire un nuovo record per duplicazione*.
+   duplicare un record*.
 #. Scrivere il :field:`nome imposta <name>`, ad es. *0% N4*, lasciare
    :field:`Importo <amount>` 0, poi scegliere :field:`Esenzione
    <l10n_it_exempt_reason>`, ad es. *[N4] Esenti*, e scrivere il

@@ -30,84 +30,58 @@
 Customer invoice
 ================
 
+Click on button [`Ready`] for help about how to use this help; click on
+button [`FAQ`] for the most common solved questions.
+
 .. _description:
 
 Description
 -----------
-
-Click on button [`Ready`] for help about how to use this help; click on
-button [`FAQ`] for the most common solved questions.
 
 .. help-version:: <13
 
    An invoice asks the :field:`customer <partner_id>` to pay for goods or
    services. Its corrections are the :version:`10|**refunds**;*|**credit
    notes**`. Products, quantities, prices and taxes are listed in the
-   **Invoice Lines** tab.
-
-   The :field:`status <state>` bar at the top shows where the invoice stands:
-
-   * *Draft*: the invoice can be freely changed; it has no number and no
-     effect on the accounts.
-   * *Open*: validated. Odoo assigned the :field:`number <number>` and wrote
-     the journal entry; the invoice waits for its payment.
-   * *Paid*: the payments cover the whole amount.
-   * *Cancelled*: the invoice no longer counts.
-
-   .. help-version:: 10
-
-      With the *Allow pro-forma invoices* setting a draft can become
-      *Pro-forma*: a draft sent to the customer before validation.
-
-   .. help-version:: 12
-
-      Between *Open* and *Paid* the invoice is *In Payment*: paid, waiting for
-      the payment to be matched with the bank statement.
+   [``Invoice Lines``] tab.
 
 .. help-version:: >=13
 
    An invoice asks the :field:`customer <partner_id>` to pay for goods or
    services. Its corrections are the **credit notes**. Products, quantities,
-   prices and taxes are listed in the **Invoice Lines** tab, the resulting
-   debits and credits in the **Journal Items** tab.
+   prices and taxes are listed in the [``Invoice Lines``] tab, the resulting
+   debits and credits in the [``Journal Items``] tab.
 
    An invoice is a journal entry with an invoice type: the same form also shows
    the vendor bills and the plain journal entries, which have their own help.
 
-   The :field:`status <state>` bar at the top shows the accounting status:
+.. help-include:: account_invoice_out_statusbar.rst
 
-   * *Draft*: the invoice can be freely changed and has no effect on the
-     accounts.
-   * *Posted*: confirmed. Odoo assigned the :field:`number <name>` and the
-     invoice counts in the accounts.
-   * *Cancelled*: the invoice no longer counts.
-
-   .. help-version:: 13
-
-      A ribbon shows the :field:`payment status <invoice_payment_state>`:
-      *Not Paid*, *In Payment* or *Paid*.
-
-   .. help-version:: >=14
-
-      A ribbon shows the :field:`payment status <payment_state>`: *Not Paid*,
-      *Partially Paid*, *In Payment* (paid, waiting for the bank statement),
-      *Paid* or *Reversed* (cancelled by a credit note).
+.. help-include:: account_invoice_out_notices.rst
 
 .. help-include:: account_invoice_out_fields.rst
+
+.. help-include:: account_invoice_out_form_actions.rst
 
 .. help-include:: account_invoice_out_new.rst
 
 .. help-include:: account_invoice_out_sale.rst
 
+.. help-include:: account_invoice_out_down_payment.rst
+
+.. help-include:: account_invoice_out_duplicate.rst
+
 .. help-include:: account_invoice_out_update.rst
 
 .. help-include:: account_invoice_out_cancel.rst
 
-.. help-include:: account_invoice_out_form_actions.rst
-
-.. help-include:: account_invoice_out_configure.rst
+.. help-include:: account_invoice_out_mistakes.rst
 
 .. help-include:: account_invoice_out_report.rst
+
+.. help-include:: account_invoice_out_form_other_actions.rst
+
+.. help-include:: account_invoice_out_see_also.rst
 
 .. help-include:: account_invoice_out_example.rst
 
@@ -219,6 +193,8 @@ Click on button [`Topic`] to return to the specific help page.
 
 .. help-question::
    :auto:
+
+.. help-include:: account_invoice_out_configure.rst
 
 .. _footer:
 

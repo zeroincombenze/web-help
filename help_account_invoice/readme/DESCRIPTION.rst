@@ -18,6 +18,8 @@ Every page follows the standard layout of web_context_help:
 * **Description**: what invoices are, their statuses and the main fields
 * **How to insert a new record** (form): step-by-step guide to create, validate
   and send an invoice or a vendor bill
+* **How to duplicate a record** (form, list and kanban): where the Duplicate
+  command is, what the copy keeps and what it clears or renames
 * **Invoicing from sale order** (customer invoice form, only when the Sales app is installed):
   invoicing policy, invoice status, regular invoices and down payments,
   several orders at once

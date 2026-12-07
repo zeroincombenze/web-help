@@ -6,11 +6,11 @@
 #
 {
     "name": "Help for company",
-    "version": "18.0.1.0.3",
+    "version": "18.0.1.0.4",
     "category": "Tutorial",
     "summary": "Context help pages for companies, with Italian e-invoicing setup",
     "author": "Zeroincombenze srls",
-    "website": "https://github.com/zeroincombenze/web_help",
+    "website": "https://www.zeroincombenze.it/il-software-migliora-azienda",
     "development_status": "Alpha",
     "license": "LGPL-3",
     "depends": ["base", "web_context_help"],

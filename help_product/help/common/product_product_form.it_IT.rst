@@ -64,6 +64,8 @@ clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
 
    .. help-include:: product_variant_new.rst
 
+.. help-include:: product_variant_duplicate.rst
+
 .. help-include:: product_variant_update.rst
 
 .. help-include:: product_variant_cancel.rst

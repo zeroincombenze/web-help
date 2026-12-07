@@ -3,6 +3,8 @@
 Report and export file
 ----------------------
 
+**Purpose**: analyse the amounts of the bills and get them in a file.
+
 .. help-version:: <13
 
    * Bill analysis: :version:`10|**Invoicing ‣ Reports ‣ Business

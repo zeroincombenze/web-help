@@ -8,8 +8,7 @@ Esempi
 .. help-version:: <13
 
    Se il fornitore non è ancora stato pagato e il registro consente
-   l'annullamento delle registrazioni, annullare la fattura (vedere *Come
-   annullare o eliminare un record*), premere [`Imposta a bozza`], correggere
+   l'annullamento delle registrazioni, annullare la fattura (vedere *Come annullare o eliminare una fattura fornitore*), premere [`Imposta a bozza`], correggere
    il prezzo e premere :version:`10|[\`Validare\`];*|[\`Valida\`]`: la fattura
    mantiene il suo numero. Altrimenti premere :version:`10|[\`Richiesta nota di
    credito\`];11|[\`Richiesta di nota di credito\`];*|[\`Richiedi nota di

@@ -1,98 +1,75 @@
-.. _actions:
+.. _selection_actions:
 
-Altre azioni
-------------
+Azioni sulle fatture fornitore selezionate
+------------------------------------------
 
-Selezionare le fatture con le caselle di spunta della lista per agire su
-tutte insieme; ogni azione è disponibile anche sulla singola fattura, dalla
-sua scheda.
+**Scopo**: agire su più fatture fornitore insieme. Selezionarle con le caselle di spunta
+della lista; ogni azione è disponibile anche sulla singola fattura, dalla sua scheda.
 
-Confermare le fatture
-~~~~~~~~~~~~~~~~~~~~~
+:version:`10|[:Conferma la fattura in bozza:];11|[:Conferma delle fatture in bozza:];<13|[:Conferma fatture in bozza:];*|[:Conferma registrazioni:]` **Confermare le fatture**
 
 .. help-version:: <13
 
-   Selezionare le fatture in bozza, poi
-   :version:`10|**Azione ‣ Conferma la fattura in bozza**;11|**Azione ‣
-   Conferma delle fatture in bozza**;*|**Azione ‣ Conferma fatture in
-   bozza**` e premere :version:`10|[\`Conferma le fatture\`];*|[\`Conferma
-   fatture\`]`: ogni fattura riceve il suo numero e la sua registrazione
-   contabile, e non può più essere modificata. Si possono confermare solo le
-   fatture in bozza; nella scheda il pulsante è [`Valida`].
+   Selezionare le fatture in bozza, poi :version:`10|**Azione ‣ Conferma la
+   fattura in bozza**;11|**Azione ‣ Conferma delle fatture in
+   bozza**;*|**Azione ‣ Conferma fatture in bozza**`: ognuna riceve il suo
+   numero e la sua registrazione contabile.
 
 .. help-version:: >=13
 
    Selezionare le fatture in bozza, poi :version:`<=16|**Azione ‣ Conferma
-   registrazioni**;*|**Azioni ‣ Conferma registrazioni**` e premere
-   :version:`<18|[\`Conferma registrazioni contabili\`];*|[\`Conferma\`]`: ogni
-   fattura riceve il suo numero e la sua registrazione contabile, e non può
-   più essere modificata; per correggerla, rimetterla in bozza. Nella scheda
-   il pulsante è [`Conferma`].
+   registrazioni**;*|**Azioni ‣ Conferma registrazioni**`: ognuna riceve il
+   suo numero e la sua registrazione contabile.
 
-Pagare i fornitori
-~~~~~~~~~~~~~~~~~~
+:version:`10|[:Registra pagamenti:];11|[:Registrazione pagamento:];<14|[:Registra pagamento:];*|[\`Registra pagamento\`]` **Pagare i fornitori**
 
 .. help-version:: <13
 
-   Selezionare le fatture aperte dello stesso tipo, poi
-   :version:`10|**Azione ‣ Registra pagamenti**;11|**Azione ‣ Registrazione
-   pagamento**;*|**Azione ‣ Registra pagamento**`: scegliere il registro del
-   pagamento (banca o cassa), la data del pagamento e premere [`Valida`]. Le
-   fatture passano allo stato *Pagata*. Nella scheda il pulsante è
-   :version:`10|[\`Registra pagamenti\`];11|[\`Registrazione
-   pagamento\`];*|[\`Registra pagamento\`]`, e permette anche di pagare un
-   importo parziale.
+   Selezionare le fatture aperte, poi :version:`10|**Azione ‣ Registra
+   pagamenti**;11|**Azione ‣ Registrazione pagamento**;*|**Azione ‣ Registra
+   pagamento**`: scegliere registro e data, poi [`Valida`]; passano a
+   *Pagata*.
 
 .. help-version:: 13
 
    Selezionare le fatture confermate, poi **Azione ‣ Registra pagamento**:
-   scegliere il registro del pagamento (banca o cassa), la data del pagamento
-   e premere [`Crea pagamento`]. Le fatture passano allo stato *Pagata*.
-   Nella scheda il pulsante è [`Registra pagamento`], e permette anche di
-   pagare un importo parziale.
+   scegliere registro e data, poi [`Crea pagamento`].
 
 .. help-version:: >=14
 
-   Selezionare le fatture confermate: sopra la lista compare il pulsante
-   [`Registra pagamento`]\ :version:`<17| (solo per gli utenti con il
-   permesso *Mostrare funzionalità contabili complete*)`. Scegliere il
-   registro del pagamento (banca o cassa), la data e l'importo, poi premere
-   [`Crea pagamento`]\ :version:`>=17| ([\`Crea pagamenti\`] quando sono più
-   di uno)`. Con più fatture dello stesso fornitore, *Raggruppa pagamenti*
-   crea un solo pagamento per tutte. Le fatture passano allo stato *Pagata*, o
-   *In pagamento* finché il pagamento non è riconciliato con l'estratto conto.
-   Nella scheda il pulsante è [`Registra pagamento`].
+   Selezionare le fatture confermate: il pulsante compare sopra la lista.
+   Scegliere registro, data e importo, poi [`Crea pagamento`]; passano a
+   *Pagata*.
 
-Come creare una nota di debito
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-.. help-version:: <13
-
-   Una nota di debito registra un importo aggiuntivo che il fornitore chiede
-   su una fattura già ricevuta (ad es. un aumento di prezzo o un addebito
-   dimenticato). Questa versione non ha una funzione apposita: creare una
-   nuova fattura fornitore per l'importo aggiuntivo, e scrivere il numero
-   della fattura originale nel suo riferimento.
 
 .. help-version:: >=13
 
-   Una nota di debito registra un importo aggiuntivo che il fornitore chiede
-   su una fattura già ricevuta (ad es. un aumento di prezzo o un addebito
-   dimenticato).
+   [:Crea nota di debito:] **Come creare una nota di debito**
+
+.. help-version:: <13
+
+   **Come creare una nota di debito**
+
+.. help-version:: <13
+
+   Nessuna funzione specifica: creare una nuova fattura per l'importo extra,
+   citando il numero dell'originale.
+
+.. help-version:: >=13
 
    .. help-if:: module != account_debit_note
 
-      La funzione richiede il modulo *Note di debito*: l'amministratore lo
-      installa dal menu **Applicazioni**.
+      Richiede il modulo *Note di debito*, installato dal menu
+      **Applicazioni**.
 
    .. help-if:: module = account_debit_note
 
-      Selezionare le fatture confermate, poi :version:`<=16|**Azione ‣ Crea
-      nota di debito**;*|**Azioni ‣ Crea nota di debito**` (nella scheda,
-      :version:`<17|il pulsante [\`Aggiungi nota di debito\`];*|**Nota di
-      debito** nel menu sotto l'icona dell'ingranaggio`). Compilare la
-      *Causale*, la *Data nota di debito*, il *Registro* e, per partire da
-      una copia delle righe della fattura, *Copia righe*; poi premere [`Crea
-      nota di debito`]. Viene creata una fattura fornitore in bozza, collegata
-      a quella originale: correggerne righe e importi, poi confermarla. La
-      fattura originale mostra il pulsante *Note di debito*.
+      Selezionare le fatture confermate, poi :version:`<=16|**Azione ‣
+      Crea nota di debito**;*|**Azioni ‣ Crea nota di debito**`: si crea
+      una nota di debito in bozza, da correggere e confermare.
+
+   .. help-version:: >=18
+
+      .. help-if:: module = l10n_it_edi_ndd_account_dn
+
+         La fattura elettronica è inviata con il tipo documento *TD05*.

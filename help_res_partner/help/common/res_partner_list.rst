@@ -37,6 +37,19 @@ How to insert a new record
 Press :version:`<16|[\`Create\`];*|[\`New\`]` at the top left: an empty form
 opens, see its help for the fields to fill in.
 
+.. _duplicate:
+
+How to duplicate a record
+-------------------------
+
+Click on a line to open its form, then follow the help of the form to
+duplicate it.
+
+.. help-version:: >=17
+
+   To copy several records at once, select their lines and use **Actions ‣
+   Duplicate**.
+
 .. help-include:: res_partner_list_search.rst
 
 .. _update_record:

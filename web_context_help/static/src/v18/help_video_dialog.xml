@@ -3,12 +3,9 @@
     <t t-name="web_context_help.HelpVideoDialog">
         <Dialog title.translate="Insert a help video" size="'md'">
             <p class="text-muted small mb-2">
-                <i class="fa fa-folder-open-o me-1"/><t t-esc="state.path"/>
+                <i class="fa fa-folder-open-o me-1"/>static/ of the installed modules<t t-if="state.exists">, <t t-esc="state.path"/></t>
             </p>
-            <div t-if="!state.exists" class="alert alert-warning">
-                The video directory does not exist: set the system parameter web_help_video_path.
-            </div>
-            <t t-else="">
+            <t>
                 <input type="search" class="form-control mb-2" t-model="state.filter"
                        placeholder="Search a video"/>
                 <div t-if="!videos.length" class="text-muted">No video found.</div>

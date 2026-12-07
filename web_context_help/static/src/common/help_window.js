@@ -251,7 +251,7 @@
         var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
             acceptNode: function (node) {
                 // the steps of a tour are hidden: not found by the find box
-                return node.parentNode.closest("script, style, .wch-tour-steps")
+                return node.parentNode.closest("script, style, svg, .wch-tour-steps")
                     ? NodeFilter.FILTER_REJECT
                     : NodeFilter.FILTER_ACCEPT;
             },

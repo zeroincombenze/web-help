@@ -6,11 +6,11 @@
 #
 {
     "name": "Help for sale order",
-    "version": "18.0.1.0.7",
+    "version": "18.0.1.0.8",
     "category": "Tutorial",
     "summary": "Context help pages for sale orders",
     "author": "Zeroincombenze srls",
-    "website": "https://github.com/zeroincombenze/zerobug-test",
+    "website": "https://www.zeroincombenze.it/il-software-migliora-azienda",
     "development_status": "Alpha",
     "license": "LGPL-3",
     "depends": ["sale", "web_context_help"],

@@ -4,6 +4,8 @@ Every page follows the help rule of web_context_help:
 
 * **Description**: what companies, individuals and addresses are, with the main fields
 * **New record** (form): step-by-step guide to create a company with its contacts and addresses
+* **Duplicate record** (form, list and kanban): where the Duplicate command is,
+  what the copy keeps and what it clears or renames
 * **Update record** (form): changing and merging contacts
 * **How to archive or delete record** (form, list and kanban): archiving,
   restoring and deleting contacts
