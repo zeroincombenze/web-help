@@ -7,9 +7,13 @@ Altre azioni
 
    [`Aggiungi nota di debito`] **Come creare una nota di debito**
 
-.. help-version:: 10-12,17-18
+.. help-version:: 10-12
 
    **Come creare una nota di debito**
+
+.. help-version:: >=17
+
+   [:Nota di debito:] **Come creare una nota di debito**
 
 .. help-version:: <13
 

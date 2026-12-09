@@ -2,8 +2,8 @@
 
    .. _down_payment:
 
-   Down payment invoice from sale order
-   ------------------------------------
+   Create down payment invoice from sale order
+   -------------------------------------------
 
    **Purpose**: ask the customer for an advance on a confirmed sale order, as a
    percentage or a fixed amount of the order total; the advance is deducted from

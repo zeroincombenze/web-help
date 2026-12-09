@@ -8,13 +8,13 @@
 Taxes
 =====
 
+Click on button [`Ready`] for help about how to use this help; click on
+button [`FAQ`] for the most common solved questions.
+
 .. _description:
 
 Description
 -----------
-
-Click on button [`Ready`] for help about how to use this help; click on
-button [`FAQ`] for the most common solved questions.
 
 The list of the taxes: the codes that Odoo applies to the invoice lines to
 compute the VAT (or any other tax) and to fill the tax report. Each row shows
@@ -95,4 +95,4 @@ Click on button [`Topic`] to return to the specific help page.
 Footer
 ------
 
-Page created on 2026-11-22 16:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Last update on 2026-12-09 06:57 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

@@ -33,7 +33,8 @@ e-invoice, and get it confirmed ready for payment.
       not stop a bill with a total below zero, but do not validate it: create a
       refund instead.;*|Odoo refuses to validate a bill with a total below
       zero: create a credit note instead.`
-   #. To pay it, see *Main fields and buttons*.
+   #. To pay it, see *Main fields and buttons* in the help of the bill
+      form.
 
 .. help-version:: >=13
 
@@ -82,4 +83,5 @@ e-invoice, and get it confirmed ready for payment.
       :field:`number <name>` from the sequence of the journal and the status
       becomes *Posted*. Odoo refuses to confirm a bill with a total below zero:
       create a credit note instead.
-   #. To pay it, see *Main fields and buttons*.
+   #. To pay it, see *Main fields and buttons* in the help of the bill
+      form.

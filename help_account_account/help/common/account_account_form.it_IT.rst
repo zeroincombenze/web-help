@@ -8,13 +8,13 @@
 Conto
 =====
 
+Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
+clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
+
 .. _description:
 
 Descrizione
 -----------
-
-Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
-clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
 
 Un conto è un conto di contabilità generale del piano dei conti: ogni riga di
 una fattura, di un pagamento o di una scrittura contabile è registrata su un
@@ -96,4 +96,4 @@ Fare clic sul pulsante [`Argomento`] per tornare alla pagina di aiuto specifica.
 Piè di pagina
 -------------
 
-Pagina creata il 2026-11-22 12:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Ultimo aggiornamento il 2026-12-09 06:57 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

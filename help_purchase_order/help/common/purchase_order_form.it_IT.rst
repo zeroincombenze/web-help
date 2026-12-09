@@ -7,13 +7,13 @@
 Ordine di acquisto
 ==================
 
+Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
+clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
+
 .. _description:
 
 Descrizione
 -----------
-
-Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
-clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
 
 .. help-version:: <16
 
@@ -35,17 +35,17 @@ clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
 
 .. help-include:: purchase_order_fields.rst
 
-.. help-include:: purchase_order_new.rst
+.. help-include:: topic_new_purchase_order.rst
 
-.. help-include:: purchase_order_duplicate.rst
+.. help-include:: topic_duplicate_purchase_order.rst
 
-.. help-include:: purchase_order_update.rst
+.. help-include:: topic_update_purchase_order.rst
 
-.. help-include:: purchase_order_cancel.rst
-
-.. help-include:: purchase_order_configure.rst
+.. help-include:: topic_cancel_purchase_order.rst
 
 .. help-include:: purchase_order_report.rst
+
+.. help-include:: purchase_order_see_also.rst
 
 .. help-include:: purchase_order_example.rst
 
@@ -124,9 +124,11 @@ Fare clic sul pulsante [`Argomento`] per tornare alla pagina di aiuto specifica.
 .. help-question::
    :auto:
 
+.. help-include:: purchase_order_configure.rst
+
 .. _footer:
 
 Piè di pagina
 -------------
 
-Pagina creata il 2026-10-30 12:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Ultimo aggiornamento il 2026-12-09 07:03 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

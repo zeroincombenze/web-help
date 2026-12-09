@@ -411,6 +411,66 @@ editor dell'aiuto di livello **Utente** modifica una copia delle pagine con
 priorità 64 o più, ad es. questa pagina: [`Modifica`] crea la copia, con la
 priorità predefinita, e la apre.
 
+Senza scrivere RST, un editor dell'aiuto sceglie quale pagina mostrare da
+*Aiuto ‣ Editor dell'aiuto ‣ Regole di aiuto* o dalla scheda
+**Regole** di una pagina: campo del modello della pagina (selezione, booleano o
+many2one), *è* o *non è*, e i valori (selezione), la casella (booleano) o il
+record (many2one). Una pagina con regole è mostrata quando una di esse è
+soddisfatta, e anche il ``:when:`` della sua sorgente.
+
+Le regole valgono solo per le pagine **Clear cut**: una pagina clear cut è
+mostrata solo quando una delle sue regole è soddisfatta. Ogni pagina ha una
+**Priorità**, 1 è la più alta. Le pagine clear cut sono controllate per prime,
+in ordine di priorità: è mostrata la prima con una regola soddisfatta. Se
+nessuna regola è soddisfatta, è mostrata la pagina generale (non clear cut, le
+sue regole sono ignorate) con la priorità più alta. Le pagine
+dell'amministratore hanno 32 come predefinito, quelle costruite dai moduli 96:
+sono l'ultima alternativa, sempre disponibile. La priorità di una pagina di
+modulo è data dall'opzione ``:priority:`` del suo ``help-page``, 96 se manca.
+
+Una pagina clear cut, o di priorità 64 o inferiore, mostra nella finestra di
+aiuto il pulsante [`Aiuto generale`]: apre la pagina generale di priorità 64 o
+superiore con la priorità più alta, per lo stesso record, di solito la pagina
+del modulo.
+
+Criteri di visibilità
+~~~~~~~~~~~~~~~~~~~~~
+
+La priorità dice di che tipo è una pagina: da 64 in su
+è una pagina di aiuto **generale**, sotto 64 è una pagina di aiuto
+**personalizzata**. L'utente può sempre leggere entrambe: la pagina
+personalizzata, quando esiste, è quella mostrata, e il suo pulsante
+[`Aiuto generale`] apre la pagina generale. Questi sono i valori da usare:
+
+* **96**: pagina di aiuto generale di un modulo. È il default di
+  ``:priority:``.
+* **48**: pagina di aiuto personalizzata di un modulo. È mostrata al posto della
+  pagina generale, che resta a un clic di distanza.
+* **da 65 a 95**: pagina di un modulo che sostituisce la pagina generale di un
+  altro modulo: la pagina sostituita non è più raggiungibile con i pulsanti
+  dell'aiuto. Questa configurazione è **deprecata**.
+* **32**: pagina modificata a mano dall'utente finale, è il default. Ha la
+  precedenza sulle pagine dei moduli, sia quelle a 48 sia quelle a 96.
+* **da 13 a 31**: pagina di un modulo che le modifiche dell'utente non devono
+  scavalcare: è mostrata anche quando l'utente ha una pagina di priorità 32.
+
+La precedenza vale tra pagine dello stesso genere: una pagina clear cut con una
+regola soddisfatta è mostrata prima di qualsiasi pagina non clear cut,
+qualunque siano le priorità.
+
+Esempio: ordini di vendita con un aiuto diverso per ogni *sale_order_type* OCA.
+Creare una pagina per tipo (*Pagine di aiuto ‣ Nuovo*: chiave, titolo, modello
+``sale.order``, tipo vista ``form``, contenuto), spuntare *Clear cut* e
+aggiungere la regola *Tipo è <il tipo>*. Gli ordini degli altri tipi mantengono l'aiuto standard dell'ordine
+di vendita. Una pagina creata così, o con **Duplica** della pagina standard
+(chiave seguita da " (copy)"), non ha sorgente: è conservata dalla
+ricostruzione delle pagine.
+
+.. _write_rst:
+
+Come scrivere il sorgente RST
+-----------------------------
+
 Scrivere l'aiuto di un modulo: mettere i file RST in ``help/common/`` o nella
 cartella di un gruppo di versioni Odoo (``help/v10``, ``help/v11_14``,
 ``help/v15``, ``help/v16_20``); il file del gruppo prevale su quello comune con
@@ -436,7 +496,9 @@ l'elenco (una vista kanban segue le regole dell'elenco):
 * ``search`` *Suggerimenti per la ricerca*: solo elenco / kanban, come trovare,
   filtrare e raggruppare
 * ``selection_actions`` *Azioni sui record selezionati*: solo elenco / kanban,
-  i pulsanti e le azioni disponibili quando uno o più record sono selezionati
+  i pulsanti e le azioni disponibili quando uno o più record sono selezionati;
+  per un kanban le cui schede hanno un menù (i tre puntini), le voci di quel
+  menù
 * ``new_record`` *Come inserire un nuovo record*: nella maschera, passi per
   inserire un record; in elenco / kanban, un breve testo sul pulsante
   [`Nuovo`] ([`Crea`] fino a Odoo 15)
@@ -449,7 +511,8 @@ l'elenco (una vista kanban segue le regole dell'elenco):
   riga (elenco) o su una scheda (kanban) per aprire la sua maschera
 * ``cancel`` *Come annullare o eliminare un record* quando il modello ha il
   campo ``state``, altrimenti *Come archiviare o eliminare un record*:
-  maschera ed elenco, passi per annullare (o archiviare) un record,
+  solo maschera ed elenco, non nelle pagine kanban; passi per annullare (o
+  archiviare) un record,
   ripristinarlo ed eliminarlo, con le condizioni che impediscono ogni passo
 * ``mistakes`` *Errori comuni*: facoltativa, gli errori più frequenti, il loro
   messaggio e come risolverli
@@ -466,10 +529,12 @@ l'elenco (una vista kanban segue le regole dell'elenco):
   sempre "Fare clic sul pulsante ``[`Argomento`]`` per tornare alla pagina di
   aiuto specifica."
 * ``configure`` *Come configurare*: impostazioni e configurazione
-* ``footer`` *Piè di pagina*: data e ora di creazione della pagina e nota di
+* ``footer`` *Piè di pagina*: data e ora dell'ultimo aggiornamento della pagina e nota di
   copyright, non nell'indice
 
-Una sezione che non si applica contiene una riga che lo dice.
+Una sezione che non si applica contiene una riga che lo dice; ``new_record`` e
+``update_record`` si omettono quando la vista non permette di creare o di
+modificare.
 
 ::
 
@@ -507,39 +572,6 @@ contabili, che usano la stessa maschera delle fatture. Il valore di un many2one
 ``type_id = sale_order_type.normal_sale_type``; ``False`` significa vuoto. Tra
 le pagine della stessa priorità che possono essere mostrate vince quella che
 soddisfa più condizioni: una pagina con ``:when:`` prevale sulla pagina senza.
-
-Regole
-~~~~~~
-
-Senza scrivere RST, un editor dell'aiuto sceglie quale pagina mostrare da
-*Aiuto ‣ Editor dell'aiuto ‣ Regole di aiuto* o dalla scheda
-**Regole** di una pagina: campo del modello della pagina (selezione, booleano o
-many2one), *è* o *non è*, e i valori (selezione), la casella (booleano) o il
-record (many2one). Una pagina con regole è mostrata quando una di esse è
-soddisfatta, e anche il ``:when:`` della sua sorgente.
-
-Le regole valgono solo per le pagine **Clear cut**: una pagina clear cut è
-mostrata solo quando una delle sue regole è soddisfatta. Ogni pagina ha una
-**Priorità**, 1 è la più alta. Le pagine clear cut sono controllate per prime,
-in ordine di priorità: è mostrata la prima con una regola soddisfatta. Se
-nessuna regola è soddisfatta, è mostrata la pagina generale (non clear cut, le
-sue regole sono ignorate) con la priorità più alta. Le pagine
-dell'amministratore hanno 32 come predefinito, quelle costruite dai moduli 96:
-sono l'ultima alternativa, sempre disponibile. La priorità di una pagina di
-modulo è data dall'opzione ``:priority:`` del suo ``help-page``, 96 se manca.
-
-Una pagina clear cut, o di priorità 64 o inferiore, mostra nella finestra di
-aiuto il pulsante [`Aiuto generale`]: apre la pagina generale di priorità 64 o
-superiore con la priorità più alta, per lo stesso record, di solito la pagina
-del modulo.
-
-Esempio: ordini di vendita con un aiuto diverso per ogni *sale_order_type* OCA.
-Creare una pagina per tipo (*Pagine di aiuto ‣ Nuovo*: chiave, titolo, modello
-``sale.order``, tipo vista ``form``, contenuto), spuntare *Clear cut* e
-aggiungere la regola *Tipo è <il tipo>*. Gli ordini degli altri tipi mantengono l'aiuto standard dell'ordine
-di vendita. Una pagina creata così, o con **Duplica** della pagina standard
-(chiave seguita da " (copy)"), non ha sorgente: è conservata dalla
-ricostruzione delle pagine.
 
 ``:position:`` vale ``before``, ``after``, ``replace`` o ``remove``.
 ``:auto:`` costruisce le domande dall'aiuto dei campi del modello della pagina.
@@ -825,4 +857,4 @@ Fare clic sul pulsante [`Argomento`] per tornare alla pagina di aiuto specifica.
 Piè di pagina
 -------------
 
-Pagina creata il 2026-10-14 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Ultimo aggiornamento il 2026-12-09 06:44 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

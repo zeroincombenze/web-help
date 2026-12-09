@@ -47,31 +47,19 @@ the menu: what the customers have to pay you. Click a row to open the invoice.
 
 .. help-include:: account_invoice_out_list_actions.rst
 
-.. _new_record:
+.. help-include:: topic_new_invoice.rst
 
-How to insert a new invoice
----------------------------
+.. help-include:: topic_invoice_from_sale.rst
 
-**Purpose**: start a new customer invoice from the list.
+.. help-include:: topic_down_payment_invoice.rst
 
-**Steps**
+.. help-include:: topic_invoice_from_ddt.rst
 
-#. Press :version:`<16|[\`Create\`];*|[\`New\`]` at the top left: an empty form
-   opens, see its help for the fields to fill in.
+.. help-include:: topic_duplicate_invoice.rst
 
-.. _update_record:
+.. help-include:: topic_update_invoice.rst
 
-How to update an invoice
-------------------------
-
-**Purpose**: change a customer invoice that is already in the list.
-
-**Steps**
-
-#. Click on a line of the list to open its form, then follow the help of the
-   form to change it.
-
-.. help-include:: account_invoice_out_cancel.rst
+.. help-include:: topic_cancel_invoice.rst
 
 .. help-include:: account_invoice_out_report.rst
 
@@ -131,4 +119,4 @@ Click on button [`Topic`] to return to the specific help page.
 Footer
 ------
 
-Page created on 2026-11-20 10:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Last update on 2026-12-09 06:57 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

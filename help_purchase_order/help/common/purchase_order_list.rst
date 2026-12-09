@@ -7,65 +7,35 @@
 Purchase orders
 ===============
 
+Click on button [`Ready`] for help about how to use this help; click on
+button [`FAQ`] for the most common solved questions.
+
 .. _description:
 
 Description
 -----------
 
-Click on button [`Ready`] for help about how to use this help; click on
-button [`FAQ`] for the most common solved questions.
+The list of the requests for quotation and of the purchase orders, depending on
+the menu: what you asked the vendors for and what you ordered. Click a row to
+open the order.
 
-.. help-version:: <16
-
-   The list of requests for quotation and purchase orders. Each row shows the
-   :field:`reference <name>`, the :field:`order date <date_order>`, the
-   :field:`vendor <partner_id>`, the :field:`source document <origin>`, the
-   :field:`total <amount_total>` and the :field:`status <state>` of the document.
-   Click a row to open the order.
-
-.. help-version:: >=16
-
-   The list of requests for quotation and purchase orders. Each row shows the
-   :field:`reference <name>`, the :field:`vendor <partner_id>`, the
-   :field:`buyer <user_id>`, the :field:`total <amount_total>` and the
-   progress of the document. Click a row to open the order.
-
-.. _new_record:
-
-How to insert a new record
---------------------------
-
-Press :version:`<16|[\`Create\`];*|[\`New\`]` at the top left: an empty form
-opens, see its help for the fields to fill in.
-
-.. _duplicate:
-
-How to duplicate a record
--------------------------
-
-Click on a line to open its form, then follow the help of the form to
-duplicate it.
-
-.. help-version:: >=17
-
-   To copy several records at once, select their lines and use **Actions ‣
-   Duplicate**.
+.. help-include:: purchase_order_list_fields.rst
 
 .. help-include:: purchase_order_list_search.rst
 
-.. _update_record:
+.. help-include:: purchase_order_list_actions.rst
 
-How to update a record
-----------------------
+.. help-include:: topic_new_purchase_order.rst
 
-Click on a line of the list to open its form, then follow the help of the
-form to change it.
+.. help-include:: topic_duplicate_purchase_order.rst
 
-.. help-include:: purchase_order_cancel.rst
+.. help-include:: topic_update_purchase_order.rst
 
-.. help-include:: purchase_order_configure.rst
+.. help-include:: topic_cancel_purchase_order.rst
 
 .. help-include:: purchase_order_report.rst
+
+.. help-include:: purchase_order_list_see_also.rst
 
 .. help-include:: purchase_order_list_example.rst
 
@@ -106,9 +76,11 @@ Click on button [`Topic`] to return to the specific help page.
       The *RFQs* and *Purchase Orders* filters hide them: remove the filters and
       group by status, or add a custom filter on the status.
 
+.. help-include:: purchase_order_configure.rst
+
 .. _footer:
 
 Footer
 ------
 
-Page created on 2026-10-30 12:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Last update on 2026-12-09 07:03 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

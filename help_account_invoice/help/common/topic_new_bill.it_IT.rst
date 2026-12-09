@@ -37,7 +37,8 @@ da una fattura elettronica, e confermarla pronta per il pagamento.
       totale negativo, ma non bisogna validarla: creare invece una nota di
       credito.;*|Odoo rifiuta di validare una fattura con totale negativo:
       creare invece una nota di credito.`
-   #. Per pagarla, vedere *Campi principali e pulsanti*.
+   #. Per pagarla, vedere *Campi principali e pulsanti* nell'aiuto della
+      maschera della fattura fornitore.
 
 .. help-version:: >=13
 
@@ -89,4 +90,5 @@ da una fattura elettronica, e confermarla pronta per il pagamento.
       sequenza del registro e lo stato diventa
       :version:`13|*Confermato*;*|*Confermata*`. Odoo rifiuta di confermare una
       fattura con totale negativo: creare invece una nota di credito.
-   #. Per pagarla, vedere *Campi principali e pulsanti*.
+   #. Per pagarla, vedere *Campi principali e pulsanti* nell'aiuto della
+      maschera della fattura fornitore.

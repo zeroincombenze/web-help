@@ -672,3 +672,13 @@ msgid ""
 msgstr ""
 "L'aiuto non è mostrato all'utente: niente pulsante Aiuto, niente menu Aiuto "
 "e niente pagine di aiuto."
+
+#. module: web_context_help
+#: model:ir.module.module,shortdesc:base.module_web_context_help
+msgid "Context help"
+msgstr "Aiuto contestuale"
+
+#. module: web_context_help
+#: model:ir.module.module,summary:base.module_web_context_help
+msgid "Context help button"
+msgstr "Pulsante di aiuto contestuale"

@@ -1,108 +1,152 @@
-**Registri vendite e acquisti**
+.. _fields:
 
-* [`Nuovo`] crea una nuova fattura cliente (vendite) o fattura fornitore
-  (acquisti) in questo registro. Su una scheda acquisti [`Carica`] carica il
-  PDF di una fattura e ne crea una fattura in bozza; [`Nuovo`] è accanto.
-* *N Da convalidare*: i documenti ancora in bozza, e il loro totale.
-* *N Non pagato* (vendite) o *N Da pagare* (acquisti): i documenti confermati
-  non ancora pagati del tutto, e l'importo ancora dovuto. Le note di credito
-  sono sottratte.
-* *N In ritardo*: la parte di essi con la scadenza passata.
-* *N Da controllare*: i documenti confermati non ancora segnati come
-  controllati.
-* Fare clic su un importo per elencarne i documenti.
-* Il grafico a barre mostra l'importo ancora dovuto dei documenti confermati,
-  per settimana della loro scadenza: *Scadute* (più vecchie), la settimana
-  precedente, *Questa settimana*, le due settimane successive e *Non scadute*
-  (più avanti).
+Campi principali e pulsanti
+---------------------------
 
-**Registri banca, cassa e carta di credito**
+**Scopo**: vedere a colpo d'occhio cosa attende ogni registro e iniziare il
+lavoro dalla sua scheda.
 
-* **Transazioni** apre le transazioni del conto. Su un registro banca non
-  ancora impostato (senza numero di conto e senza flusso bancario scelto)
-  [`Configurazione banca`] imposta il conto bancario.
+**Campi principali**
 
-  .. help-if:: module = account_accountant
+* :field:`Nome del registro <name>`: fare clic per aprire i documenti del
+  registro. Con più aziende selezionate è mostrata anche l'azienda.
+* :field:`Tipologia <type>`: *Vendita*, *Acquisto*, *Banca*,
+  :version:`<18|*Cassa* o;*|*Cassa*, *Carta di credito* o` *Varie*; decide i pulsanti e gli
+  importi della scheda.
+* :field:`Colore <color>`: contrassegna la scheda.
+* **Altri campi**: fare clic sul pulsante [`Campi`] per l'aiuto di tutti gli
+  altri campi della vista.
 
-     **N da riconciliare** compare quando ci sono transazioni ancora da
-     abbinare a fatture, pagamenti o conti: apre la riconciliazione bancaria.
+**Importi delle schede di vendita e di acquisto**: fare clic su una voce per
+elencarne i documenti.
 
-* *Saldo*: il saldo delle transazioni del conto. *Ultimo estratto conto*: il
-  saldo finale dell'ultimo estratto conto, mostrato solo quando è diverso dal
-  *Saldo*.
-* *Pagamenti*: i pagamenti confermati del registro non ancora abbinati a una
-  transazione bancaria, e il loro totale; fare clic per elencarli.
-* *Operazioni varie*: registrazioni scritte direttamente sul conto bancario
-  dopo l'ultimo estratto conto; vedere *Domande frequenti*.
+.. help-version:: <18
 
-  .. help-if:: module = account_accountant
+   * *Fatture da convalidare*: le bozze.
+   * *Fatture non pagate* o *Fatture da pagare*: confermate e non pagate del
+     tutto.
+   * *Fatture in ritardo*: quelle con la scadenza passata.
+   * *Da controllare*: i documenti da verificare.
 
-     *N da controllare*: le transazioni non ancora segnate come controllate.
+.. help-version:: >=18
 
-  .. help-if:: module = account_check_printing
+   * *Da convalidare*: le bozze.
+   * *Non pagato* (vendite) o *Da pagare* (acquisti): confermate e non pagate
+     del tutto.
+   * *In ritardo*: quelle con la scadenza passata.
+   * :version:`18|*Da controllare*;*|*Da esaminare*`: i documenti da
+     verificare.
 
-     *N assegni da stampare*: gli assegni in attesa di stampa; fare clic per
-     elencarli.
+**Importi delle schede di banca e di cassa**
 
-* Il grafico a linee mostra il saldo del conto negli ultimi 30 giorni.
+.. help-version:: 16
 
-**Registri varie**
+   * *Saldo corrente*: il saldo del conto.
+   * *Outstanding Payments/Receipts*: pagamenti non ancora abbinati alla
+     banca.
+   * *Ultimo estratto conto*: il saldo finale dell'ultimo estratto conto.
 
-* [`Nuovo`] crea una registrazione contabile in questo registro.
-* Le prossime attività del registro, ad es. le dichiarazioni IVA da
-  presentare, e *N Da controllare*: le registrazioni confermate non ancora
-  segnate come controllate.
+.. help-version:: 17-19
 
-Su ogni scheda *Sequenze irregolari* o *Registrazioni prive di hash*, in
-arancione, avvisano sulla numerazione o sull'inalterabilità del registro;
-vedere *Domande frequenti*.
+   * *Saldo*: il saldo del conto.
+   * *Ultimo estratto conto*: il saldo finale dell'ultimo estratto conto,
+     quando è diverso dal *Saldo*.
+   * *Pagamenti*: pagamenti non ancora abbinati alla banca.
 
-**Il menu ⋮**
+.. help-version:: >=20
 
-**⋮**, in alto a destra di una scheda quando il mouse è sopra, apre il suo
-menu, in colonne.
+   * *Saldo*: il saldo del conto.
+   * *Pagamenti in sospeso*: pagamenti non ancora abbinati alla banca.
 
-* Registri vendite e acquisti:
+.. help-version:: >=17
 
-  * *Visualizza*: **Fatture**, **Note di credito** (vendite) o **Rimborso**
-    (acquisti), **Movimenti contabili**.
+   * *Operazioni varie*: registrazioni scritte direttamente sul conto
+     bancario; vedere *Domande frequenti*.
 
-    .. help-if:: module = account_accountant
+.. help-version:: >=19
 
-       Anche **Abbinamento pagamenti**: le fatture e i pagamenti dei partner
-       ancora da abbinare.
+   * *Estratto(i) conto non valido(i)*: estratti conto i cui saldi non
+     tornano; fare clic per elencarli.
 
-  * *Nuovo*: **Fattura**, **Nota di credito** (vendite) o **Rimborso**
-    (acquisti); su una scheda vendite anche [`Carica fatture`], che crea le
-    fatture da file.
-  * *Rendicontazione*: **Analisi fatture**.
+* Il grafico di una scheda di vendita\ :version:`<18|, acquisto`, banca o cassa
+  mostra l'andamento degli importi; è grigio finché il registro non ha dati.
 
-* Registri banca, cassa e carta di credito:
+.. help-version:: <18
 
-  * *Visualizza*: **Estratti conto** (banca e carta di credito) o **Registri
-    di cassa** (cassa), **Pagamenti** (tutti i pagamenti del registro).
+   *Vuoti nella sequenza* avvisa che mancano alcuni numeri del registro.
 
-    .. help-if:: module = account_accountant
+.. help-version:: >=18
 
-       Anche **Transazioni**: le transazioni bancarie come lista.
+   *Sequenze irregolari* e *Registrazioni prive di hash* avvisano sulla
+   numerazione e sull'inalterabilità del registro; vedere *Domande frequenti*.
 
-  * *Nuovo*: **Pagamento cliente** e **Pagamento fornitore**.
+**Pulsanti**
 
-    .. help-if:: module = account_bank_statement_import
+.. help-version:: <18
 
-       Su un registro banca anche [`Importa file`], che carica il file
-       dell'estratto conto scaricato dalla banca.
+   [`Nuova fattura`] **Creare una fattura cliente**
 
-* Registri varie:
+   Scheda di vendita: apre una fattura vuota in questo registro.
 
-  * *Visualizza*: **Registrazioni contabili**, **Registrazioni da
-    controllare** (le registrazioni in bozza) e, in modalità sviluppatore,
-    **Movimenti contabili**.
-  * *Nuovo*: **Registrazione contabile**.
-  * *Operations*: **Conferma tutte le registrazioni**; vedere *Domande
-    frequenti*.
+   [`Carica`] **Creare una fattura fornitore da un file**
 
-In fondo al menu i colori della scheda e, solo per il diritto di accesso
-*Amministratore*, **☆** aggiunge o toglie il registro dai preferiti (vedere
-*Suggerimenti per la ricerca*) e **Configurazione** apre la maschera del
-registro.
+   Scheda di acquisto: scegliere il file della fattura, viene creata una
+   fattura in bozza.
+
+   [`Crea manualmente`] **Creare a mano una fattura fornitore**
+
+   Scheda di acquisto: apre una fattura fornitore vuota.
+
+   [`Collega`] **Impostare la banca**
+
+   Scheda di banca non ancora impostata: collega il conto bancario.
+
+.. help-version:: 16
+
+   [`Nuova operazione`] **Scrivere un movimento di cassa**
+
+   Scheda di cassa: aggiunge un movimento di cassa.
+
+.. help-version:: 17
+
+   [`Nuova operazione`] **Scrivere un movimento**
+
+   Schede di banca e di cassa: aggiunge a mano un movimento.
+
+.. help-version:: <18
+
+   [`Nuova registrazione`] **Creare una registrazione contabile**
+
+   Scheda varie: apre una registrazione vuota.
+
+.. help-version:: >=18
+
+   [`Nuovo`] **Creare un documento**
+
+   Schede di vendita, acquisto e varie: apre una fattura cliente, una fattura
+   fornitore o una registrazione contabile vuota.
+
+   [`Carica`] **Creare una fattura fornitore da un file**
+
+   Scheda di acquisto: scegliere il file della fattura, viene creata una
+   fattura in bozza.
+
+   [`Transazioni`] **Aprire le transazioni**
+
+   Schede di banca, cassa e carta di credito: i movimenti del conto.
+
+   [`Configurazione banca`] **Impostare la banca**
+
+   Scheda di banca non ancora impostata: collega il conto bancario.
+
+.. help-version:: 18
+
+   .. help-if:: module = account_accountant
+
+      [`da riconciliare`] **Abbinare le transazioni**
+
+      Il pulsante indica quante transazioni sono ancora da abbinare e apre la
+      riconciliazione bancaria.
+
+**⋮**, in alto a destra della scheda, apre il suo menù: vedere *Azioni sulla
+scheda di un registro*.

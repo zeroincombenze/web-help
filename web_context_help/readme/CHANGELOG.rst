@@ -1,7 +1,9 @@
-18.0.1.0.16 (2026-12-07)
+18.0.1.0.16 (2026-12-09)
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
+* [IMP] Visibility policy: effects of the priority explained, with the values to use for modules and users
 * [IMP] Manifest website set to https://www.zeroincombenze.it/il-software-migliora-azienda
+* [IMP] Help page *Help on help*: new chapter *How to write RST source*, from *Writing help for a module* on; the chapter *Rules*, renamed *Visibility policy*, stays in *Changing this page*
 * [FIX] help-include: a page with more than 11 includes failed with *recursive include*; recursion is now checked on the chain of including files
 * [QUA] Test coverage 95% (1606: 86+1520) [0 TestPoints] - quality rating 53 (target 100)
 * [NEW] Help page *Help on help*, FAQ: why a user cannot see the help button, how to avoid user updates standard help page
@@ -20,6 +22,9 @@
 * [IMP] Chapter *Searching with the wildcard*: example with the eight contacts and the video static/description/search_wildcard_v2.mp4 (doc/search_wildcard_video.rst)
 * [IMP] Page editor, Help video: the list shows the videos of the static directory of the installed modules, then those of the web_help_video_path directory (kept for the older pages)
 * [IMP] Documentation: new standard section *How to duplicate a record* (label ``duplicate``), right after *How to insert a new record*
+* [IMP] Documentation: the menu on the cards of a kanban (three dots) is explained in the section *Actions on the selected records*
+* [IMP] Documentation: *How to insert a new record* and *How to update a record* are left out when the view does not allow them
+* [IMP] Documentation: no section *How to cancel or archive and delete* in the kanban pages
 
 18.0.1.0.15 (2026-11-22)
 ~~~~~~~~~~~~~~~~~~~~~~~~

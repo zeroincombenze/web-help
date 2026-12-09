@@ -672,6 +672,9 @@ class TestContextHelpHttp(common.HttpCase):
         res = self.url_open("/web_context_help/summary?lang=en_US")
         self.assertEqual(res.status_code, 200)
         self.assertIn("Help summary", res.text)
+        # Every module title has an anchor, so it can be a table of contents entry
+        # (the contents block itself needs 2 modules, here only one is installed)
+        self.assertIn('<h2 id="wch_module_1">', res.text)
         self.assertIn(
             "/web_context_help/page/web_context_help.context_help_page", res.text
         )

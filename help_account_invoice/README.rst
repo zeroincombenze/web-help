@@ -208,6 +208,19 @@ ChangeLog History | Cronologia modifiche
 18.0.1.0.9 (2026-11-26)
 ~~~~~~~~~~~~~~~~~~~~~~~
 
+* [NEW] Customer invoice list and form: chapter *How to create sale invoices from delivery note* (DdT), from the topic file *topic_invoice_from_ddt*
+* [IMP] Customer invoice list and form: same chapter *Create down payment invoice from sale order*, from the topic file *topic_down_payment_invoice*
+* [IMP] Vendor bill list and form: new chapter *How to link purchase invoice to order*, split from *Invoice from supplier order*
+* [IMP] Vendor bill list and form: same chapter *Invoice from supplier order*, from the topic file *topic_bill_from_purchase*
+* [IMP] Customer invoice list and form: same chapter *Invoicing from sale order*, from the topic file *topic_invoice_from_sale*
+* [IMP] Vendor bill list and form: same chapter *How to insert a new bill*, from the topic file *topic_new_bill*
+* [IMP] Customer invoice list and form: same chapter *How to insert a new invoice*, from the topic file *topic_new_invoice*
+* [IMP] Kanban pages: section about cancel / archive and delete removed
+* [IMP] Accounting Dashboard rewritten: section *Main fields and buttons* with the labels of each version, *See also*, new journal from 19.0
+* [IMP] Accounting Dashboard: new section *Actions on a journal card* with the entries of the card menu for each journal type, English and Italian
+* [FIX] Accounting Dashboard: sections *How to insert a new record*, *How to duplicate a record* and *How to update a record* removed, sections in the standard order, Ready / FAQ paragraph before the description title
+* [IMP] Customer invoice form: all the buttons of the form explained, debit note shown as an action from 17.0, English and Italian
+* [IMP] Vendor bill help (form and list): status flow drawing, all the buttons of the form, purpose of the chapters, link to the product help, English and Italian
 * [IMP] Customer invoice form: status flow drawing in the Statusbar section
 * [IMP] Manifest website set to https://www.zeroincombenze.it/il-software-migliora-azienda
 * [IMP] New standard section *How to duplicate a record*, in form, list and kanban pages, checked on Odoo 10-19
@@ -304,8 +317,7 @@ Odoo is a trademark of `Odoo S.A. <https://www.odoo.com/>`__ (formerly OpenERP)
 Authors | Autori
 ----------------
 
-* Zeroincombenze srls <False>
-* `SHS-AV s.r.l. <https://www.zeroincombenze.it>`__
+* `Zeroincombenze srls <https://www.zeroincombenze.it>`__
 
 
 
@@ -340,7 +352,7 @@ La distribuzione `Zeroincombenze® <https://www.zeroincombenze.it/>`__ è proget
 
 This module is part of web_help project.
 
-Last Update / Ultimo aggiornamento: 2026-12-07
+Last Update / Ultimo aggiornamento: 2026-12-09
 
 .. |Maturity| image:: https://img.shields.io/badge/maturity-Alfa-black.png
     :target: https://odoo-community.org/page/development-status

@@ -7,13 +7,13 @@
 Contacts (kanban)
 =================
 
+Click on button [`Ready`] for help about how to use this help; click on
+button [`FAQ`] for the most common solved questions.
+
 .. _description:
 
 Description
 -----------
-
-Click on button [`Ready`] for help about how to use this help; click on
-button [`FAQ`] for the most common solved questions.
 
 .. help-version:: <16
 
@@ -62,8 +62,6 @@ How to update a record
 Click on a card of the kanban view to open its form, then follow the help
 of the form to change it.
 
-.. help-include:: res_partner_cancel.rst
-
 .. help-include:: res_partner_configure.rst
 
 .. help-include:: res_partner_report.rst
@@ -109,4 +107,4 @@ Click on button [`Topic`] to return to the specific help page.
 Footer
 ------
 
-Page created on 2026-10-30 12:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Last update on 2026-12-09 06:57 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

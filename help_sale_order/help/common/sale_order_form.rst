@@ -7,13 +7,13 @@
 Sale order
 ==========
 
+Click on button [`Ready`] for help about how to use this help; click on
+button [`FAQ`] for the most common solved questions.
+
 .. _description:
 
 Description
 -----------
-
-Click on button [`Ready`] for help about how to use this help; click on
-button [`FAQ`] for the most common solved questions.
 
 A sale order starts as a **quotation**: a proposal sent to the
 :field:`customer <partner_id>` listing products, quantities and prices.
@@ -21,19 +21,23 @@ When the customer accepts it, the quotation is confirmed and becomes a
 **sales order**, from which Odoo creates the deliveries and the invoices.
 The :field:`status <state>` bar at the top shows where the document stands.
 
+.. help-include:: sale_order_statusbar.rst
+
+.. help-include:: sale_order_notices.rst
+
 .. help-include:: sale_order_fields.rst
 
-.. help-include:: sale_order_new.rst
+.. help-include:: topic_new_sale_order.rst
 
-.. help-include:: sale_order_duplicate.rst
+.. help-include:: topic_duplicate_sale_order.rst
 
-.. help-include:: sale_order_update.rst
+.. help-include:: topic_update_sale_order.rst
 
-.. help-include:: sale_order_cancel.rst
-
-.. help-include:: sale_order_configure.rst
+.. help-include:: topic_cancel_sale_order.rst
 
 .. help-include:: sale_order_report.rst
+
+.. help-include:: sale_order_see_also.rst
 
 .. help-include:: sale_order_example.rst
 
@@ -70,9 +74,11 @@ Click on button [`Topic`] to return to the specific help page.
 .. help-question::
    :auto:
 
+.. help-include:: sale_order_configure.rst
+
 .. _footer:
 
 Footer
 ------
 
-Page created on 2026-10-01 22:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Last update on 2026-12-09 07:10 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

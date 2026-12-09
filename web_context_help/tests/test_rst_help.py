@@ -688,6 +688,13 @@ Press :version:`16|**View Invoice**;17|*Draft Invoice*;*|Create Draft` now.
         )
         self.assertTrue(body.startswith('<nav class="wch-toc">'))
         self.assertIn('<li><a href="#a">A</a><ul><li><a href="#a1">A1</a>', body)
+        # summary page: one TOC entry per module title (2 modules at least)
+        body = html_page.summary_body(
+            [("Mod A", [("a", "/a")]), ("Mod B", [("b", "/b")])], "it_IT"
+        )
+        self.assertIn('<nav class="wch-toc"><p class="wch-toc-title">Indice', body)
+        self.assertIn('<li><a href="#wch_module_2">Mod B</a></li>', body)
+        self.assertIn('<h2 id="wch_module_2">Mod B</h2>', body)
         eye = '<i class="fa fa-eye" aria-hidden="true"></i> '
         nav = {"example": "/p?view=example", "faq": "/p?view=faq"}
         body = html_page.render("T", "<p/>", lang="it_IT", nav=nav)

@@ -7,65 +7,35 @@
 Ordini di acquisto
 ==================
 
+Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
+clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
+
 .. _description:
 
 Descrizione
 -----------
 
-Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
-clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
+L'elenco delle richieste di preventivo e degli ordini di acquisto, secondo il
+menu: ciò che avete chiesto ai fornitori e ciò che avete ordinato. Fare clic su
+una riga per aprire l'ordine.
 
-.. help-version:: <16
-
-   L'elenco delle richieste di preventivo e degli ordini di acquisto. Ogni riga
-   mostra il :field:`riferimento <name>`, la :field:`data ordine <date_order>`,
-   il :field:`fornitore <partner_id>`, il :field:`documento di origine <origin>`,
-   il :field:`totale <amount_total>` e lo :field:`stato <state>` del documento.
-   Fare clic su una riga per aprire l'ordine.
-
-.. help-version:: >=16
-
-   L'elenco delle richieste di preventivo e degli ordini di acquisto. Ogni riga
-   mostra il :field:`riferimento <name>`, il :field:`fornitore <partner_id>`,
-   l':field:`acquirente <user_id>`, il :field:`totale <amount_total>` e
-   l'avanzamento del documento. Fare clic su una riga per aprire l'ordine.
-
-.. _new_record:
-
-Come inserire un nuovo record
------------------------------
-
-Premere :version:`<16|[\`Crea\`];*|[\`Nuovo\`]` in alto a sinistra: si apre una
-maschera vuota, vedere il suo aiuto per i campi da compilare.
-
-.. _duplicate:
-
-Come duplicare un record
-------------------------
-
-Fare clic su una riga per aprire la sua maschera, quindi seguire l'aiuto della
-maschera per duplicare il record.
-
-.. help-version:: >=17
-
-   Per copiare più record insieme, selezionarne le righe e usare **Azioni ‣
-   Duplica**.
+.. help-include:: purchase_order_list_fields.rst
 
 .. help-include:: purchase_order_list_search.rst
 
-.. _update_record:
+.. help-include:: purchase_order_list_actions.rst
 
-Come modificare un record
--------------------------
+.. help-include:: topic_new_purchase_order.rst
 
-Fare clic su una riga dell'elenco per aprire la sua maschera, poi seguire
-l'aiuto della maschera per modificarla.
+.. help-include:: topic_duplicate_purchase_order.rst
 
-.. help-include:: purchase_order_cancel.rst
+.. help-include:: topic_update_purchase_order.rst
 
-.. help-include:: purchase_order_configure.rst
+.. help-include:: topic_cancel_purchase_order.rst
 
 .. help-include:: purchase_order_report.rst
+
+.. help-include:: purchase_order_list_see_also.rst
 
 .. help-include:: purchase_order_list_example.rst
 
@@ -107,9 +77,11 @@ Fare clic sul pulsante [`Argomento`] per tornare alla pagina di aiuto specifica.
       I filtri *RdP* e *Ordini di acquisto* li nascondono: togliere i filtri e
       raggruppare per stato, o aggiungere un filtro personalizzato sullo stato.
 
+.. help-include:: purchase_order_configure.rst
+
 .. _footer:
 
 Piè di pagina
 -------------
 
-Pagina creata il 2026-10-30 12:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Ultimo aggiornamento il 2026-12-09 07:03 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

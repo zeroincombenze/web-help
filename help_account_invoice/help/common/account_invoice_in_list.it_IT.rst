@@ -48,32 +48,17 @@ la fattura.
 
 .. help-include:: account_invoice_in_list_actions.rst
 
-.. _new_record:
+.. help-include:: topic_new_bill.rst
 
-Come inserire una nuova fattura fornitore
------------------------------------------
+.. help-include:: topic_bill_from_purchase.rst
 
-**Scopo**: iniziare una nuova fattura fornitore dalla lista.
+.. help-include:: topic_link_bill_purchase.rst
 
-**Passi**
+.. help-include:: topic_duplicate_bill.rst
 
-#. Premere :version:`<16|[\`Crea\`];*|[\`Nuovo\`]` in alto a sinistra: si apre
-   una maschera vuota, vedere il suo aiuto per i campi da compilare.
-   :version:`>=17|[\`Carica\`] crea una fattura dal PDF inviato dal fornitore.`
+.. help-include:: topic_update_bill.rst
 
-.. _update_record:
-
-Come modificare una fattura fornitore
--------------------------------------
-
-**Scopo**: modificare una fattura fornitore già presente nella lista.
-
-**Passi**
-
-#. Fare clic su una riga dell'elenco per aprire la sua maschera, poi seguire
-   l'aiuto della maschera per modificarla.
-
-.. help-include:: account_invoice_in_cancel.rst
+.. help-include:: topic_cancel_bill.rst
 
 .. help-include:: account_invoice_in_report.rst
 
@@ -143,4 +128,4 @@ Fare clic sul pulsante [`Argomento`] per tornare alla pagina di aiuto specifica.
 Piè di pagina
 -------------
 
-Pagina creata il 2026-11-20 10:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Ultimo aggiornamento il 2026-12-09 06:57 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

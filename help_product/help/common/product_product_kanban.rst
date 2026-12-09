@@ -7,13 +7,13 @@
 Product variants (kanban)
 =========================
 
+Click on button [`Ready`] for help about how to use this help; click on
+button [`FAQ`] for the most common solved questions.
+
 .. _description:
 
 Description
 -----------
-
-Click on button [`Ready`] for help about how to use this help; click on
-button [`FAQ`] for the most common solved questions.
 
 .. help-version:: <13
 
@@ -68,8 +68,6 @@ How to update a record
 Click on a card of the kanban view to open its form, then follow the help
 of the form to change it.
 
-.. help-include:: product_variant_cancel.rst
-
 .. help-include:: product_configure.rst
 
 .. help-include:: product_report.rst
@@ -119,4 +117,4 @@ Click on button [`Topic`] to return to the specific help page.
 Footer
 ------
 
-Page created on 2026-10-30 12:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Last update on 2026-12-09 06:57 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

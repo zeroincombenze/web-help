@@ -67,17 +67,19 @@ Descrizione
 
 .. help-include:: account_invoice_in_form_actions.rst
 
-.. help-include:: account_invoice_in_new.rst
+.. help-include:: topic_new_bill.rst
 
 .. help-include:: account_invoice_in_xml.rst
 
-.. help-include:: account_invoice_in_purchase.rst
+.. help-include:: topic_bill_from_purchase.rst
 
-.. help-include:: account_invoice_in_duplicate.rst
+.. help-include:: topic_link_bill_purchase.rst
 
-.. help-include:: account_invoice_in_update.rst
+.. help-include:: topic_duplicate_bill.rst
 
-.. help-include:: account_invoice_in_cancel.rst
+.. help-include:: topic_update_bill.rst
+
+.. help-include:: topic_cancel_bill.rst
 
 .. help-include:: account_invoice_in_mistakes.rst
 
@@ -205,4 +207,4 @@ Fare clic sul pulsante [`Argomento`] per tornare alla pagina di aiuto specifica.
 Piè di pagina
 -------------
 
-Pagina creata il 2026-11-20 10:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Ultimo aggiornamento il 2026-12-09 06:57 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

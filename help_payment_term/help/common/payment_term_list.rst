@@ -8,13 +8,13 @@
 Payment Terms
 =============
 
+Click on button [`Ready`] for help about how to use this help; click on
+button [`FAQ`] for the most common solved questions.
+
 .. _description:
 
 Description
 -----------
-
-Click on button [`Ready`] for help about how to use this help; click on
-button [`FAQ`] for the most common solved questions.
 
 The list of the payment terms: each one computes the due dates of the
 invoices that use it. Each row shows the :field:`name <name>` and, in a
@@ -106,4 +106,4 @@ Click on button [`Topic`] to return to the specific help page.
 Footer
 ------
 
-Page created on 2026-10-12 06:38 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Last update on 2026-12-09 06:57 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

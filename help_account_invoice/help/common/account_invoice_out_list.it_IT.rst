@@ -48,31 +48,19 @@ fattura.
 
 .. help-include:: account_invoice_out_list_actions.rst
 
-.. _new_record:
+.. help-include:: topic_new_invoice.rst
 
-Come inserire una nuova fattura
--------------------------------
+.. help-include:: topic_invoice_from_sale.rst
 
-**Scopo**: iniziare una nuova fattura cliente dalla lista.
+.. help-include:: topic_down_payment_invoice.rst
 
-**Passi**
+.. help-include:: topic_invoice_from_ddt.rst
 
-#. Premere :version:`<16|[\`Crea\`];*|[\`Nuovo\`]` in alto a sinistra: si apre
-   una maschera vuota, vedere il suo aiuto per i campi da compilare.
+.. help-include:: topic_duplicate_invoice.rst
 
-.. _update_record:
+.. help-include:: topic_update_invoice.rst
 
-Come modificare una fattura
----------------------------
-
-**Scopo**: modificare una fattura cliente già presente nella lista.
-
-**Passi**
-
-#. Fare clic su una riga dell'elenco per aprire la sua maschera, poi seguire
-   l'aiuto della maschera per modificarla.
-
-.. help-include:: account_invoice_out_cancel.rst
+.. help-include:: topic_cancel_invoice.rst
 
 .. help-include:: account_invoice_out_report.rst
 
@@ -135,4 +123,4 @@ Fare clic sul pulsante [`Argomento`] per tornare alla pagina di aiuto specifica.
 Piè di pagina
 -------------
 
-Pagina creata il 2026-11-20 10:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Ultimo aggiornamento il 2026-12-09 06:57 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

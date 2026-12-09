@@ -7,13 +7,13 @@
 Ordine di vendita
 =================
 
+Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
+clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
+
 .. _description:
 
 Descrizione
 -----------
-
-Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
-clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
 
 Un ordine di vendita nasce come **preventivo**: una proposta inviata al
 :field:`cliente <partner_id>` con prodotti, quantità e prezzi.
@@ -22,19 +22,23 @@ Quando il cliente lo accetta, il preventivo viene confermato e diventa un
 La barra dello :field:`stato <state>` in alto mostra a che punto è il
 documento.
 
+.. help-include:: sale_order_statusbar.rst
+
+.. help-include:: sale_order_notices.rst
+
 .. help-include:: sale_order_fields.rst
 
-.. help-include:: sale_order_new.rst
+.. help-include:: topic_new_sale_order.rst
 
-.. help-include:: sale_order_duplicate.rst
+.. help-include:: topic_duplicate_sale_order.rst
 
-.. help-include:: sale_order_update.rst
+.. help-include:: topic_update_sale_order.rst
 
-.. help-include:: sale_order_cancel.rst
-
-.. help-include:: sale_order_configure.rst
+.. help-include:: topic_cancel_sale_order.rst
 
 .. help-include:: sale_order_report.rst
+
+.. help-include:: sale_order_see_also.rst
 
 .. help-include:: sale_order_example.rst
 
@@ -72,9 +76,11 @@ Fare clic sul pulsante [`Argomento`] per tornare alla pagina di aiuto specifica.
 .. help-question::
    :auto:
 
+.. help-include:: sale_order_configure.rst
+
 .. _footer:
 
 Piè di pagina
 -------------
 
-Pagina creata il 2026-10-01 22:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Ultimo aggiornamento il 2026-12-09 07:10 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

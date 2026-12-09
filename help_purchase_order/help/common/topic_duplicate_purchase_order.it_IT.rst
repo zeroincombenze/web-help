@@ -12,3 +12,8 @@ Come duplicare un record
    <partner_ref>` non viene copiato.
 #. Controllare le righe, i prezzi e le date, poi inviare o confermare la
    richiesta come in *Come modificare un record*.
+
+.. help-version:: >=17
+
+   Per copiare più ordini insieme, selezionarne le righe nell'elenco e usare
+   **Azioni ‣ Duplica**.

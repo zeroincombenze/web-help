@@ -48,32 +48,17 @@ to open the bill.
 
 .. help-include:: account_invoice_in_list_actions.rst
 
-.. _new_record:
+.. help-include:: topic_new_bill.rst
 
-How to insert a new bill
-------------------------
+.. help-include:: topic_bill_from_purchase.rst
 
-**Purpose**: start a new vendor bill from the list.
+.. help-include:: topic_link_bill_purchase.rst
 
-**Steps**
+.. help-include:: topic_duplicate_bill.rst
 
-#. Press :version:`<16|[\`Create\`];*|[\`New\`]` at the top left: an empty form
-   opens, see its help for the fields to fill in.
-   :version:`>=17|[\`Upload\`] creates a bill from the PDF sent by the vendor.`
+.. help-include:: topic_update_bill.rst
 
-.. _update_record:
-
-How to update a bill
---------------------
-
-**Purpose**: change a vendor bill that is already in the list.
-
-**Steps**
-
-#. Click on a line of the list to open its form, then follow the help of the
-   form to change it.
-
-.. help-include:: account_invoice_in_cancel.rst
+.. help-include:: topic_cancel_bill.rst
 
 .. help-include:: account_invoice_in_report.rst
 
@@ -139,4 +124,4 @@ Click on button [`Topic`] to return to the specific help page.
 Footer
 ------
 
-Page created on 2026-11-20 10:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Last update on 2026-12-09 06:57 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

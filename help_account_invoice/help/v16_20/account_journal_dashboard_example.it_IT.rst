@@ -5,10 +5,11 @@ Esempi
 
 **Seguire le fatture in ritardo**
 
-Sulla scheda del registro vendite fare clic su *N In ritardo*: la lista
+Sulla scheda del registro vendite fare clic su :version:`<18|*Fatture in ritardo*;*|*In ritardo*`: la lista
 mostra le fatture confermate non pagate del tutto con la scadenza passata.
-Aprirne una e usare [`Invia`] per sollecitare il cliente, o [`Registra
-pagamento`] quando il denaro è arrivato.
+Aprirne una e usare
+:version:`<18|[\`Invia e stampa\`];*|[\`Invia\`]` per sollecitare il cliente, o
+:version:`<18|[\`Registra pagamento\`];*|[\`Paga\`]` quando il denaro è arrivato.
 
 **Creare una fattura fornitore dal suo PDF**
 

@@ -7,9 +7,13 @@ Other actions
 
    [`Add Debit Note`] **How to create a debit note**
 
-.. help-version:: 10-12,17-18
+.. help-version:: 10-12
 
    **How to create a debit note**
+
+.. help-version:: >=17
+
+   [:Debit Note:] **How to create a debit note**
 
 .. help-version:: <13
 

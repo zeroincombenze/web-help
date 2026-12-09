@@ -13,3 +13,8 @@ Come duplicare un record
    nemmeno le righe di acconto`.
 #. Controllare le righe e i prezzi, poi inviare o confermare il preventivo come
    in *Come modificare un record*.
+
+.. help-version:: >=17
+
+   Per copiare più ordini insieme, selezionarne le righe nell'elenco e usare
+   **Azioni ‣ Duplica**.

@@ -1,100 +1,145 @@
-**Sales and purchase journals**
+.. _fields:
 
-* [`New`] creates a new customer invoice (sales) or vendor bill (purchase) in
-  this journal. On a purchase card [`Upload`] loads the PDF of a bill and
-  creates a draft bill from it; [`New`] is next to it.
-* *N To Validate*: the documents still in draft, and their total.
-* *N Unpaid* (sales) or *N To Pay* (purchase): the posted documents not fully
-  paid yet, and the amount still due. Credit notes are subtracted.
-* *N Late*: the part of them whose due date is passed.
-* *N To Check*: the posted documents not yet marked as checked.
-* Click a figure to list its documents.
-* The bar chart shows the amount still due of the posted documents, by week
-  of their due date: *Due* (older), the previous week, *This Week*, the next
-  two weeks and *Not Due* (later).
+Main fields and buttons
+-----------------------
 
-**Bank, cash and credit card journals**
+**Purpose**: read at a glance what each journal is waiting for, and start the
+work from its card.
 
-* **Transactions** opens the transactions of the account. On a bank journal
-  not set up yet (no account number, no bank feed chosen) [`Bank Setup`] sets
-  up the bank account.
+**Main fields**
 
-  .. help-if:: module = account_accountant
+* :field:`Journal name <name>`: click it to open the documents of the journal.
+  With several companies selected, the company is shown too.
+* :field:`Type <type>`: *Sales*, *Purchase*, *Bank*,
+  :version:`<18|*Cash* or;*|*Cash*, *Credit Card* or` *Miscellaneous*; it decides the
+  buttons and the figures of the card.
+* :field:`Color <color>`: marks the card.
+* **Other fields**: click on button [`Fields`] for the help of all the other
+  fields of the view.
 
-     **N to reconcile** appears when transactions are still to be matched
-     with invoices, payments or accounts: it opens the bank reconciliation.
+**Figures of sales and purchase cards**: click a figure to list its documents.
 
-* *Balance*: the balance of the transactions of the account. *Last
-  Statement*: the ending balance of the last statement, shown only when it
-  differs from *Balance*.
-* *Payments*: the posted payments of the journal not yet matched with a bank
-  transaction, and their total; click to list them.
-* *Misc. Operations*: entries written directly on the bank account after the
-  last statement; see *FAQ*.
+.. help-version:: <18
 
-  .. help-if:: module = account_accountant
+   * *Invoices to Validate* or *Bills to Validate*: the drafts.
+   * *Unpaid Invoices* or *Bills to Pay*: posted and not fully paid.
+   * *Late Invoices* or *Late Bills*: those past their due date.
+   * *to check*: documents to be verified.
 
-     *N to check*: the transactions not yet marked as checked.
+.. help-version:: >=18
 
-  .. help-if:: module = account_check_printing
+   * *To Validate*: the drafts.
+   * *Unpaid* (sales) or *To Pay* (purchase): posted and not fully paid.
+   * *Late*: those past their due date.
+   * :version:`18|*To Check*;*|*To Review*`: documents to be verified.
 
-     *N Checks to print*: the checks waiting to be printed; click to list
-     them.
+**Figures of bank and cash cards**
 
-* The line chart shows the balance of the account over the last 30 days.
+.. help-version:: 16
 
-**Miscellaneous journals**
+   * *Running Balance*: the balance of the account.
+   * *Outstanding Payments/Receipts*: payments not yet matched with the bank.
+   * *Latest Statement*: the ending balance of the last statement.
 
-* [`New`] creates a journal entry in this journal.
-* The next activities of the journal, e.g. the tax returns to file, and *N To
-  Check*: the posted entries not yet marked as checked.
+.. help-version:: 17-19
 
-On every card *Irregular Sequences* or *Unhashed entries*, in orange, warn
-about the numbering or the inalterability of the journal; see *FAQ*.
+   * *Balance*: the balance of the account.
+   * *Last Statement*: the ending balance of the last statement, when it
+     differs from *Balance*.
+   * *Payments*: payments not yet matched with the bank.
 
-**The ⋮ menu**
+.. help-version:: >=20
 
-**⋮**, at the top right of a card when the mouse is on it, opens its menu, in
-columns.
+   * *Balance*: the balance of the account.
+   * *Outstanding payments*: payments not yet matched with the bank.
 
-* Sales and purchase journals:
+.. help-version:: >=17
 
-  * *View*: **Invoices** or **Bills**, **Credit Notes** or **Refund**,
-    **Journal Items**.
+   * *Misc. Operations*: entries written directly on the bank account; see
+     *FAQ*.
 
-    .. help-if:: module = account_accountant
+.. help-version:: >=19
 
-       Also **Payments Matching**: the invoices and payments of the partners
-       still to be matched.
+   * *Invalid Statement*: statements whose balances do not match; click to
+     list them.
 
-  * *New*: **Invoice** or **Bill**, **Credit Note** or **Refund**; on a
-    sales card also [`Upload Invoices`], which creates invoices from files.
-  * *Reporting*: **Invoices Analysis** or **Bills Analysis**.
+* The chart of a sales\ :version:`<18|, purchase`, bank or cash card shows how
+  the amounts move in time; it is grey while the journal has no data.
 
-* Bank, cash and credit card journals:
+.. help-version:: <18
 
-  * *View*: **Statements** (bank and credit card) or **Cash Registers**
-    (cash), **Payments** (all the payments of the journal).
+   *Gaps in the sequence* warns that some numbers of the journal are missing.
 
-    .. help-if:: module = account_accountant
+.. help-version:: >=18
 
-       Also **Transactions**: the bank transactions as a list.
+   *Irregular Sequences* and *Unhashed entries* warn about the numbering and
+   the inalterability of the journal; see *FAQ*.
 
-  * *New*: **Customer Payment** and **Vendor Payment**.
+**Buttons**
 
-    .. help-if:: module = account_bank_statement_import
+.. help-version:: <18
 
-       On a bank journal also [`Import File`], which loads the statement
-       file downloaded from the bank.
+   [`New Invoice`] **Create a customer invoice**
 
-* Miscellaneous journals:
+   Sales card: opens an empty invoice in this journal.
 
-  * *View*: **Journal Entries**, **Entries to Review** (the draft entries)
-    and, in developer mode, **Journal Items**.
-  * *New*: **Journal Entry**.
-  * *Operations*: **Post All Entries**; see *FAQ*.
+   [`Upload`] **Create a bill from a file**
 
-At the bottom of the menu the colours of the card and, for the
-*Administrator* access right only, **☆** adds or removes the journal from the
-favorites (see *Suggestions for search*) and **Configuration** opens the
-journal form.
+   Purchase card: choose the file of the bill, a draft bill is created.
+
+   [`Create Manually`] **Create a bill by hand**
+
+   Purchase card: opens an empty vendor bill.
+
+   [`Connect`] **Set up the bank**
+
+   Bank card not set up yet: links the bank account.
+
+.. help-version:: 16
+
+   [`New Transaction`] **Write a cash movement**
+
+   Cash card: adds a movement of the cash.
+
+.. help-version:: 17
+
+   [`New Transaction`] **Write a movement**
+
+   Bank and cash cards: adds a movement by hand.
+
+.. help-version:: <18
+
+   [`New Entry`] **Create a journal entry**
+
+   Miscellaneous card: opens an empty entry.
+
+.. help-version:: >=18
+
+   [`New`] **Create a document**
+
+   Sales, purchase and miscellaneous cards: opens an empty customer invoice,
+   vendor bill or journal entry.
+
+   [`Upload`] **Create a bill from a file**
+
+   Purchase card: choose the file of the bill, a draft bill is created.
+
+   [`Transactions`] **Open the transactions**
+
+   Bank, cash and credit card cards: the movements of the account.
+
+   [`Bank Setup`] **Set up the bank**
+
+   Bank card not set up yet: links the bank account.
+
+.. help-version:: 18
+
+   .. help-if:: module = account_accountant
+
+      [`to reconcile`] **Match the transactions**
+
+      The button shows how many transactions are still to be matched, and
+      opens the bank reconciliation.
+
+**⋮**, at the top right of a card, opens its menu: see *Actions on a journal
+card*.

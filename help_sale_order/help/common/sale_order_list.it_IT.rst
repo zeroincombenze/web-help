@@ -7,55 +7,35 @@
 Ordini di vendita
 =================
 
+Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
+clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
+
 .. _description:
 
 Descrizione
 -----------
 
-Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
-clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
+L'elenco dei preventivi e degli ordini di vendita, secondo il menu: ciò che i
+clienti hanno chiesto e ciò che hanno ordinato. Fare clic su una riga per aprire
+l'ordine.
 
-L'elenco dei preventivi e degli ordini di vendita. Ogni riga mostra il
-:field:`numero <name>`, il :field:`cliente <partner_id>`, l'
-:field:`addetto vendite <user_id>`, il :field:`totale <amount_total>` e
-l'avanzamento del documento. Fare clic su una riga per aprire l'ordine.
-
-.. _new_record:
-
-Come inserire un nuovo record
------------------------------
-
-Premere :version:`<16|[\`Crea\`];*|[\`Nuovo\`]` in alto a sinistra: si apre una
-maschera vuota, vedere il suo aiuto per i campi da compilare.
-
-.. _duplicate:
-
-Come duplicare un record
-------------------------
-
-Fare clic su una riga per aprire la sua maschera, quindi seguire l'aiuto della
-maschera per duplicare il record.
-
-.. help-version:: >=17
-
-   Per copiare più record insieme, selezionarne le righe e usare **Azioni ‣
-   Duplica**.
+.. help-include:: sale_order_list_fields.rst
 
 .. help-include:: sale_order_list_search.rst
 
-.. _update_record:
+.. help-include:: sale_order_list_actions.rst
 
-Come modificare un record
--------------------------
+.. help-include:: topic_new_sale_order.rst
 
-Fare clic su una riga dell'elenco per aprire la sua maschera, poi seguire
-l'aiuto della maschera per modificarla.
+.. help-include:: topic_duplicate_sale_order.rst
 
-.. help-include:: sale_order_cancel.rst
+.. help-include:: topic_update_sale_order.rst
 
-.. help-include:: sale_order_configure.rst
+.. help-include:: topic_cancel_sale_order.rst
 
 .. help-include:: sale_order_report.rst
+
+.. help-include:: sale_order_list_see_also.rst
 
 .. help-include:: sale_order_list_example.rst
 
@@ -78,9 +58,11 @@ Fare clic sul pulsante [`Argomento`] per tornare alla pagina di aiuto specifica.
    I filtri *Preventivi* e *Ordini di vendita* li nascondono: togliere i filtri
    e raggruppare per stato, o aggiungere un filtro personalizzato sullo stato.
 
+.. help-include:: sale_order_configure.rst
+
 .. _footer:
 
 Piè di pagina
 -------------
 
-Pagina creata il 2026-10-01 22:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Ultimo aggiornamento il 2026-12-09 06:57 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

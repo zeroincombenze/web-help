@@ -11,3 +11,8 @@ How to duplicate a record
    computed again. The :field:`vendor reference <partner_ref>` is not copied.
 #. Check the lines, the prices and the dates, then send or confirm the
    request as in *How to update a record*.
+
+.. help-version:: >=17
+
+   To copy several orders at once, select their lines in the list and use
+   **Actions ‣ Duplicate**.

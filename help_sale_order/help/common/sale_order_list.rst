@@ -7,55 +7,35 @@
 Sale orders
 ===========
 
+Click on button [`Ready`] for help about how to use this help; click on
+button [`FAQ`] for the most common solved questions.
+
 .. _description:
 
 Description
 -----------
 
-Click on button [`Ready`] for help about how to use this help; click on
-button [`FAQ`] for the most common solved questions.
+The list of the quotations and of the sales orders, depending on the menu: what
+your customers asked for and what they have ordered. Click a row to open the
+order.
 
-The list of quotations and sales orders. Each row shows the
-:field:`number <name>`, the :field:`customer <partner_id>`, the
-:field:`salesperson <user_id>`, the :field:`total <amount_total>` and the
-progress of the document. Click a row to open the order.
-
-.. _new_record:
-
-How to insert a new record
---------------------------
-
-Press :version:`<16|[\`Create\`];*|[\`New\`]` at the top left: an empty form
-opens, see its help for the fields to fill in.
-
-.. _duplicate:
-
-How to duplicate a record
--------------------------
-
-Click on a line to open its form, then follow the help of the form to
-duplicate it.
-
-.. help-version:: >=17
-
-   To copy several records at once, select their lines and use **Actions ‣
-   Duplicate**.
+.. help-include:: sale_order_list_fields.rst
 
 .. help-include:: sale_order_list_search.rst
 
-.. _update_record:
+.. help-include:: sale_order_list_actions.rst
 
-How to update a record
-----------------------
+.. help-include:: topic_new_sale_order.rst
 
-Click on a line of the list to open its form, then follow the help of the
-form to change it.
+.. help-include:: topic_duplicate_sale_order.rst
 
-.. help-include:: sale_order_cancel.rst
+.. help-include:: topic_update_sale_order.rst
 
-.. help-include:: sale_order_configure.rst
+.. help-include:: topic_cancel_sale_order.rst
 
 .. help-include:: sale_order_report.rst
+
+.. help-include:: sale_order_list_see_also.rst
 
 .. help-include:: sale_order_list_example.rst
 
@@ -77,9 +57,11 @@ Click on button [`Topic`] to return to the specific help page.
    The *Quotations* and *Sales Orders* filters hide them: remove the filters
    and group by status, or add a custom filter on the status.
 
+.. help-include:: sale_order_configure.rst
+
 .. _footer:
 
 Footer
 ------
 
-Page created on 2026-10-01 22:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Last update on 2026-12-09 06:57 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

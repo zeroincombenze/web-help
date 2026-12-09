@@ -8,13 +8,13 @@
 Bacheca della contabilità
 =========================
 
+Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
+clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
+
 .. _description:
 
 Descrizione
 -----------
-
-Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
-clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
 
 .. help-if:: module != accountant
 
@@ -24,51 +24,35 @@ clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
 
    La bacheca aperta da **Contabilità ‣ Bacheca**.
 
-Mostra una scheda per ogni registro delle aziende selezionate. Ogni scheda
-mostra il :field:`nome del registro <name>`, che apre i documenti del
-registro, e, quando sono selezionate più aziende, l'azienda del registro. La
-sua :field:`tipologia <type>` (*Vendita*, *Acquisto*, *Banca*, *Cassa*,
-*Carta di credito* o *Varie*) decide i pulsanti, gli importi e il grafico
-della scheda. Qui non si possono creare schede: i registri si impostano nella
-configurazione, vedere *Come configurare*.
+**Scopo**: seguire il lavoro di ogni registro contabile e iniziarlo da
+un'unica schermata. C'è una scheda per ogni registro delle aziende
+selezionate.
 
-Un registro ancora senza documenti mostra un breve suggerimento, ad es.
-*Collega la tua banca. Abbina le fatture automaticamente.*, e il suo grafico
-è disegnato in grigio con *Dati campione*. Si possono anche trascinare file
-su una scheda: fatture su una scheda vendite o acquisti, file degli estratti
-conto su una scheda banca, allegati su una scheda varie.
+.. help-version:: <19
+
+   Qui non si creano registri: vedere *Come configurare*.
+
+Un registro ancora senza documenti mostra un suggerimento, e si possono
+trascinare file su una scheda: fatture su una scheda di vendita o di
+acquisto, file degli estratti conto su una scheda di banca, allegati su una
+scheda varie.
 
 .. help-include:: account_journal_dashboard_cards.rst
 
-.. _new_record:
-
-Come inserire un nuovo record
------------------------------
-
-Qui non si aggiungono schede: un nuovo registro si crea nella
-configurazione, vedere *Come configurare*.
-
-.. _duplicate:
-
-Come duplicare un record
-------------------------
-
-Qui non si duplicano schede: un registro si duplica dalla sua maschera nella
-configurazione, vedere *Come configurare*.
-
 .. help-include:: account_journal_dashboard_search.rst
 
-.. _update_record:
+.. help-include:: account_journal_dashboard_card_menu.rst
 
-Come modificare un record
--------------------------
+.. help-version:: >=19
 
-Una scheda apre i documenti del suo registro; per modificare il registro
-usare **⋮ ‣ Configurazione** sulla scheda, vedere *Come configurare*.
+   .. _new_record:
 
-.. help-include:: account_journal_dashboard_cancel.rst
+   Come inserire un nuovo record
+   -----------------------------
 
-.. help-include:: account_journal_dashboard_configure.rst
+   Con il diritto di accesso *Amministratore* premere [`Nuovo`] in alto a
+   sinistra: si apre un registro vuoto. Compilarlo come descritto in *Come
+   configurare*.
 
 .. _report:
 
@@ -81,6 +65,8 @@ Stampe ed esportazione
   acquisti, apre l'analisi delle fatture come pivot o grafico.
 * I grafici delle schede servono solo a vedere l'andamento: passare il mouse
   su una barra o su un punto per leggerne l'importo.
+
+.. help-include:: account_journal_dashboard_see_also.rst
 
 .. help-include:: account_journal_dashboard_example.rst
 
@@ -124,24 +110,33 @@ Fare clic sul pulsante [`Argomento`] per tornare alla pagina di aiuto specifica.
    la bacheca vuota mostra un collegamento per esplorare i piani dei conti
    delle nazioni disponibili.
 
-.. help-question:: Perché Saldo e Ultimo estratto conto sono diversi?
+.. help-question:: Perché il saldo e l'ultimo estratto conto sono diversi?
 
-   *Saldo* è il saldo delle transazioni del registro, *Ultimo estratto conto*
-   il saldo finale dell'ultimo estratto conto. Sono diversi finché alcune
-   transazioni non sono ancora in un estratto conto, ad es. quelle importate
-   o scritte dopo l'ultimo estratto conto.
+   Il saldo del conto considera tutte le transazioni, l'estratto conto solo
+   quelle fino alla sua chiusura. Sono diversi finché alcune transazioni non
+   sono ancora in un estratto conto, ad es. quelle importate dopo l'ultimo.
 
-.. help-question:: Cosa significano Operazioni varie, Registrazioni prive di hash e Sequenze irregolari?
+.. help-version:: <18
 
-   *Operazioni varie* sono registrazioni scritte direttamente sul conto
-   bancario, che non vengono da una transazione bancaria né da un pagamento,
-   dopo l'ultimo estratto conto; di solito sono errori da controllare.
-   *Sequenze irregolari* avvisa che alcuni numeri del registro mancano o sono
-   fuori ordine dall'ultima data di blocco, per documenti in bozza,
-   annullati o eliminati. *Registrazioni prive di hash* avvisa che, su un
-   registro con l'hash di inalterabilità, alcune registrazioni confermate non
-   sono ancora protette. Fare clic sull'avviso per elencare le registrazioni
-   interessate.
+   .. help-question:: Cosa significa Vuoti nella sequenza?
+
+      Mancano alcuni numeri del registro, di solito per documenti annullati o
+      eliminati. Fare clic sull'avviso per elencare le registrazioni
+      interessate.
+
+.. help-version:: >=18
+
+   .. help-question:: Cosa significano Operazioni varie, Registrazioni prive di hash e Sequenze irregolari?
+
+      *Operazioni varie* sono registrazioni scritte direttamente sul conto
+      bancario, che non vengono da una transazione bancaria né da un pagamento,
+      dopo l'ultimo estratto conto; di solito sono errori da controllare.
+      *Sequenze irregolari* avvisa che alcuni numeri del registro mancano o sono
+      fuori ordine dall'ultima data di blocco, per documenti in bozza,
+      annullati o eliminati. *Registrazioni prive di hash* avvisa che, su un
+      registro con l'hash di inalterabilità, alcune registrazioni confermate non
+      sono ancora protette. Fare clic sull'avviso per elencare le registrazioni
+      interessate.
 
 .. help-question:: Perché non vedo la stella e Configurazione nel menu ⋮?
 
@@ -150,15 +145,17 @@ Fare clic sul pulsante [`Argomento`] per tornare alla pagina di aiuto specifica.
 
 .. help-question:: Come si confermano tutte le registrazioni in bozza di un registro?
 
-   Su una scheda varie usare **⋮ ‣ Operations ‣ Conferma tutte le
-   registrazioni**: la finestra *Conferma registrazioni* conferma ogni
-   registrazione in bozza del registro. Sulle altre schede aprire i documenti
+   Su una scheda varie usare **⋮ ‣ Operazioni ‣ Conferma tutte le
+   registrazioni**: dopo la conferma ogni
+   registrazione in bozza del registro è confermata. Sulle altre schede aprire i documenti
    da **⋮ ‣ Visualizza**, scegliere il filtro *Bozza*, selezionare i
    documenti e usare **Azioni ‣ Conferma registrazioni**.
+
+.. help-include:: account_journal_dashboard_configure.rst
 
 .. _footer:
 
 Piè di pagina
 -------------
 
-Pagina creata il 2026-11-01 21:09 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Ultimo aggiornamento il 2026-12-09 06:57 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

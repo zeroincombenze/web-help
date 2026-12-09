@@ -5,9 +5,10 @@ Example
 
 **Following up the late invoices**
 
-On the card of the sales journal click *N Late*: the list shows the posted
-invoices not fully paid whose due date is passed. Open one and use [`Send`]
-to remind the customer, or [`Pay`] when the money has arrived.
+On the card of the sales journal click :version:`<18|*Late Invoices*;*|*Late*`: the list shows the posted
+invoices not fully paid whose due date is passed. Open one and use
+:version:`<18|[\`Send & Print\`];*|[\`Send\`]` to remind the customer, or
+:version:`<18|[\`Register Payment\`];*|[\`Pay\`]` when the money has arrived.
 
 **Creating a bill from its PDF**
 

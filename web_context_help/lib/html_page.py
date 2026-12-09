@@ -473,8 +473,12 @@ def summary_body(groups, lang="en_US"):
     """Body listing the help pages: groups is [(module title, [(title, url)])]"""
     tr = labels(lang)
     parts = ["<h1>%s</h1>" % escape(tr["summary_title"])]
-    for module_title, pages in groups:
-        parts.append('<h2>%s</h2>\n<ul class="wch-summary">' % escape(module_title))
+    for num, (module_title, pages) in enumerate(groups, 1):
+        # The id makes the module title an entry of the table of contents
+        parts.append(
+            '<h2 id="wch_module_%d">%s</h2>\n<ul class="wch-summary">'
+            % (num, escape(module_title))
+        )
         parts.extend(
             '<li><a href="%s">%s</a></li>' % (escape(url), escape(title))
             for title, url in pages
@@ -482,4 +486,4 @@ def summary_body(groups, lang="en_US"):
         parts.append("</ul>")
     if not groups:
         parts.append('<p class="wch-none">%s</p>' % escape(tr["summary_none"]))
-    return "\n".join(parts)
+    return add_toc("\n".join(parts), lang)

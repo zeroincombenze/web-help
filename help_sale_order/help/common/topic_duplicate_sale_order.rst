@@ -13,3 +13,8 @@ How to duplicate a record
    the down payment lines`.
 #. Check the lines and the prices, then send or confirm the quotation as in
    *How to update a record*.
+
+.. help-version:: >=17
+
+   To copy several orders at once, select their lines in the list and use
+   **Actions ‣ Duplicate**.

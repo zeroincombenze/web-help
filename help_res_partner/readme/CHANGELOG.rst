@@ -1,6 +1,7 @@
 18.0.1.0.6 (2026-11-26)
 ~~~~~~~~~~~~~~~~~~~~~~~
 
+* [IMP] Kanban pages: section about cancel / archive and delete removed
 * [IMP] Manifest website set to https://www.zeroincombenze.it/il-software-migliora-azienda
 * [IMP] New standard section *How to duplicate a record*, in form, list and kanban pages, checked on Odoo 10-19
 

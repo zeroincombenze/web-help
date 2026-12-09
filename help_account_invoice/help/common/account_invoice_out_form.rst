@@ -63,17 +63,19 @@ Description
 
 .. help-include:: account_invoice_out_form_actions.rst
 
-.. help-include:: account_invoice_out_new.rst
+.. help-include:: topic_new_invoice.rst
 
-.. help-include:: account_invoice_out_sale.rst
+.. help-include:: topic_invoice_from_sale.rst
 
-.. help-include:: account_invoice_out_down_payment.rst
+.. help-include:: topic_down_payment_invoice.rst
 
-.. help-include:: account_invoice_out_duplicate.rst
+.. help-include:: topic_invoice_from_ddt.rst
 
-.. help-include:: account_invoice_out_update.rst
+.. help-include:: topic_duplicate_invoice.rst
 
-.. help-include:: account_invoice_out_cancel.rst
+.. help-include:: topic_update_invoice.rst
+
+.. help-include:: topic_cancel_invoice.rst
 
 .. help-include:: account_invoice_out_mistakes.rst
 
@@ -201,4 +203,4 @@ Click on button [`Topic`] to return to the specific help page.
 Footer
 ------
 
-Page created on 2026-11-20 10:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Last update on 2026-12-09 06:57 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

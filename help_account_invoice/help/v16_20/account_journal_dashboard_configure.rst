@@ -20,12 +20,14 @@ How to set up
 * A bank journal has, in the same tab, the *Account Number*, the bank and the
   :field:`Bank Feeds <bank_statements_source>`, how the transactions arrive.
   While the account number is empty and the bank feed is not chosen yet, the
-  card shows [`Bank Setup`].
+  card shows :version:`<18|[\`Connect\`];*|[\`Bank Setup\`]`.
 * The *Incoming Payments* and *Outgoing Payments* tabs of a bank or cash
   journal list the payment methods, used by **Customer Payment** and
   **Vendor Payment**.
 * **⋮ ‣ Configuration** on a card opens the same form; **⋮ ‣ ☆** adds the
   journal to the *Favorites* filter or removes it; the colour chosen in the
   **⋮** menu marks the card.
+* A journal no longer used is archived from its form: its card leaves the
+  dashboard. Only a journal without entries can be deleted.
 * The access right of each user is in **Settings ‣ Users & Companies ‣
   Users**, field *Invoicing*.

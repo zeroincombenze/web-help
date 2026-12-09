@@ -2,8 +2,8 @@
 
    .. _down_payment:
 
-   Fattura di anticipo da ordine di vendita
-   ----------------------------------------
+   Creare fattura di anticipo da ordine cliente
+   --------------------------------------------
 
    **Scopo**: chiedere al cliente un anticipo su un ordine di vendita
    confermato, in percentuale o in importo fisso sul totale dell'ordine;

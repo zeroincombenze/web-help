@@ -57,7 +57,9 @@ kanban view follows the list rules):
 * ``search`` *Suggestions for search*: list / kanban only, how to find, filter
   and group
 * ``selection_actions`` *Actions on the selected records*: list / kanban only,
-  the buttons and the actions available when one or more records are selected
+  the buttons and the actions available when one or more records are selected;
+  for a kanban whose cards have a menu (the three dots), the entries of that
+  menu
 * ``new_record`` *How to insert a new record*: in the form, steps to insert a
   record; in list / kanban, a brief text about the [`New`] button ([`Create`]
   up to Odoo 15)
@@ -68,7 +70,8 @@ kanban view follows the list rules):
   record; in list / kanban, a brief text: click on a line (list) or on a card
   (kanban) to open its form
 * ``cancel`` *How to cancel or delete record* when the model has a
-  ``state`` field, else *How to archive or delete record*: form and list,
+  ``state`` field, else *How to archive or delete record*: form and list
+  only, not in kanban pages;
   steps to cancel (or archive) a record, restore it and delete it, with the
   conditions that forbid each step
 * ``mistakes`` *Common mistakes*: optional, the usual errors, their message and
@@ -84,10 +87,12 @@ kanban view follows the list rules):
   [`FAQ`] button; the first paragraph, before the first question, is always
   "Click on button ``[`Topic`]`` to return to the specific help page."
 * ``configure`` *How to set up*: settings and configuration
-* ``footer`` *Footer*: date and time of page creation and copyright notice,
+* ``footer`` *Footer*: date and time of the last update of the page and copyright notice,
   not in the table of contents
 
-A section that does not apply keeps one line saying so.
+A section that does not apply keeps one line saying so; ``new_record`` and
+``update_record`` are left out when the view does not allow to create or to
+update.
 
 ::
 
@@ -125,9 +130,6 @@ or the id of the record, e.g. ``type_id = sale_order_type.normal_sale_type``;
 the one meeting more conditions wins: a page with ``:when:`` beats the page
 without it.
 
-Rules
-~~~~~
-
 Without writing RST, a help editor chooses which page is shown from
 *Help ‣ Help Editor ‣ Help Rules* or from the **Rules** tab of
 a page: field of the page model (selection, boolean or many2one), *is* or *is not*, and the values (selection), the checkbox (boolean) or the record
@@ -147,6 +149,28 @@ A clear cut page, or a page of priority 64 or less, shows the [`Loose help`]
 button in the help window: it opens the general page of priority 64 or more
 with the highest priority, for the same record, usually the page of the
 module.
+
+Visibility Policy
+~~~~~~~~~~~~~~~~~
+
+The priority tells the kind of a page: from 64 up it
+is a **general** help page, under 64 it is a **custom** help page. The user can
+always read both: the custom page, when it exists, is the one shown, and its
+[`Loose help`] button opens the general page. These are the values to use:
+
+* **96**: general help page of a module. It is the default of ``:priority:``.
+* **48**: custom help page of a module. It is shown in place of the general
+  page, which stays one click away.
+* **65 to 95**: a module page which replaces the general page of another module:
+  the replaced page is no longer reachable by the help buttons. This
+  configuration is **deprecated**.
+* **32**: page changed by hand by the end user, the default. It has precedence
+  over the pages of the modules, both the 48 and the 96 ones.
+* **13 to 31**: a module page which the changes of the user must not override:
+  it is shown even when the user has a page of priority 32.
+
+The precedence works among pages of the same sort: a clear cut page with a rule
+met is shown before any page not clear cut, whatever their priorities.
 
 Example: sale orders with a different help for each OCA *sale_order_type*.
 Create a page per type (*Help Pages ‣ New*: key, title, model ``sale.order``,

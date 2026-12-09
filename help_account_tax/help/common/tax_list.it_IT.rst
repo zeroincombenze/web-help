@@ -8,13 +8,13 @@
 Imposte
 =======
 
+Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
+clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
+
 .. _description:
 
 Descrizione
 -----------
-
-Fare clic sul pulsante [`Pronto`] per sapere come usare questo aiuto; fare
-clic sul pulsante [`FAQ`] per le domande più comuni già risolte.
 
 La lista delle imposte: i codici che Odoo applica alle righe fattura per
 calcolare l'IVA (o un'altra imposta) e per compilare i registri e le
@@ -98,4 +98,4 @@ specifica.
 Piè di pagina
 -------------
 
-Pagina creata il 2026-11-22 16:00 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>
+Ultimo aggiornamento il 2026-12-09 06:57 · © 2026 Zeroincombenze srls <https://www.zeroincombenze.it>

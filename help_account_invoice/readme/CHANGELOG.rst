@@ -1,6 +1,18 @@
 18.0.1.0.9 (2026-11-26)
 ~~~~~~~~~~~~~~~~~~~~~~~
 
+* [NEW] Customer invoice list and form: chapter *How to create sale invoices from delivery note* (DdT), from the topic file *topic_invoice_from_ddt*
+* [IMP] Customer invoice list and form: same chapter *Create down payment invoice from sale order*, from the topic file *topic_down_payment_invoice*
+* [IMP] Vendor bill list and form: new chapter *How to link purchase invoice to order*, split from *Invoice from supplier order*
+* [IMP] Vendor bill list and form: same chapter *Invoice from supplier order*, from the topic file *topic_bill_from_purchase*
+* [IMP] Customer invoice list and form: same chapter *Invoicing from sale order*, from the topic file *topic_invoice_from_sale*
+* [IMP] Vendor bill list and form: same chapter *How to insert a new bill*, from the topic file *topic_new_bill*
+* [IMP] Customer invoice list and form: same chapter *How to insert a new invoice*, from the topic file *topic_new_invoice*
+* [IMP] Kanban pages: section about cancel / archive and delete removed
+* [IMP] Accounting Dashboard rewritten: section *Main fields and buttons* with the labels of each version, *See also*, new journal from 19.0
+* [IMP] Accounting Dashboard: new section *Actions on a journal card* with the entries of the card menu for each journal type, English and Italian
+* [FIX] Accounting Dashboard: sections *How to insert a new record*, *How to duplicate a record* and *How to update a record* removed, sections in the standard order, Ready / FAQ paragraph before the description title
+* [IMP] Customer invoice form: all the buttons of the form explained, debit note shown as an action from 17.0, English and Italian
 * [IMP] Vendor bill help (form and list): status flow drawing, all the buttons of the form, purpose of the chapters, link to the product help, English and Italian
 * [IMP] Customer invoice form: status flow drawing in the Statusbar section
 * [IMP] Manifest website set to https://www.zeroincombenze.it/il-software-migliora-azienda
